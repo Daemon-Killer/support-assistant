@@ -2,14 +2,32 @@
 
 ## Day 01
 
-- What my terminal printed when I ran the function and test:
-- Diagnostic score: data __/25, API __/25, SQL __/25, Python __/25. Total __/100.
-- One thing I could explain without notes:
-- One input or failure that gave me trouble:
+- The starter printed `Ready for Week 1`. Changing the greeting to `Changed for test` made the assertion fail. After restoring the greeting, the setup test and both ticket tests passed together (`3 passed`).
+- Diagnostic score from the initial attempts was 67/100 (data 15/25, API 16/25, SQL 19/25, Python 17/25).
+- I explained how a composite index helps fetch one tenant’s latest open tickets.
+- My ticket tests raised `NameError` because the example lists were in another file. I want to practice writing assertions for malformed inputs.
 - Next review date:
 - API spend:
 
-## Days 02–112
+## Day 02
+
+- Day and date: Day 02
+- File or commit showing my work: `normalizer.py`, `test_normalizer.py`
+- One example that worked and why: Normalized dirty ticket dicts by stripping whitespace and converting status to lowercase.
+- One failure I tested or mistake I made: Handled missing required fields (`id`, `status`, `title`) by raising `ValueError`.
+- Result or score: 4 passed in pytest.
+- Next review date and actual API spend: $0.00
+
+## Day 03
+
+- Day and date: Day 03 (2026-11-10)
+- File or commit showing my work: `import_tickets.py`
+- One example that worked and why: Parsed `tickets.jsonl` line-by-line; JSONL format allows fault isolation so 18 valid records process cleanly even when lines 19 and 20 fail.
+- One failure I tested or mistake I made: Line 19 had missing `id` (domain schema failure), Line 20 had truncated JSON (syntax `JSONDecodeError`). Handled missing CLI argument (`len(sys.argv) < 2`) and `FileNotFoundError`.
+- Result or score: 18 accepted, 2 rejected. Baseline tests pass.
+- Next review date and actual API spend: $0.00
+
+## Days 04–112
 
 Copy this entry once per study day.
 
