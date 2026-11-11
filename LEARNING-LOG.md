@@ -36,7 +36,16 @@
 - Result or score: 9 passed in pytest.
 - Next review date and actual API spend: $0.00
 
-## Days 05–112
+## Day 05
+
+- Day and date: Day 05 (2026-11-11)
+- File or commit showing my work: `api.py`, `client.ts`
+- One example that worked and why: Built FastAPI endpoint `POST /tickets/normalize` and called it from TypeScript (`client.ts` via Node 22 native type-stripping). Valid payload returned 200 with cleaned ticket; missing ID returned 422 with validation reason.
+- One failure I tested or mistake I made: Simulated server shutdown to compare application-level 422 validation (L7, observable, healthy server) with transport-level `ECONNREFUSED` (L4, zero server-side observability).
+- Result or score: 200 OK and 422 Unprocessable Entity verified via Swagger and TypeScript client.
+- Next review date and actual API spend: $0.00
+
+## Days 06–112
 
 Copy this entry once per study day.
 
