@@ -27,7 +27,16 @@
 - Result or score: 18 accepted, 2 rejected. Baseline tests pass.
 - Next review date and actual API spend: $0.00
 
-## Days 04–112
+## Day 04
+
+- Day and date: Day 04 (2026-11-11)
+- File or commit showing my work: `test_normalizer.py`, `test_import_tickets.py`
+- One example that worked and why: Parametrized invalid ticket tests using `@pytest.mark.parametrize` and tested recovery after broken lines with `tmp_path`. Used `unittest.mock.patch` to simulate `OSError` disk failure.
+- One failure I tested or mistake I made: Mutation test: temporarily removed `.lower()` from `normalizer.py` and confirmed `test_tickets` failed with `ValueError: status not a valid one`.
+- Result or score: 9 passed in pytest.
+- Next review date and actual API spend: $0.00
+
+## Days 05–112
 
 Copy this entry once per study day.
 

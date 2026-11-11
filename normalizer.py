@@ -28,6 +28,7 @@ def normalize_ticket(raw:dict[str,Any]) -> TicketDict:
     #     raise ValueError("dict doesnt have a status field:")
     
     newStatus = status.strip().lower()
+    # newStatus = status.strip()
     if newStatus not in VALID_STATUSES:
         raise ValueError("status not a valid one ")
     if "title" not in raw:
