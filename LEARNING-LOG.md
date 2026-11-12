@@ -45,7 +45,16 @@
 - Result or score: 200 OK and 422 Unprocessable Entity verified via Swagger and TypeScript client.
 - Next review date and actual API spend: $0.00
 
-## Days 06–112
+## Day 06
+
+- Day and date: Day 06 (2026-11-12)
+- File or commit showing my work: `checkpoint/normalizer.py`, `checkpoint/import_tickets.py`, `checkpoint/api.py`, `checkpoint/test_checkpoint.py`, `checkpoint/requirements.txt`
+- One example that worked and why: Rebuilt the full ticket ingestion and API pipeline from scratch in `checkpoint/`. Verified end-to-end with 6 tests using FastAPI `TestClient`, pytest fixtures, and `unittest.mock`.
+- One failure I tested or mistake I made: Closed-book quiz: analyzed mutable default argument reuse and input validation (4xx) vs dependency failure (5xx). Tested duplicate ID rejection and empty string edge cases.
+- Result or score: Quiz: 8.0/10. Practical: 100/100 (40 behavior, 25 tests/evidence, 20 explanation, 15 reproducibility). 15/15 tests passed.
+- Next review date and actual API spend: $0.00
+
+## Days 07–112
 
 Copy this entry once per study day.
 
