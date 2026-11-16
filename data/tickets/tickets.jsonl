@@ -1,0 +1,100 @@
+{"case_id": "c-001", "family_id": "fam-login-fails", "case_type": "classification", "label": "auth", "ticket": {"id": "T-001", "status": " OPEN ", "title": " Login fails "}}
+{"case_id": "c-002", "family_id": "fam-login-fails", "case_type": "classification", "label": "auth", "ticket": {"id": "T-002", "status": "closed", "title": "Wrong password error on sign in"}}
+{"case_id": "c-003", "family_id": "fam-missing-id", "case_type": "validation_reject", "label": null, "ticket": {"status": "closed", "title": "Login fails"}}
+{"case_id": "c-004", "family_id": "fam-conn-refused", "case_type": "classification", "label": "outage", "ticket": {"id": "T-003", "status": "open", "title": "Connection Refused"}}
+{"case_id": "c-005", "family_id": "fam-login-fails", "case_type": "classification", "label": "auth", "ticket": {"id": "T-004", "status": "closed", "title": "Session expired mid request"}}
+{"case_id": "c-006", "family_id": "fam-login-fails", "case_type": "classification", "label": "auth", "ticket": {"id": "T-005", "status": "open", "title": "Lgoin fails with valid creds"}}
+{"case_id": "c-007", "family_id": "fam-upload-limit", "case_type": "classification", "label": "storage", "ticket": {"id": "T-006", "status": "open", "title": " File too large "}}
+{"case_id": "c-008", "family_id": "fam-invalid-status", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-007", "status": "NOt a valid status", "title": "Invalid status acc to api contract"}}
+{"case_id": "c-009", "family_id": "fam-server-capacity", "case_type": "classification", "label": "outage", "ticket": {"id": "T-008", "status": "Closed", "title": "Server is at maximum capacity"}}
+{"case_id": "c-010", "family_id": "fam-export-size", "case_type": "classification", "label": "storage", "ticket": {"id": "T-009", "status": "open", "title": "Cannot export because of large size"}}
+{"case_id": "c-011", "family_id": "fam-reset-email", "case_type": "classification", "label": "auth", "ticket": {"id": "T-010", "status": "open", "title": "Reset email delayed"}}
+{"case_id": "c-012", "family_id": "fam-reset-email", "case_type": "classification", "label": "auth", "ticket": {"id": "T-011", "status": "open", "title": "Still waiting for pasword reset email"}}
+{"case_id": "c-013", "family_id": "fam-reset-email", "case_type": "classification", "label": "auth", "ticket": {"id": "T-012", "status": "closed", "title": "Password recovery link never arrived"}}
+{"case_id": "c-014", "family_id": "fam-sso-saml", "case_type": "classification", "label": "auth", "ticket": {"id": "T-013", "status": "open", "title": "SSO redirect loop with Okta"}}
+{"case_id": "c-015", "family_id": "fam-sso-saml", "case_type": "classification", "label": "auth", "ticket": {"id": "T-014", "status": "open", "title": "SAML assertion rejected on login"}}
+{"case_id": "c-016", "family_id": "fam-sso-saml", "case_type": "classification", "label": "auth", "ticket": {"id": "T-015", "status": "closed", "title": "Corporate SSO login hangs after MFA"}}
+{"case_id": "c-017", "family_id": "fam-api-token", "case_type": "classification", "label": "auth", "ticket": {"id": "T-016", "status": "closed", "title": "API token replaced"}}
+{"case_id": "c-018", "family_id": "fam-api-token", "case_type": "classification", "label": "auth", "ticket": {"id": "T-017", "status": "open", "title": "Bearer toekn returns 401 unauthorized"}}
+{"case_id": "c-019", "family_id": "fam-api-token", "case_type": "classification", "label": "auth", "ticket": {"id": "T-018", "status": "open", "title": "Revoked personal access key still cached"}}
+{"case_id": "c-020", "family_id": "fam-rbac-perms", "case_type": "classification", "label": "auth", "ticket": {"id": "T-019", "status": "open", "title": "Permission denied for admin dashboard"}}
+{"case_id": "c-021", "family_id": "fam-rbac-perms", "case_type": "classification", "label": "auth", "ticket": {"id": "T-020", "status": "open", "title": "Role upgrade did not grant billing access"}}
+{"case_id": "c-022", "family_id": "fam-rbac-perms", "case_type": "classification", "label": "auth", "ticket": {"id": "T-021", "status": "closed", "title": "User cannot view workspace despite owner role"}}
+{"case_id": "c-023", "family_id": "fam-mfa-otp", "case_type": "classification", "label": "auth", "ticket": {"id": "T-022", "status": "open", "title": "Two factor code rejected"}}
+{"case_id": "c-024", "family_id": "fam-mfa-otp", "case_type": "classification", "label": "auth", "ticket": {"id": "T-023", "status": "open", "title": "2FA OTP says invalid after phone switch"}}
+{"case_id": "c-025", "family_id": "fam-conn-refused", "case_type": "classification", "label": "outage", "ticket": {"id": "T-024", "status": "open", "title": "All API requests get connection refused"}}
+{"case_id": "c-026", "family_id": "fam-conn-refused", "case_type": "classification", "label": "outage", "ticket": {"id": "T-025", "status": "closed", "title": "Backend service refusing connections across regions"}}
+{"case_id": "c-027", "family_id": "fam-server-capacity", "case_type": "classification", "label": "outage", "ticket": {"id": "T-026", "status": "open", "title": "Service overloaded returning 503"}}
+{"case_id": "c-028", "family_id": "fam-server-capacity", "case_type": "classification", "label": "outage", "ticket": {"id": "T-027", "status": "open", "title": "Servr unavailable 503 for all tenants"}}
+{"case_id": "c-029", "family_id": "fam-dashboard-down", "case_type": "classification", "label": "outage", "ticket": {"id": "T-028", "status": "open", "title": "Web portal completely down"}}
+{"case_id": "c-030", "family_id": "fam-dashboard-down", "case_type": "classification", "label": "outage", "ticket": {"id": "T-029", "status": "open", "title": "Dashboard throws 502 bad gateway"}}
+{"case_id": "c-031", "family_id": "fam-dashboard-down", "case_type": "classification", "label": "outage", "ticket": {"id": "T-030", "status": "closed", "title": "Site unreachable for entire team"}}
+{"case_id": "c-032", "family_id": "fam-db-cluster-down", "case_type": "classification", "label": "outage", "ticket": {"id": "T-031", "status": "open", "title": "Primary database offline"}}
+{"case_id": "c-033", "family_id": "fam-db-cluster-down", "case_type": "classification", "label": "outage", "ticket": {"id": "T-032", "status": "closed", "title": "Databse outage blocking all writes"}}
+{"case_id": "c-034", "family_id": "fam-db-cluster-down", "case_type": "classification", "label": "outage", "ticket": {"id": "T-033", "status": "open", "title": "Read replicas down after failover"}}
+{"case_id": "c-035", "family_id": "fam-worker-stall", "case_type": "classification", "label": "outage", "ticket": {"id": "T-034", "status": "open", "title": "Background queue workers halted"}}
+{"case_id": "c-036", "family_id": "fam-worker-stall", "case_type": "classification", "label": "outage", "ticket": {"id": "T-035", "status": "closed", "title": "Job processor cluster unresponsive"}}
+{"case_id": "c-037", "family_id": "fam-region-eu", "case_type": "classification", "label": "outage", "ticket": {"id": "T-036", "status": "open", "title": "EU-west endpoint returning 500 globally"}}
+{"case_id": "c-038", "family_id": "fam-region-eu", "case_type": "classification", "label": "outage", "ticket": {"id": "T-037", "status": "open", "title": "European region API outage"}}
+{"case_id": "c-039", "family_id": "fam-upload-limit", "case_type": "classification", "label": "storage", "ticket": {"id": "T-038", "status": "open", "title": "PDF upload blocked over 25MB limit"}}
+{"case_id": "c-040", "family_id": "fam-upload-limit", "case_type": "classification", "label": "storage", "ticket": {"id": "T-039", "status": "closed", "title": "Attachment exceeds max file size"}}
+{"case_id": "c-041", "family_id": "fam-export-size", "case_type": "classification", "label": "storage", "ticket": {"id": "T-040", "status": "open", "title": "CSV export fails when archive exceeds 1GB"}}
+{"case_id": "c-042", "family_id": "fam-export-size", "case_type": "classification", "label": "storage", "ticket": {"id": "T-041", "status": "closed", "title": "Bulk download truncated due to volume limit"}}
+{"case_id": "c-043", "family_id": "fam-quota-full", "case_type": "classification", "label": "storage", "ticket": {"id": "T-042", "status": "open", "title": "Quota unclear after deleting files"}}
+{"case_id": "c-044", "family_id": "fam-quota-full", "case_type": "classification", "label": "storage", "ticket": {"id": "T-043", "status": "open", "title": "Disk quota shows 100 percent full"}}
+{"case_id": "c-045", "family_id": "fam-quota-full", "case_type": "classification", "label": "storage", "ticket": {"id": "T-044", "status": "closed", "title": "Storage usage not freed after bucket cleanup"}}
+{"case_id": "c-046", "family_id": "fam-missing-attachment", "case_type": "classification", "label": "storage", "ticket": {"id": "T-045", "status": "open", "title": "Attachment missing from ticket"}}
+{"case_id": "c-047", "family_id": "fam-missing-attachment", "case_type": "classification", "label": "storage", "ticket": {"id": "T-046", "status": "open", "title": "Atachment disappeared after upload"}}
+{"case_id": "c-048", "family_id": "fam-missing-attachment", "case_type": "classification", "label": "storage", "ticket": {"id": "T-047", "status": "closed", "title": "Uploaded image returns 404 from object store"}}
+{"case_id": "c-049", "family_id": "fam-s3-sync", "case_type": "classification", "label": "storage", "ticket": {"id": "T-048", "status": "open", "title": "S3 bucket write fails with disk full"}}
+{"case_id": "c-050", "family_id": "fam-s3-sync", "case_type": "classification", "label": "storage", "ticket": {"id": "T-049", "status": "open", "title": "Backup snapshot failing due to low volume space"}}
+{"case_id": "c-051", "family_id": "fam-s3-sync", "case_type": "classification", "label": "storage", "ticket": {"id": "T-050", "status": "closed", "title": "Archive bucket retention not purging old blobs"}}
+{"case_id": "c-052", "family_id": "fam-corrupt-blob", "case_type": "classification", "label": "storage", "ticket": {"id": "T-051", "status": "open", "title": "Downloaded zip file is corrupted"}}
+{"case_id": "c-053", "family_id": "fam-corrupt-blob", "case_type": "classification", "label": "storage", "ticket": {"id": "T-052", "status": "open", "title": "Checksm mismatch on stored media object"}}
+{"case_id": "c-054", "family_id": "fam-webhook-timeout", "case_type": "classification", "label": "network", "ticket": {"id": "T-053", "status": "open", "title": "Webhook timeout"}}
+{"case_id": "c-055", "family_id": "fam-webhook-timeout", "case_type": "classification", "label": "network", "ticket": {"id": "T-054", "status": "open", "title": "Outbound webhook times out after 10s"}}
+{"case_id": "c-056", "family_id": "fam-webhook-timeout", "case_type": "classification", "label": "network", "ticket": {"id": "T-055", "status": "closed", "title": "Webhook delivery failing with socket timeout"}}
+{"case_id": "c-057", "family_id": "fam-dns-resolution", "case_type": "classification", "label": "network", "ticket": {"id": "T-056", "status": "open", "title": "DNS lookup failed for custom domain"}}
+{"case_id": "c-058", "family_id": "fam-dns-resolution", "case_type": "classification", "label": "network", "ticket": {"id": "T-057", "status": "open", "title": "Custom cname hostname not resolving"}}
+{"case_id": "c-059", "family_id": "fam-dns-resolution", "case_type": "classification", "label": "network", "ticket": {"id": "T-058", "status": "closed", "title": "NXDOMAIN error on api subdomain"}}
+{"case_id": "c-060", "family_id": "fam-tls-handshake", "case_type": "classification", "label": "network", "ticket": {"id": "T-059", "status": "open", "title": "SSL handshake error from proxy"}}
+{"case_id": "c-061", "family_id": "fam-tls-handshake", "case_type": "classification", "label": "network", "ticket": {"id": "T-060", "status": "open", "title": "TLS certificate verification failed over VPN"}}
+{"case_id": "c-062", "family_id": "fam-tls-handshake", "case_type": "classification", "label": "network", "ticket": {"id": "T-061", "status": "closed", "title": "TLS handhsake reset behind corporate firewall"}}
+{"case_id": "c-063", "family_id": "fam-upload-stalls", "case_type": "classification", "label": "network", "ticket": {"id": "T-062", "status": "open", "title": "Upload stalls halfway on slow connection"}}
+{"case_id": "c-064", "family_id": "fam-upload-stalls", "case_type": "classification", "label": "network", "ticket": {"id": "T-063", "status": "open", "title": "Packet loss dropping WebSocket stream"}}
+{"case_id": "c-065", "family_id": "fam-upload-stalls", "case_type": "classification", "label": "network", "ticket": {"id": "T-064", "status": "closed", "title": "Chunked transfer resets mid stream"}}
+{"case_id": "c-066", "family_id": "fam-latency-spike", "case_type": "classification", "label": "network", "ticket": {"id": "T-065", "status": "open", "title": "High latency between US and APAC"}}
+{"case_id": "c-067", "family_id": "fam-latency-spike", "case_type": "classification", "label": "network", "ticket": {"id": "T-066", "status": "open", "title": "Gateway timeout 504 on slow upstream"}}
+{"case_id": "c-068", "family_id": "fam-latency-spike", "case_type": "classification", "label": "network", "ticket": {"id": "T-067", "status": "closed", "title": "TCP retransmits causing slow import"}}
+{"case_id": "c-069", "family_id": "fam-ip-allowlist", "case_type": "classification", "label": "network", "ticket": {"id": "T-068", "status": "open", "title": "NAT gateway IP blocked by partner firewall"}}
+{"case_id": "c-070", "family_id": "fam-ip-allowlist", "case_type": "classification", "label": "network", "ticket": {"id": "T-069", "status": "open", "title": "Outbound proxy dropping keepalive connections"}}
+{"case_id": "c-071", "family_id": "fam-search-empty", "case_type": "classification", "label": "bug", "ticket": {"id": "T-070", "status": "open", "title": "Search returns no rows for valid query"}}
+{"case_id": "c-072", "family_id": "fam-search-empty", "case_type": "classification", "label": "bug", "ticket": {"id": "T-071", "status": "open", "title": "Filter by closed status shows empty list"}}
+{"case_id": "c-073", "family_id": "fam-search-empty", "case_type": "classification", "label": "bug", "ticket": {"id": "T-072", "status": "closed", "title": "Serch bar ignores exact ticket IDs"}}
+{"case_id": "c-074", "family_id": "fam-build-fails", "case_type": "classification", "label": "bug", "ticket": {"id": "T-073", "status": "open", "title": "Build fails on clean install"}}
+{"case_id": "c-075", "family_id": "fam-build-fails", "case_type": "classification", "label": "bug", "ticket": {"id": "T-074", "status": "closed", "title": "Build fixed after pinning dependency"}}
+{"case_id": "c-076", "family_id": "fam-build-fails", "case_type": "classification", "label": "bug", "ticket": {"id": "T-075", "status": "open", "title": "CI runner crashes with NullPointerException"}}
+{"case_id": "c-077", "family_id": "fam-ui-freeze", "case_type": "classification", "label": "bug", "ticket": {"id": "T-076", "status": "open", "title": "Dropdown freezes when selecting date range"}}
+{"case_id": "c-078", "family_id": "fam-ui-freeze", "case_type": "classification", "label": "bug", "ticket": {"id": "T-077", "status": "open", "title": "Clicking save button submits form twice"}}
+{"case_id": "c-079", "family_id": "fam-ui-freeze", "case_type": "classification", "label": "bug", "ticket": {"id": "T-078", "status": "closed", "title": "Modal dialog will not close on Escape"}}
+{"case_id": "c-080", "family_id": "fam-date-format", "case_type": "classification", "label": "bug", "ticket": {"id": "T-079", "status": "open", "title": "Timezone offset off by one hour in reports"}}
+{"case_id": "c-081", "family_id": "fam-date-format", "case_type": "classification", "label": "bug", "ticket": {"id": "T-080", "status": "open", "title": "Timestamps display UTC instead of local time"}}
+{"case_id": "c-082", "family_id": "fam-date-format", "case_type": "classification", "label": "bug", "ticket": {"id": "T-081", "status": "closed", "title": "CSV date column formats month and day swapped"}}
+{"case_id": "c-083", "family_id": "fam-notif-dup", "case_type": "classification", "label": "bug", "ticket": {"id": "T-082", "status": "open", "title": "Duplicate email alerts sent per comment"}}
+{"case_id": "c-084", "family_id": "fam-notif-dup", "case_type": "classification", "label": "bug", "ticket": {"id": "T-083", "status": "open", "title": "Notification badge count stays negative"}}
+{"case_id": "c-085", "family_id": "fam-notif-dup", "case_type": "classification", "label": "bug", "ticket": {"id": "T-084", "status": "closed", "title": "Unread counter never resets after opening inbox"}}
+{"case_id": "c-086", "family_id": "fam-markdown-parse", "case_type": "classification", "label": "bug", "ticket": {"id": "T-085", "status": "open", "title": "Code blocks break markdown rendering in comments"}}
+{"case_id": "c-087", "family_id": "fam-markdown-parse", "case_type": "classification", "label": "bug", "ticket": {"id": "T-086", "status": "open", "title": "Special characters escaped twice in ticket title"}}
+{"case_id": "c-088", "family_id": "fam-missing-id", "case_type": "validation_reject", "label": null, "ticket": {"status": "open", "title": "Server down"}}
+{"case_id": "c-089", "family_id": "fam-missing-id", "case_type": "validation_reject", "label": null, "ticket": {"id": "   ", "status": "open", "title": "Whitespace only id"}}
+{"case_id": "c-090", "family_id": "fam-invalid-status", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-087", "status": "pending", "title": "Unsupported pending status"}}
+{"case_id": "c-091", "family_id": "fam-invalid-status", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-088", "title": "Missing status field completely"}}
+{"case_id": "c-092", "family_id": "fam-empty-title", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-089", "status": "open", "title": ""}}
+{"case_id": "c-093", "family_id": "fam-empty-title", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-090", "status": "closed", "title": "   \t  "}}
+{"case_id": "c-094", "family_id": "fam-empty-title", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-091", "status": "open"}}
+{"case_id": "c-095", "family_id": "fam-wrong-types", "case_type": "validation_reject", "label": null, "ticket": {"id": 123, "status": "open", "title": "Numeric id instead of string"}}
+{"case_id": "c-096", "family_id": "fam-wrong-types", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-092", "status": 200, "title": "Numeric status instead of string"}}
+{"case_id": "c-097", "family_id": "fam-wrong-types", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-093", "status": "open", "title": null}}
+{"case_id": "c-098", "family_id": "fam-bad-payload", "case_type": "validation_reject", "label": null, "ticket": ["T-094", "open", "Array instead of dict"]}
+{"case_id": "c-099", "family_id": "fam-bad-payload", "case_type": "validation_reject", "label": null, "ticket": {}}
+{"case_id": "c-100", "family_id": "fam-bad-payload", "case_type": "validation_reject", "label": null, "ticket": {"id": "T-095", "status": null, "title": "Null status field"}}
