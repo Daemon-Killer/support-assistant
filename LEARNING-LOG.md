@@ -54,6 +54,15 @@
 - Result or score: Quiz: 8.0/10. Practical: 100/100 (40 behavior, 25 tests/evidence, 20 explanation, 15 reproducibility). 15/15 tests passed.
 - Next review date and actual API spend: $0.00
 
+## Day 09
+
+- Day and date: Day 09 (2026-11-17)
+- File or commit showing my work: `vector_math.py`, `test_vector_math.py`
+- One example that worked and why: Implemented arbitrary-dimension `dot`, `length` (via `dot(x, x) ** 0.5`), and `cosine` for `A=(1,0)`, `B=(1,1)`, `C=(0,2)`. Doubling `B` to `(2,2)` doubled `dot` and `length` while `cosine` stayed `1 / sqrt(2)` because the scaling factor cancels out in the numerator and denominator.
+- One failure I tested or mistake I made: Tested mismatched dimensions in `dot` and zero-length vector `(0,0)` in `cosine`, both raising `ValueError`. Also caught a test mistake where `cosine` was initially asserted to double on scaling.
+- Result or score: 4 passed in pytest (`test_vector_math.py`).
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
