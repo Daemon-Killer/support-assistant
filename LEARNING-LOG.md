@@ -54,6 +54,15 @@
 - Result or score: Quiz: 8.0/10. Practical: 100/100 (40 behavior, 25 tests/evidence, 20 explanation, 15 reproducibility). 15/15 tests passed.
 - Next review date and actual API spend: $0.00
 
+## Day 08
+
+- Day and date: Day 08 (2026-11-17)
+- File or commit showing my work: `data/tickets/tickets.jsonl`, `data/tickets/split_manifest.json`, `split_tickets.py`, `test_split_tickets.py`
+- One example that worked and why: Built 100 reviewed synthetic tickets across 35 families (`auth`, `bug`, `network`, `outage`, `storage`, plus `validation_reject`) and generated a family-safe `60 / 20 / 20` split manifest (`51+9` train, `17+3` dev, `17+3` held_out) with `verify_manifest` confirming zero shared families and all 5 categories in `train`.
+- One failure I tested or mistake I made: Swapped one `train` and one `dev` case ID in a deep-copied manifest to verify `verify_manifest` raises `ValueError` on a copied/leaked family across splits (because a reworded copy across `train` and `dev` lets the model memorize near-duplicates and inflates the score). Also caught `dict` vs `set` return formatting and `Path` vs `read_text` bugs during testing.
+- Result or score: 20 passed in pytest (`test_split_tickets.py` + existing suite).
+- Next review date and actual API spend: $0.00
+
 ## Day 09
 
 - Day and date: Day 09 (2026-11-17)

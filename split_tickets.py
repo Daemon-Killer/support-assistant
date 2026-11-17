@@ -1,4 +1,3 @@
-import sys
 import json
 from pathlib import Path
 from collections import defaultdict
@@ -91,9 +90,9 @@ def verify_manifest(families,manifest):
     dev_classifications,dev_rejects = get_classification_split(dev,case_dict)
     held_out_classifications,held_out_rejects = get_classification_split(held_out,case_dict)
     return {
-        "train":{"classification":{train_classifications},"validation_reject":{train_rejects}},
-        "dev":{"classification":{dev_classifications},"validation_reject":{dev_rejects}},
-        "held_out":{"classification":{held_out_classifications},"validation_reject":{held_out_rejects}}
+        "train":{"classification":train_classifications,"validation_reject":train_rejects},
+        "dev":{"classification":dev_classifications,"validation_reject":dev_rejects},
+        "held_out":{"classification":held_out_classifications,"validation_reject":held_out_rejects}
         }
      
 if __name__ =="__main__":
