@@ -72,6 +72,15 @@
 - Result or score: 4 passed in pytest (`test_vector_math.py`).
 - Next review date and actual API spend: $0.00
 
+## Day 10
+
+- Day and date: Day 10 (2026-11-18)
+- File or commit showing my work: `metrics.py`
+- One example that worked and why: Implemented `results(actual, predicted)` in `metrics.py` to count `TP=2, TN=6, FP=1, FN=1` for `actual=(1,1,1,0,0,0,0,0,0,0)` and `predicted=(1,0,1,1,0,0,0,0,0,0)`, giving `precision=0.6667`, `recall=0.6667`, `f1=0.6667`, and `accuracy=0.8`. Added length validation (`ValueError`) and an explicit zero-denominator convention returning `0.0`.
+- One failure I tested or mistake I made: Tested all-zero predictions `(0,0,0,0,0,0,0,0,0,0)`, which gave `accuracy=0.7` (70%) while `precision=0.0`, `recall=0.0`, and `f1=0.0` (`FN=3`). A False Negative (`FN`) leaves an urgent user waiting, showing how overall accuracy hides a missed minority class.
+- Result or score: Verified both prediction cases via `python metrics.py` with zero-denominator guards active.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
