@@ -1,0 +1,135 @@
+{
+  "excluded": 15,
+  "predictions": [
+    {
+      "case_id": "c-004",
+      "gold": "outage",
+      "predicted": "network"
+    },
+    {
+      "case_id": "c-007",
+      "gold": "storage",
+      "predicted": "storage"
+    },
+    {
+      "case_id": "c-011",
+      "gold": "auth",
+      "predicted": "bug"
+    },
+    {
+      "case_id": "c-012",
+      "gold": "auth",
+      "predicted": "auth"
+    },
+    {
+      "case_id": "c-013",
+      "gold": "auth",
+      "predicted": "bug"
+    },
+    {
+      "case_id": "c-023",
+      "gold": "auth",
+      "predicted": "bug"
+    },
+    {
+      "case_id": "c-024",
+      "gold": "auth",
+      "predicted": "storage"
+    },
+    {
+      "case_id": "c-025",
+      "gold": "outage",
+      "predicted": "network"
+    },
+    {
+      "case_id": "c-026",
+      "gold": "outage",
+      "predicted": "network"
+    },
+    {
+      "case_id": "c-039",
+      "gold": "storage",
+      "predicted": "network"
+    },
+    {
+      "case_id": "c-040",
+      "gold": "storage",
+      "predicted": "storage"
+    },
+    {
+      "case_id": "c-054",
+      "gold": "network",
+      "predicted": "network"
+    },
+    {
+      "case_id": "c-055",
+      "gold": "network",
+      "predicted": "storage"
+    },
+    {
+      "case_id": "c-056",
+      "gold": "network",
+      "predicted": "storage"
+    },
+    {
+      "case_id": "c-071",
+      "gold": "bug",
+      "predicted": "auth"
+    },
+    {
+      "case_id": "c-072",
+      "gold": "bug",
+      "predicted": "storage"
+    },
+    {
+      "case_id": "c-073",
+      "gold": "bug",
+      "predicted": "storage"
+    }
+  ],
+  "report": {
+    "auth": {
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1-score": 0.2857142857142857,
+      "support": 5.0
+    },
+    "bug": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "network": {
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.25,
+      "support": 3.0
+    },
+    "outage": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "storage": {
+      "precision": 0.2857142857142857,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.4,
+      "support": 3.0
+    },
+    "accuracy": 0.23529411764705882,
+    "macro avg": {
+      "precision": 0.19714285714285712,
+      "recall": 0.24,
+      "f1-score": 0.18714285714285714,
+      "support": 17.0
+    },
+    "weighted avg": {
+      "precision": 0.23277310924369748,
+      "recall": 0.23529411764705882,
+      "f1-score": 0.19873949579831932,
+      "support": 17.0
+    }
+  }
+}

@@ -81,6 +81,15 @@
 - Result or score: Verified both prediction cases via `python metrics.py` with zero-denominator guards active.
 - Next review date and actual API spend: $0.00
 
+## Day 11
+
+- Day and date: Day 11 (2026-11-18)
+- File or commit showing my work: `train_baseline.py`, `baseline_dev_report.json`
+- One example that worked and why: Built a `TfidfVectorizer` + `LogisticRegression` pipeline fit only on `train` (using `ticket["title"]` only, with no IDs, gold labels, or split names) and evaluated on `dev` while excluding `15` `validation_reject` cases. Saved per-ticket predictions and per-class precision/recall/F1/support to `baseline_dev_report.json`.
+- One failure I tested or mistake I made: Traced miss `c-004` (`"Connection Refused"`, gold `outage`, predicted `network`): `"refused"` never appeared in `train` (out-of-vocabulary, ignored by TF-IDF), leaving only `"connection"` (`tfidf=1.000, weight=0.266` toward `network`). Shows why exact-word ML struggles on unseen phrasing across a family-safe split and why fitting on `dev` would leak vocabulary.
+- Result or score: `dev` accuracy `0.24` across `17` cases (`macro avg` F1 `0.19`: `storage` `0.40`, `auth` `0.29`, `network` `0.25`, `bug` `0.00`, `outage` `0.00`).
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
