@@ -90,6 +90,15 @@
 - Result or score: `dev` accuracy `0.24` across `17` cases (`macro avg` F1 `0.19`: `storage` `0.40`, `auth` `0.29`, `network` `0.25`, `bug` `0.00`, `outage` `0.00`).
 - Next review date and actual API spend: $0.00
 
+## Day 12
+
+- Day and date: Day 12 (2026-11-19)
+- File or commit showing my work: Conceptual trace in `LEARNING-LOG.md` (no code changes)
+- One example that worked and why: Traced `"Login fails after reset"` through both paths: (1) **Decoder / generation** uses causal attention (`"after"` only sees `"Login fails"`, never `"reset"`) to score and pick the next token one at a time to draft a reply; (2) **Encoder / embedding** uses bidirectional attention (`"after"` sees both `"Login fails"` and `"reset"`) and pools token vectors into one fixed-size vector for cosine similarity when comparing issue descriptions. Also distinguished pretraining (next-token prediction) from instruction tuning (task/response examples) and how BPE tokenizers map subword tokens to integer token IDs.
+- One failure I tested or mistake I made: Analyzed why a plausible next token can still give a bad support answer: an LLM predicts statistically probable text rather than verified facts—e.g., seeing `"something went wrong"` and replying `"try again later"` when the real cause is a specific runtime error that needed to be surfaced.
+- Result or score: Redrew both paths from memory, named each output, and explained the hallucination/plausibility failure mode.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
