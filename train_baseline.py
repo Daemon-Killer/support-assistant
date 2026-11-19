@@ -7,6 +7,11 @@ base = Path(__file__).resolve().parent/"data"/"tickets"
 split_path = base/"split_manifest.json"
 jsonl = base/"tickets.jsonl"
 import json
+def run_baseline(train_labels,train_texts,dev_texts):
+    model = Pipeline([("tfidf",TfidfVectorizer()),("clf",LogisticRegression(max_iter=1000))])
+    model.fit(train_texts,train_labels)
+    dev_preds = model.predict(dev_texts)
+    return dev_preds,model
 def import_data():
     invalids = 0
     dev_labels = []
@@ -36,9 +41,7 @@ def import_data():
 
 def pipeline():
     train_texts,train_labels,dev_texts,dev_labels,dev_ids_ordered,invalids = import_data()
-    model = Pipeline([("tfidf",TfidfVectorizer()),("clf",LogisticRegression(max_iter=1000))])
-    model.fit(train_texts,train_labels)
-    dev_preds = model.predict(dev_texts)
+    dev_preds,model = run_baseline(train_texts,train_labels,dev_texts)
     print(f"Excluded cases:{invalids}")
     print(classification_report(dev_labels,dev_preds,zero_division=0))
     output = {
