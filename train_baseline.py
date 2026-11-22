@@ -7,7 +7,7 @@ base = Path(__file__).resolve().parent/"data"/"tickets"
 split_path = base/"split_manifest.json"
 jsonl = base/"tickets.jsonl"
 import json
-def run_baseline(train_labels,train_texts,dev_texts):
+def run_baseline(train_texts,train_labels,dev_texts):
     model = Pipeline([("tfidf",TfidfVectorizer()),("clf",LogisticRegression(max_iter=1000))])
     model.fit(train_texts,train_labels)
     dev_preds = model.predict(dev_texts)

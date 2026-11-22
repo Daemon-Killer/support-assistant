@@ -1,3 +1,6 @@
+from pydantic._internal._generate_schema import wrap_default
+from doctest import OutputChecker
+from sklearn.metrics import classification_report
 from train_baseline import run_baseline
 import train_baseline
 from collections import Counter
@@ -29,7 +32,6 @@ def train_majority_baseline(train_labels,dev_ids_ordered):
     return majority_preds
 
 def word_based_rule(dev_texts,fallback):
-    fallback = train_majority_baseline(train_labels,dev_ids_ordered)[0]
     ans = []
     for txt in dev_texts:
         ans.append(predict_one_rule(txt,fallback))
@@ -40,3 +42,33 @@ if __name__ == "__main__":
     majority_preds = train_majority_baseline(train_labels,dev_ids_ordered)
     word_preds = word_based_rule(dev_texts,majority_preds[0])
     ml_preds,_ = run_baseline(train_texts,train_labels,dev_texts)
+    methods = {
+        "majority":majority_preds,
+        "word_rule":word_preds,
+        "ml":[str(p) for p in ml_preds]
+    }
+    reports = {}
+    for name,preds in methods.items():
+        print(f"\n=== {name} ===")
+        print(classification_report(dev_labels,preds,zero_division=0))
+        reports[name] = classification_report(
+            dev_labels,preds,zero_division=0,output_dict=True
+        )
+    output = {
+        "excluded":invalids,
+        "predictions":[
+            {
+                "case_id":cid,
+                "gold":gold,
+                "majority":maj,
+                "word_rule":rule,
+                "ml":str(ml)
+            }
+            for cid,gold,maj,rule,ml in zip(
+                dev_ids_ordered,dev_labels,majority_preds,word_preds,ml_preds
+            )
+        ],
+        "reports":reports
+    }
+    out_path = Path(__file__).resolve().parent / "benchmark_dev_report.json"
+    out_path.write_text(json.dumps(output,indent=2),encoding="utf-8")

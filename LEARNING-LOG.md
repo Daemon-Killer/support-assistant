@@ -99,6 +99,24 @@
 - Result or score: Redrew both paths from memory, named each output, and explained the hallucination/plausibility failure mode.
 - Next review date and actual API spend: $0.00
 
+## Day 13
+
+- Day and date: Day 13 (2026-11-19 to 2026-11-22)
+- File or commit showing my work: `benchmark.py`, `train_baseline.py`, `test_benchmark.py`, `benchmark_dev_report.json`, `baseline-report.md`
+- One example that worked and why: Compared three methods (`majority`, `word_rule`, `ml` TF-IDF + LogisticRegression) on the exact same 17 valid `dev` IDs with 15 `validation_reject` cases excluded and zero family leakage across `train`/`dev`/`held_out`. `word_rule` won (`0.71` accuracy, `0.74` macro F1) vs `ml` (`0.24` / `0.19`) and `majority` (`0.18` / `0.06`), and hand-verified `outage` counts (`majority`: `TP=0, FP=0, FN=3`; `word_rule`: `TP=2, FP=0, FN=1` → `P=1.00, R=0.67, F1=0.80`; `ml`: `TP=0, FP=0, FN=3`).
+- One failure I tested or mistake I made: Caught a swapped parameter order in `run_baseline(train_labels, train_texts, dev_texts)` that caused `ml` to train on labels and predict ticket titles (`0.00` accuracy), plus a chained `!=` bug and `"heldout"` vs `"held_out"` key mismatch in `test_benchmark.py`.
+- Result or score: Quiz: `10/10` (Q1–Q5 all 2/2). Practical: `95/100` (`40/40` behavior, `25/25` tests/evidence, `15/20` explanation—hand-verified counts myself, report drafted with AI assistance, `15/15` reproducibility). `19 passed` in `pytest` (`support-assistant`, excluding `checkpoint`).
+- Next review date and actual API spend: $0.00
+
+## Day 14
+
+- Day and date: Day 14 (2026-11-22)
+- File or commit showing my work: `baseline-report.md`, `metrics.py`
+- One example that worked and why: Recomputed `TP=3, FP=2, FN=1, TN=4` by hand (`P=0.6`, `R=0.75`, `F1=2/3 ≈ 0.6667`) and verified it with `metrics.py::results()`; explained that reducing `FN` improves recall because `FN` sits in the recall denominator `TP / (TP + FN)`.
+- One failure I tested or mistake I made: Explained overfitting in my own words (a model memorizing recurring training-family words fails on unseen phrasing/synonyms in new families, as seen with TF-IDF `ml` vs `word_rule`), and rewrote Section 6 of `baseline-report.md` in my own words.
+- Result or score: Week 2 gate **PASSED** — Quiz `10/10`, Practical `95/100`, `19 passed` in `pytest`.
+- Next review date and actual API spend: 2026-12-06 | $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

@@ -1,0 +1,261 @@
+{
+  "excluded": 15,
+  "predictions": [
+    {
+      "case_id": "c-004",
+      "gold": "outage",
+      "majority": "bug",
+      "word_rule": "outage",
+      "ml": "network"
+    },
+    {
+      "case_id": "c-007",
+      "gold": "storage",
+      "majority": "bug",
+      "word_rule": "storage",
+      "ml": "storage"
+    },
+    {
+      "case_id": "c-011",
+      "gold": "auth",
+      "majority": "bug",
+      "word_rule": "bug",
+      "ml": "bug"
+    },
+    {
+      "case_id": "c-012",
+      "gold": "auth",
+      "majority": "bug",
+      "word_rule": "bug",
+      "ml": "auth"
+    },
+    {
+      "case_id": "c-013",
+      "gold": "auth",
+      "majority": "bug",
+      "word_rule": "auth",
+      "ml": "bug"
+    },
+    {
+      "case_id": "c-023",
+      "gold": "auth",
+      "majority": "bug",
+      "word_rule": "bug",
+      "ml": "bug"
+    },
+    {
+      "case_id": "c-024",
+      "gold": "auth",
+      "majority": "bug",
+      "word_rule": "bug",
+      "ml": "storage"
+    },
+    {
+      "case_id": "c-025",
+      "gold": "outage",
+      "majority": "bug",
+      "word_rule": "outage",
+      "ml": "network"
+    },
+    {
+      "case_id": "c-026",
+      "gold": "outage",
+      "majority": "bug",
+      "word_rule": "bug",
+      "ml": "network"
+    },
+    {
+      "case_id": "c-039",
+      "gold": "storage",
+      "majority": "bug",
+      "word_rule": "storage",
+      "ml": "network"
+    },
+    {
+      "case_id": "c-040",
+      "gold": "storage",
+      "majority": "bug",
+      "word_rule": "storage",
+      "ml": "storage"
+    },
+    {
+      "case_id": "c-054",
+      "gold": "network",
+      "majority": "bug",
+      "word_rule": "network",
+      "ml": "network"
+    },
+    {
+      "case_id": "c-055",
+      "gold": "network",
+      "majority": "bug",
+      "word_rule": "network",
+      "ml": "storage"
+    },
+    {
+      "case_id": "c-056",
+      "gold": "network",
+      "majority": "bug",
+      "word_rule": "network",
+      "ml": "storage"
+    },
+    {
+      "case_id": "c-071",
+      "gold": "bug",
+      "majority": "bug",
+      "word_rule": "bug",
+      "ml": "auth"
+    },
+    {
+      "case_id": "c-072",
+      "gold": "bug",
+      "majority": "bug",
+      "word_rule": "bug",
+      "ml": "storage"
+    },
+    {
+      "case_id": "c-073",
+      "gold": "bug",
+      "majority": "bug",
+      "word_rule": "bug",
+      "ml": "storage"
+    }
+  ],
+  "reports": {
+    "majority": {
+      "auth": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 5.0
+      },
+      "bug": {
+        "precision": 0.17647058823529413,
+        "recall": 1.0,
+        "f1-score": 0.3,
+        "support": 3.0
+      },
+      "network": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "outage": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "storage": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "accuracy": 0.17647058823529413,
+      "macro avg": {
+        "precision": 0.03529411764705882,
+        "recall": 0.2,
+        "f1-score": 0.06,
+        "support": 17.0
+      },
+      "weighted avg": {
+        "precision": 0.03114186851211073,
+        "recall": 0.17647058823529413,
+        "f1-score": 0.05294117647058823,
+        "support": 17.0
+      }
+    },
+    "word_rule": {
+      "auth": {
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1-score": 0.3333333333333333,
+        "support": 5.0
+      },
+      "bug": {
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1-score": 0.5454545454545454,
+        "support": 3.0
+      },
+      "network": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "outage": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "storage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "accuracy": 0.7058823529411765,
+      "macro avg": {
+        "precision": 0.875,
+        "recall": 0.7733333333333333,
+        "f1-score": 0.7357575757575757,
+        "support": 17.0
+      },
+      "weighted avg": {
+        "precision": 0.8897058823529411,
+        "recall": 0.7058823529411765,
+        "f1-score": 0.6884135472370767,
+        "support": 17.0
+      }
+    },
+    "ml": {
+      "auth": {
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1-score": 0.2857142857142857,
+        "support": 5.0
+      },
+      "bug": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "network": {
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.25,
+        "support": 3.0
+      },
+      "outage": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "storage": {
+        "precision": 0.2857142857142857,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.4,
+        "support": 3.0
+      },
+      "accuracy": 0.23529411764705882,
+      "macro avg": {
+        "precision": 0.19714285714285712,
+        "recall": 0.24,
+        "f1-score": 0.18714285714285714,
+        "support": 17.0
+      },
+      "weighted avg": {
+        "precision": 0.23277310924369748,
+        "recall": 0.23529411764705882,
+        "f1-score": 0.19873949579831932,
+        "support": 17.0
+      }
+    }
+  }
+}
