@@ -117,6 +117,15 @@
 - Result or score: Week 2 gate **PASSED** — Quiz `10/10`, Practical `95/100`, `19 passed` in `pytest`.
 - Next review date and actual API spend: 2026-12-06 | $0.00
 
+## Day 15
+
+- Day and date: Day 15 (2026-11-23)
+- File or commit showing my work: `model_adapter.py`, `fixtures/day15.json`
+- One example that worked and why: Installed Ollama on Windows (`13th Gen Intel(R) Core(TM) i5-13450HX`, `15.7 GB` RAM) and pulled `qwen3:1.7b` (model ID `8f68893c685c`). Built `model_adapter.py` with a typed `AdapterResponse` `@dataclass` and `generate_reply(...)` supporting `live local` (`POST http://localhost:11434/api/generate`, `stream=False`, `num_ctx=2048`, `concurrency=1`) and `fixture` replay from `fixtures/day15.json`. Both modes returned explicit `mode` labels and recorded settings.
+- One failure I tested or mistake I made: Stopped both `ollama` and `ollama app` processes and verified `fixture` mode still succeeded (`ok=True, mode='fixture'`) while `live local` returned `ok=False, mode='live local', text=None, error='[WinError 10061] No connection could be made because the target machine actively refused it'`. Also caught `httpx.HTTPStatusError` missing `ConnectError` (fixed to `httpx.HTTPError`), `error=err(str)` typo, and missing `"stream": False` / `"num_ctx": 2048` in the initial draft.
+- Result or score: Both Day 15 Done-when checks verified (`live local` + `fixture` replay + stopped-server failure).
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

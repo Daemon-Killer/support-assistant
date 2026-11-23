@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "mode": "live local",
+  "settings": {
+    "num_ctx": 2048,
+    "concurrency": 1
+  },
+  "model": "qwen3:1.7b",
+  "text": "The support ticket is classified as **auth** because it involves a login failure with a 401 error after a password reset, indicating an authentication credential issue.",
+  "error": null
+}
