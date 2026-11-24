@@ -12,7 +12,7 @@ Rules:
     bug:undesired outcomes in the software like a file didnt download or a wrong response shape 
     network:issues related to timeouts,DNS/SSL proxy or socket/routing issues
     outage: issues when a service is down or refusing connections
-    storage:issues related to file size,disk space and upload/ quota limite
+    storage:issues related to file size,disk space and upload/ quota limits
 - urgency: "high" if critical to business "medium" for normal , "low" if can be done later
 - ticket_id: extract the ID ONLY if explicitly present in the ticket text (e.g "c-012"); otherwise null. Do NOT invent an ID
 Ticket: {title}
