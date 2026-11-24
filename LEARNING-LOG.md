@@ -126,6 +126,15 @@
 - Result or score: Both Day 15 Done-when checks verified (`live local` + `fixture` replay + stopped-server failure).
 - Next review date and actual API spend: $0.00
 
+## Day 16
+
+- Day and date: Day 16 (2026-11-24)
+- File or commit showing my work: `compare_prompts.py`, `prompts/v1_vague.txt`, `prompts/v2_definitions.txt`, `prompts/v3_few_shot.txt`, `prompt_comparison_report.json`, `model_adapter.py` (`temperature=0`)
+- One example that worked and why: Compared 3 prompts across the same 10 balanced `dev` tickets (`30` `live local` calls) with fixed settings (`qwen3:1.7b`, `num_ctx=2048`, `concurrency=1`, `temperature=0`). `v2` (explicit category definitions) scored **`9/10`** (`0` invalid) vs `v3` (train-only few-shot examples) **`7/10`** (`0` invalid) and `v1` (vague) **`0/10`** (`10/10` `invalid_output`). On `c-004` (`"Connection Refused"`) and `c-025` (`"All API requests get connection refused"`), `v2` improved over `v1` (`invalid_output` → `outage`) because `v2` explicitly defined `outage` as refusing connections, whereas `v3` regressed to `network` because a single `"Web portal completely down"` example wasn't enough to disambiguate connection-refused errors.
+- One failure I tested or mistake I made: Observed failure on `c-011` (`"Reset email delayed"`, expected `auth`): both `v2` and `v3` predicted `bug` because neither prompt explicitly mentioned password-reset/recovery emails under `auth`. Also noted how few-shot examples in `v3` consume part of the shared `2,048`-token `num_ctx` input budget on every call (while restricting output to one word keeps output tokens minimal).
+- Result or score: `v1`: `0/10` (`10` invalid), `v2`: `9/10` (`0` invalid), `v3`: `7/10` (`0` invalid) across all 30 `live local` attempts.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

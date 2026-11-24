@@ -1,0 +1,9 @@
+Classify the ticket into one of: bug,outage,network,auth,storage. Reply with ONLY the single lowercase category word
+Examples:
+Ticket: "Login fails" -> auth
+Ticket: "Web portal completely down" -> outage
+Ticket: "Quota unclear after deleting files" -> storage
+Ticket: "SSL handshake error from proxy" -> network
+Ticket: "Dropdown freezes when selecting date range" -> bug
+Ticket: {title}
+Category:

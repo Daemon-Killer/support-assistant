@@ -1,0 +1,11 @@
+Classify the ticket into exactly one category. Reply with ONLY the single lowecase category word
+
+Categories:
+- network: issues related to timeouts,DNS/SSL proxy or socket/routing issues
+- auth: issues related to login fails , access denied 
+- outage: issues when a service is down or refusing connections
+- storage: issues related to file size,disk space and upload/ quota limits 
+- bug: undesired outcomes in the software like a file didnt download or a wrong response shape 
+
+Ticket: {title}
+Category:

@@ -1,0 +1,302 @@
+[
+  {
+    "case_id": "c-004",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "outage",
+    "predicted": null,
+    "output": "**Categorized Support Category:**  \n**Network Issues**  \n\n**Reasoning:**  \nThe ticket \"Connection Refused\" typically relates to **network connectivity problems** where a client (e.g., application, device) attempts to connect to a server but encounters an error. This could stem from:  \n- The server not listening on the specified port.  \n- Network firewall/ACL blocking the connection.  \n- Incorrect IP address or port configuration.  \n- Server downtime or unavailability.  \n\nThis error is **not client-side** (e.g., application bugs) but **server-side** (e.g., network configuration, firewall rules). Thus, **\"Network Issues\"** is the most accurate and general category for this type of error.  \n\n**Alternative options:**  \n- **Server Errors** (if the focus is on the server's availability).  \n- **Application Connectivity** (if the issue is specific to the client application).  \n\n**Default Recommendation:**  \n**Network Issues** (most inclusive and contextually accurate).",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-004",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "outage",
+    "predicted": "outage",
+    "output": "outage",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-004",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "outage",
+    "predicted": "network",
+    "output": "network",
+    "correct": false,
+    "error": null
+  },
+  {
+    "case_id": "c-007",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "storage",
+    "predicted": null,
+    "output": "The ticket **\"File too large\"** should be categorized under the **\"File Size Limit Exceeded\"** support category. This category directly addresses the core issue of file size limitations, which is a common problem in scenarios involving file uploads, downloads, or data processing. \n\n### Reasoning:\n- **Relevance**: The ticket is about a file being too large, which is a direct issue related to file size limits.\n- **Specificity**: \"File Size Limit Exceeded\" is a standard and precise category for such issues.\n- **Context**: It applies to various contexts (e.g., uploading files, data transfer, processing large files), making it versatile for different platforms or systems.\n\n**Alternative options** could include:\n- **\"Upload/Download Limit\"** (if the context is specific to uploading/downloading).\n- **\"Data Transfer Limit\"** (if the issue is tied to data transfer constraints).\n\nHowever, **\"File Size Limit Exceeded\"** is the most general and accurate categorization for this scenario.",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-007",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "storage",
+    "predicted": "storage",
+    "output": "storage",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-007",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "storage",
+    "predicted": "storage",
+    "output": "storage",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-011",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "auth",
+    "predicted": null,
+    "output": "**Categorized as:**  \n**System/Functionality Issues**  \n\n**Reasoning:**  \nThe ticket involves an issue with the email reset functionality, which is a system-level action. The delay indicates a problem with the system's ability to execute the reset task promptly. This falls under **System/Functionality Issues** as it pertains to the underlying system behavior rather than user account management or external service problems.  \n\n**Alternative Category (if more specific):**  \n**Email Service Delay**  \n*(Sub-category: Account Reset Delay)*  \n\n**Note:** The primary category is **System/Functionality Issues** because the issue stems from the system's inability to complete the reset action in a timely manner.",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-011",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "auth",
+    "predicted": "bug",
+    "output": "bug",
+    "correct": false,
+    "error": null
+  },
+  {
+    "case_id": "c-011",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "auth",
+    "predicted": "bug",
+    "output": "bug",
+    "correct": false,
+    "error": null
+  },
+  {
+    "case_id": "c-012",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "auth",
+    "predicted": null,
+    "output": "**Category:** Support  \n**Subcategory:** Account Management / Password Issues  \n\n**Reasoning:**  \nThe ticket \"Still waiting for password reset email\" falls under account management and password-related issues, which are typically handled in a support category. This ensures the issue is addressed by the appropriate team (e.g., account administrators or support specialists) to resolve the email delivery problem.",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-012",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "auth",
+    "predicted": "auth",
+    "output": "auth",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-012",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "auth",
+    "predicted": "auth",
+    "output": "auth",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-025",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "outage",
+    "predicted": null,
+    "output": "The ticket **\"All API requests get connection refused\"** should be categorized under the **\"Network\"** or **\"Firewall\"** support category. This is because the issue stems from a connectivity problem between the client and the server, likely due to network restrictions, firewall rules, or server configuration issues. \n\n### Key Considerations:\n1. **Nature of the Issue**: The problem is a **network-level error** (e.g., connection refused), not a server-side configuration issue.\n2. **Relevant Categories**: \n   - **Network**: For issues related to connectivity, firewall rules, or network latency.\n   - **Firewall**: If the problem is specifically due to firewall blocking the API endpoint.\n3. **General Support Category**: If the system uses a broader \"Technical Issues\" category, it could fall under that, but **Network** is more precise.\n\n### Final Answer:\n**Support Category: Network** (or **Firewall** if specific to firewall rules).",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-025",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "outage",
+    "predicted": "outage",
+    "output": "outage",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-025",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "outage",
+    "predicted": "network",
+    "output": "network",
+    "correct": false,
+    "error": null
+  },
+  {
+    "case_id": "c-039",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "storage",
+    "predicted": null,
+    "output": "**Categorization:**  \n**Support Category:** **Technical Support**  \n**Subcategory:** **File Size Limitation**  \n\n**Reasoning:**  \nThe ticket involves a technical restriction (25MB file size limit) preventing a PDF upload. This is a **technical issue** rather than a policy violation or user account problem. The support category should reflect the technical nature of the limitation, with the subcategory specifying the specific constraint (file size).",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-039",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "storage",
+    "predicted": "storage",
+    "output": "storage",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-039",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "storage",
+    "predicted": "storage",
+    "output": "storage",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-054",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "network",
+    "predicted": null,
+    "output": "**Categorized as:**  \n**Support**  \n\n**Reasoning:**  \nThe ticket involves a technical issue related to a webhook timeout, which is a **technical problem** requiring troubleshooting or resolution. While the user explicitly requested to categorize it into a **support category**, the most appropriate general support category for this issue is **\"Technical Issues\"** or **\"Service Interruption\"**. However, if the system uses a specific predefined support category (e.g., \"Webhook\" or \"API Issues\"), it would fall under that. Without explicit category definitions, **\"Support\"** is the broadest and most accurate classification for this type of technical problem.",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-054",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "network",
+    "predicted": "network",
+    "output": "network",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-054",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "network",
+    "predicted": "network",
+    "output": "network",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-055",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "network",
+    "predicted": null,
+    "output": "**Categorization:**  \n**Support Category:** **API/Integration Issues**  \n**Subcategory:** **Webhook Timeout Errors**  \n\n**Reasoning:**  \nThe ticket describes a critical issue where an outbound webhook fails to complete within the expected time frame (10 seconds), leading to potential data delivery failures. This falls under **API/Integration Issues** because it involves a service's inability to fulfill a request (webhook). The specific subcategory **Webhook Timeout Errors** highlights the root cause (timeout) and the affected component (webhook).  \n\n**Key Factors:**  \n1. **Nature of the Issue:** API/Integration failure due to timeout.  \n2. **Impact:** Disruption of data flow or service functionality.  \n3. **Severity:** Critical (requires immediate support).  \n\nThis categorization ensures the issue is prioritized and addressed efficiently within the support framework.",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-055",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "network",
+    "predicted": "network",
+    "output": "network",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-055",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "network",
+    "predicted": "network",
+    "output": "network",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-071",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "bug",
+    "predicted": null,
+    "output": "**Categorization:**  \n**Technical Support - Bug Report**  \n\n**Reasoning:**  \nThe ticket describes a functional issue where a valid search query returns no results. This is a **technical defect** in the system's search functionality, requiring resolution by the support team. The issue is not a user-facing request (e.g., feature request) but a **bug** in the system's core functionality. It falls under the **Technical Support** category, specifically a **Bug Report**.  \n\n**Key Tags:**  \n- **Severity:** High (critical search functionality failure)  \n- **Priority:** High (impacts user experience and data accessibility)  \n- **Category:** Technical Support / Bug Report  \n\nThis categorization ensures the issue is prioritized and addressed promptly by the support team.",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-071",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "bug",
+    "predicted": "bug",
+    "output": "bug",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-071",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "bug",
+    "predicted": "bug",
+    "output": "bug",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-072",
+    "prompt_version": "v1",
+    "mode": "live local",
+    "expected": "bug",
+    "predicted": null,
+    "output": "**Categorization:**  \n**Support Category:** **System Issues / Bug Reports**  \n\n**Reasoning:**  \nThe ticket is a technical issue related to the functionality of the \"Filter by closed status\" feature in the support system. The problem arises because the filter is not displaying any results, which is a defect in the system itself rather than a user-related issue. This falls under **System Issues** or **Bug Reports** in the support category, as it requires technical resolution. Moving it to this category ensures it is prioritized for troubleshooting and fixing by the support team.",
+    "correct": false,
+    "error": "invalid_output"
+  },
+  {
+    "case_id": "c-072",
+    "prompt_version": "v2",
+    "mode": "live local",
+    "expected": "bug",
+    "predicted": "bug",
+    "output": "bug",
+    "correct": true,
+    "error": null
+  },
+  {
+    "case_id": "c-072",
+    "prompt_version": "v3",
+    "mode": "live local",
+    "expected": "bug",
+    "predicted": "bug",
+    "output": "bug",
+    "correct": true,
+    "error": null
+  }
+]

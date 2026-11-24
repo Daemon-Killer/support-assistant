@@ -1,0 +1,1 @@
+Categorize this ticket: {title} into a support category

@@ -14,8 +14,8 @@ class AdapterResponse:
 
 
 def generate_reply(prompt:str,mode:Literal["live local","fixture"],model:str="qwen3:1.7b",fixture_path:str | Path = Path("fixtures/day15.json")) -> AdapterResponse:
-    settings = {"num_ctx":2048,"concurrency":1}
-    payload = {"prompt":prompt,"model":model,"stream":False,"options":{"num_ctx":settings["num_ctx"]}}
+    settings = {"num_ctx":2048,"concurrency":1,"temperature":0}
+    payload = {"prompt":prompt,"model":model,"stream":False,"options":{"num_ctx":settings["num_ctx"],"temperature":settings["temperature"]}}
     url = "http://localhost:11434/api/generate"
     if mode == "live local":
         try:
@@ -36,5 +36,6 @@ def generate_reply(prompt:str,mode:Literal["live local","fixture"],model:str="qw
     else:
         raise ValueError(f"Unsupported mode: {mode}")
 
-# res = generate_reply("for the ticket : Requested resource is at capacity this belongs to which category bug,network,outage,storage,auth","live local")
-# print(res)
+if __name__ == "__main__":
+    res = generate_reply("for the ticket : Requested resource is at capacity this belongs to which category bug,network,outage,storage,auth","live local")
+    print(res)
