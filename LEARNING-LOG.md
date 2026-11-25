@@ -135,6 +135,15 @@
 - Result or score: `v1`: `0/10` (`10` invalid), `v2`: `9/10` (`0` invalid), `v3`: `7/10` (`0` invalid) across all 30 `live local` attempts.
 - Next review date and actual API spend: $0.00
 
+## Day 17
+
+- Day and date: Day 17 (2026-11-25)
+- File or commit showing my work: `prompts/v4_structured.txt`, `output_validator.py`, `test_output_validator.py`
+- One example that worked and why: Built `TicketOutput` (`pydantic.BaseModel` with `ConfigDict(extra="forbid")`), `ValidationResult`, and `validate_output(...)` enforcing syntax (`json.loads`), schema (`model_validate`), and source-evidence grounding (`ticket_id` must appear in `ticket_text` or `known_ids`, while `ticket_id=None` is accepted when absent). Live-tested `prompts/v4_structured.txt` on `qwen3:1.7b` (`Bug T-19: checkout fails` → `"T-19"`, `Login fails` → `null`).
+- One failure I tested or mistake I made: Tested malformed JSON (`syntax`), unknown category `"billing"` & unexpected `"illegal_field"` (`schema`), and invented `ticket_id: "c-011"` on `"Login fails"` (`source_evidence`). Also caught a subtle Pydantic v2 bug (`ticket_config` instead of reserved `model_config`) and unreachable nested `try/except` in `output_validator.py`. Noted that a schema-valid + grounded output like `{"category": "bug", "urgency": "medium", "ticket_id": null}` for `"Reset email delayed"` (`auth`) still passes `validate_output` because the validator checks structure and ID grounding, not semantic category correctness.
+- Result or score: `31 passed` in `pytest -q` (6 new validator tests + 25 existing tests).
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
