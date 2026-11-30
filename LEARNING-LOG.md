@@ -144,6 +144,15 @@
 - Result or score: `31 passed` in `pytest -q` (6 new validator tests + 25 existing tests).
 - Next review date and actual API spend: $0.00
 
+## Day 18
+
+- Day and date: Day 18 (2026-11-30)
+- File or commit showing my work: `model_adapter.py`, `test_model_adapter.py`
+- One example that worked and why: Added per-attempt timeout (`per_attempt_timeout_s`), total deadline budget (`total_budget_s`), bounded retry backoff (`sleep(min(backoff_s, remaining))`), caller cancellation (`is_cancelled`), and injectable `transport`/`clock`/`sleep` to `model_adapter.py`. Verified the Day 18 deadline trace offline (`total_budget_s=1.0`, `per_attempt_timeout_s=0.6`, `backoff_s=0.15`): attempt 1 took `0.4s` and timed out, and attempt 2 received `0.45s` (`1.0 - 0.4 - 0.15`) and succeeded (`attempts=2`).
+- One failure I tested or mistake I made: Tested caller cancellation during backoff (`calls=1`, `error_type="caller_cancelled"`), non-retryable invalid JSON (`attempts=1`, `error_type="invalid_response"`), non-retryable `400` client error (`attempts=1`, `error_type="client_error_non_retryable"`), and all-attempts timeout exhaustion (`attempts=3`, `error_type="timeout_exhausted"`). Also caught `from sys import last_traceback, last_type` auto-import, `'timeout_exhaused'` typo, and passing `fake_transport` positionally instead of keyword-only `transport=fake_transport`.
+- Result or score: `36 passed` in `pytest -q` (5 new offline adapter failure tests + 31 existing tests).
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

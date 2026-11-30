@@ -1,3 +1,4 @@
+from textwrap import dedent
 import json
 import httpx
 from pathlib import Path
@@ -47,16 +48,34 @@ def generate_reply(prompt:str,mode:Literal["live local","fixture"],model:str="qw
                 if not isinstance(data.get("response"),str):
                     raise ValueError("response is not of type str")
                 return AdapterResponse(ok = True,mode = "live local",settings=settings,model=model,text = data["response"],attempts=attempt,elapsed_ms =round(max(0.0,clock()-start_s)*1000,2))
-            except (httpx.HTTPError,ValueError,json.JSONDecodeError)as err:
-                print(f"failed : {err}")
+            except (ValueError,json.JSONDecodeError)as err:
                 return AdapterResponse(ok = False,mode = "live local",settings=settings,model=model,error=str(err),error_type="invalid_response",attempts=attempt)
+            except httpx.HTTPStatusError as err:
+                status = err.response.status_code
+                if 400<=status<500 and status not in (408,429):
+                    return AdapterResponse(ok = False,mode='live local',settings=settings,
+                    model = model,error=str(err),error_type='client_error_non_retryable',attempts=attempt)
+                last_error_type ,last_error = "http_or_network_error",str(err)
+            except httpx.TimeoutException as err:
+                last_error_type,last_error = 'timeout_exhausted',str(err)
+                # return AdapterResponse(ok = False,mode='live local',settings=settings,
+                # model = model,error=str(err),error_type='timeout_exhausted',attempts=attempt)
+            except httpx.HTTPError as err:
+                last_error_type ,last_error = "http_or_network_error",str(err)
+            if attempt==max_attempts:
+                break
+            remaining = deadline-clock()
+            if(remaining<=0):
+                return AdapterResponse(ok=False,mode='live local',settings=settings,model=model,error_type='timeout_exhausted',error="Time budget exhaused",attempts=attempt,elapsed_ms=round(max(0.0,clock()-start_s)*1000,2))
+            sleep(min(backoff_s,remaining))
+        return AdapterResponse(ok=False,mode='live local',settings=settings,model=model,error_type=last_error_type,error=last_error,attempts = max_attempts,elapsed_ms=round(max(0.0,clock()-start_s)*1000,2))
     elif mode == "fixture": 
         try:
             fixture_path = Path(fixture_path).read_text(encoding="utf-8")
             data = json.loads(fixture_path)
             return AdapterResponse(ok = True,mode = "fixture",settings = data.get("settings",settings),model = data.get("model",model),text = data["text"])
         except (FileNotFoundError,OSError,KeyError,json.JSONDecodeError) as err:
-            return AdapterResponse(ok = False,mode = "fixture",settings=settings,model=model,error = str(err))
+            return AdapterResponse(ok = False,mode = "fixture",settings=settings,model=model,error = str(err),error_type='fixture_error')
     else:
         raise ValueError(f"Unsupported mode: {mode}")
 
