@@ -153,6 +153,15 @@
 - Result or score: `36 passed` in `pytest -q` (5 new offline adapter failure tests + 31 existing tests).
 - Next review date and actual API spend: $0.00
 
+## Day 19
+
+- Day and date: Day 19 (2026-12-01)
+- File or commit showing my work: `cost_estimate.py`, `test_cost_estimate.py`, `measure_calls.py`, `day19_measurements.json`, `model_adapter.py`
+- One example that worked and why: Extended `model_adapter.py` to capture `num_predict`, `input_tokens`, `output_tokens`, `done_reason`, `truncated`, and `tokens_missing`, and built `cost_estimate.py` to sum tokens across retries, flag missing token counts (`tokens_missing=True`), and keep `actual_local_api_spend_usd = 0.0`. Hand-verified hypothetical API cost on `v4_repeat` (`242` in, `128` out → `$0.000313`) + `v1_capped` (`28` in, `8` out → `$0.000026`) = `$0.000339` at `$0.50/1M` input & `$1.50/1M` output vs `$0.00` local spend.
+- One failure I tested or mistake I made: Observed `v4` cold-start timing out (`62297.0 ms`, `ok=False`, missing tokens flagged by `estimate_cost`), and observed `truncated=True` (`done_reason="length"`) on both `v4_repeat` (`num_predict=128`, `text=""` because `qwen3:1.7b` spent all 128 tokens thinking) and `v1_capped` (`num_predict=8`). Explained why `temperature=0` alone does not guarantee identical outputs across hardware/runtimes/revisions: tiny floating-point rounding differences can flip near-tie logits and cascade into different subsequent tokens.
+- Result or score: `42 passed` in `pytest -q` + live measurements saved in `day19_measurements.json`.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

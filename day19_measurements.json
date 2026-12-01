@@ -1,0 +1,66 @@
+{
+  "runs": [
+    {
+      "run": "v4",
+      "model": "qwen3:1.7b",
+      "settings": {
+        "num_ctx": 2048,
+        "concurrency": 1,
+        "temperature": 0,
+        "num_predict": 128
+      },
+      "elapsed_ms": 62297.0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "done_reason": null,
+      "tokens_missing": false,
+      "truncated": false,
+      "text": null,
+      "ok": false
+    },
+    {
+      "run": "v4_repeat",
+      "model": "qwen3:1.7b",
+      "settings": {
+        "num_ctx": 2048,
+        "concurrency": 1,
+        "temperature": 0,
+        "num_predict": 128
+      },
+      "elapsed_ms": 45391.0,
+      "input_tokens": 242,
+      "output_tokens": 128,
+      "done_reason": "length",
+      "tokens_missing": false,
+      "truncated": true,
+      "text": "",
+      "ok": true
+    },
+    {
+      "run": "v1_capped",
+      "model": "qwen3:1.7b",
+      "settings": {
+        "num_ctx": 2048,
+        "concurrency": 1,
+        "temperature": 0,
+        "num_predict": 8
+      },
+      "elapsed_ms": 2656.0,
+      "input_tokens": 28,
+      "output_tokens": 8,
+      "done_reason": "length",
+      "tokens_missing": false,
+      "truncated": true,
+      "text": "",
+      "ok": true
+    }
+  ],
+  "cost_estimate": {
+    "total_input_tokens": null,
+    "total_output_tokens": null,
+    "attempts_count": 3,
+    "tokens_missing": true,
+    "estimated_api_cost_usd": null,
+    "actual_local_api_spend_usd": 0.0
+  }
+}
