@@ -65,3 +65,35 @@ def test_client_error_not_retried():
     assert res.ok is False
     assert res.attempts ==1
     assert res.error_type =='client_error_non_retryable'
+
+
+def test_captures_token_counts_and_num_predict():
+    def fake_transport(url,payload,timeout_s):
+        assert payload["options"]["num_predict"] == 64
+        return httpx.Response(200,json={"response":"auth","done_reason":"stop","prompt_eval_count":120,"eval_count":15},request=httpx.Request("POST",url))
+    res = generate_reply("login fails",'live local',num_predict=64,transport=fake_transport)
+
+    assert res.input_tokens ==120
+    assert res.output_tokens == 15
+    assert res.truncated == False
+    assert res.done_reason == "stop"
+    assert res.tokens_missing == False
+
+def test_missing_token_counts_flagged_not_zeroed():
+    def fake_transport(url,payload,timeout_s):
+        return httpx.Response(200,json={"response":"auth","done_reason":"stop"},request=httpx.Request("POST",url)) # eval and prompt eval omitted hence None 
+    res = generate_reply("login fails",'live local',num_predict=128,transport=fake_transport)
+    assert res.tokens_missing==True
+    assert res.input_tokens == None
+    assert res.output_tokens == None
+    assert res.done_reason == "stop"
+
+def test_truncated_when_done_reason_is_length():
+    def fake_transport(url,payload,timeout_s):
+        assert "num_predict" not in payload["options"]
+        return httpx.Response(200,json={"response":"auth","done_reason":"length","prompt_eval_count":1,"eval_count":22},request=httpx.Request("POST",url))
+    res = generate_reply("login fails",'live local',transport=fake_transport,num_predict=None)
+    assert res.truncated==True
+    assert res.done_reason=="length"   
+    assert res.input_tokens==1
+    assert res.output_tokens==22
