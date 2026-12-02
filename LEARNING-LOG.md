@@ -162,6 +162,15 @@
 - Result or score: `42 passed` in `pytest -q` + live measurements saved in `day19_measurements.json`.
 - Next review date and actual API spend: $0.00
 
+## Day 20
+
+- Day and date: Day 20 (2026-12-01 to 2026-12-03)
+- File or commit showing my work: `api.py`, `test_api.py`, `fixtures/day20_classify.json`
+- One example that worked and why: Wired `POST /tickets/classify` in `api.py` using `prompts/v4_structured.txt` (`num_predict=512`), `generate_reply` via FastAPI `Depends(get_adapter)`, and `validate_output`, returning typed `ClassifyResponse` JSON with explicit `source_mode`, `attempts`, and `elapsed_ms`. Verified a real `live local` request (`"Bug T-19: checkout fails"`) returning `200` (`category="bug"`, `urgency="medium"`, `ticket_id="T-19"`, `attempts=1`, `elapsed_ms=15031.0`) and offline `fixture` replay returning `200` (`source_mode="fixture"`, `category="auth"`).
+- One failure I tested or mistake I made: Tested `422` on blank `title`, injected malformed model JSON (`502`, `error_type="syntax"`), injected timeout (`504`, `error_type="timeout_exhausted"`, `attempts=3`), and injected provider outage (`502`, `error_type="http_or_network_error"`, `attempts=3`)—all offline via `app.dependency_overrides[get_adapter]` with zero real network calls. Also caught `checkpoint/api.py` shadowing root `api.py` in full `pytest` (verified with `pytest --ignore=checkpoint -q`) and a missing `return` in `fake_transport`.
+- Result or score: Week 3 Gate **PASSED** — Quiz `9/10`, Practical `100/100` (`40/40` behavior, `25/25` tests/evidence, `20/20` explanation, `15/15` reproducibility). `41 passed` in `pytest --ignore=checkpoint -q`.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

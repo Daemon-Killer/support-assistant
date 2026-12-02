@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "mode": "live local",
+  "settings": {
+    "num_ctx": 2048,
+    "concurrency": 1
+  },
+  "model": "qwen3:1.7b",
+  "text": "{\"category\": \"auth\", \"urgency\": \"high\", \"ticket_id\": null}",
+  "error": null
+}
