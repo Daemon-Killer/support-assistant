@@ -10,7 +10,7 @@ def test_injected_timeout():
     def fake_adapter(prompt,mode,**kwargs):
         return generate_reply(prompt,mode,**kwargs,transport=fake_transport,clock=lambda:0.0,sleep=lambda _:None)
 
-    app.dependency_overrides[get_adapter] = lambda: fake_adapter
+    app.dependency_overrides[get_adapter] = lambda: fake_adapter # wherever get_adapter is being called swap that function to fake_adapter ie inst of get_adapter fn now fake_adapter will be called for tests 
     try:
         res = client.post("/tickets/classify",json={"title":"Login fails","mode":"live local"})
         assert res.status_code==504

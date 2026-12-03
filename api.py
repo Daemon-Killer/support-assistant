@@ -11,7 +11,7 @@ from normalizer import normalize_ticket
 
 
 app = FastAPI()
-class ClassifyRequest(BaseModel):
+class ClassifyRequest(BaseModel): # sort of like a interface where you dont need to check for nullable etc Fastapi does that for me 
     title:str
     mode:Literal["live local","fixture"] = 'live local'
 class ClassifyResponse(BaseModel):
@@ -37,7 +37,7 @@ def normalize(ticket:dict[str,Any]):
         raise HTTPException(status_code=422,detail=str(err))
 
 @app.post("/tickets/classify",response_model=ClassifyResponse)
-def classify(req:ClassifyRequest,adapter=Depends(get_adapter)):
+def classify(req:ClassifyRequest,adapter=Depends(get_adapter)): # adapter is not a reserved keyword; basically it means before calling classify() call getAdapter and returns its value ie generate_reply and return it here
     if not req.title.strip():
         raise HTTPException(status_code=422,detail="item must not be empty")
     model_name = os.getenv("MODEL_NAME","qwen3:1.7b")
@@ -50,7 +50,7 @@ def classify(req:ClassifyRequest,adapter=Depends(get_adapter)):
         return JSONResponse(status_code=code,content=body.model_dump())
     val = validate_output(res.text or "",req.title)
     if not val.ok:
-        return JSONResponse(status_code=502,content=ClassifyResponse(ok=False,source_mode=res.mode,error_type=val.error_type,error=val.error,attempts=res.attempts,elapsed_ms=res.elapsed_ms).model_dump()) # whats model dump?
+        return JSONResponse(status_code=502,content=ClassifyResponse(ok=False,source_mode=res.mode,error_type=val.error_type,error=val.error,attempts=res.attempts,elapsed_ms=res.elapsed_ms).model_dump()) # model_dump is just converting the ClassifyResponse Object to a serialzable dict for json.dumps
     if val.ok:
         return ClassifyResponse(ok=True,source_mode=res.mode,category=val.data.category,urgency=val.data.urgency,ticket_id=val.data.ticket_id,attempts=res.attempts,elapsed_ms=res.elapsed_ms)
 
