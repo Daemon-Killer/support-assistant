@@ -171,6 +171,15 @@
 - Result or score: Week 3 Gate **PASSED** — Quiz `9/10`, Practical `100/100` (`40/40` behavior, `25/25` tests/evidence, `20/20` explanation, `15/15` reproducibility). `41 passed` in `pytest --ignore=checkpoint -q`.
 - Next review date and actual API spend: $0.00
 
+## Day 21
+
+- Day and date: Day 21 (2026-12-03)
+- File or commit showing my work: `prompts/v4_structured.txt`, `prompt_comparison_report.json`, `api.py`, `test_api.py`
+- One example that worked and why: Compared prompt versions from Day 16 (`v1` `0/10` with `10` `invalid_output`, `v2` `9/10`, `v3` `7/10`) and carried forward `v4_structured` for Week 4. It keeps `v2`'s explicit category definitions (which resolved `c-004` and `c-025` `"Connection Refused"` → `outage`) while adding structured JSON output (`category`, `urgency`, `ticket_id`) for `validate_output` and `/tickets/classify`.
+- One failure I tested or mistake I made: Contrasted non-retryable client `4xx` input validation (`test_classify_blank_title_returns_422` → `422`, `0` adapter calls) against bounded provider `5xx` outage/timeout retries (`test_classify_outage_bounded` → `502`, `error_type="http_or_network_error"`, `attempts=3`; `test_injected_timeout` → `504`, `error_type="timeout_exhausted"`, `attempts=3`). Decision retained: keep `v4_structured` with `num_predict=512` (reversing `num_predict=128` after Day 19 truncation). Remaining uncertainty: whether `v4_structured` misclassifies `c-011`-style `"Reset email delayed"` (`bug` vs `auth`) across the full dev set.
+- Result or score: `5 passed` in `pytest -v test_api.py` (`36 passed` in `pytest -q --ignore=checkpoint --ignore=test_benchmark.py`). Week 3 complete.
+- Next review date and actual API spend: 2026-12-12 | $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
