@@ -1,3 +1,4 @@
+from collections import Counter
 from output_validator import validate_output
 from model_adapter import generate_reply
 import json
@@ -61,3 +62,10 @@ def evaluate(split:str="dev",mode:str="live local"):
                     }}
             f.write(json.dumps(record)+"\n")
     return out_path
+
+def aggregate(jsonl_path):
+    rows = [json.loads(line) for line in open(jsonl_path,encoding="utf-8") as f: if line.strip()]
+    statuses = Counter(r["service_outcome"]["status"] for r in rows)
+    exact = sum(1 for r in rows if (r["prediction"] or {}).get("category")==r["gold_label"])
+    return {"total":len(rows),"statuses":dict(statuses),"accuracy":exact/len(rows) if rows else 0.0}
+    
