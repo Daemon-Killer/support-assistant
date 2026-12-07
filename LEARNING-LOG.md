@@ -180,6 +180,15 @@
 - Result or score: `5 passed` in `pytest -v test_api.py` (`36 passed` in `pytest -q --ignore=checkpoint --ignore=test_benchmark.py`). Week 3 complete.
 - Next review date and actual API spend: 2026-12-12 | $0.00
 
+## Day 22
+
+- Day and date: Day 22 (2026-12-03 to 2026-12-07)
+- File or commit showing my work: `eval/rubric.md`
+- One example that worked and why: Designed a 3-layer evaluation rubric separating `service_outcome` (infra/timeouts), `automatic_checks` (`json.loads` syntax, Pydantic `TicketOutput` schema, category/urgency membership, exact category match, and `ticket_id` grounding), and `human_assessment` (ambiguity). Verified the denominator rule on `17` dev cases with `2` timeouts (`12/17` end-to-end vs. `12/15` completed-only) so timeouts stay in the end-to-end denominator.
+- One failure I tested or mistake I made: Distinguished a schema failure (`"category": "incident"`, rejected by `TicketOutput` `Literal`) from a well-formed but wrong label (`c-004` `"Connection Refused"` predicted `"network"` instead of `"outage"`), an invented ID (`"T-001"` / `"T-800"` absent from input text, even if present in `tickets.jsonl`), and an ambiguous `dev` case (`c-011` `"Reset email delayed"`, `"auth"` vs. `"bug"`).
+- Result or score: `eval/rubric.md` complete; all 4 failure modes and ambiguous walkthrough documented.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
