@@ -207,6 +207,15 @@
 - Result or score: `15/17` (`0.8824`) on `dev` classification subset (`+2` improved, `2` stayed wrong, `0` regressions); `39 passed` in `pytest -q --ignore=checkpoint --ignore=test_benchmark.py`.
 - Next review date and actual API spend: $0.00
 
+## Day 25
+
+- Day and date: Day 25 (2026-12-08)
+- File or commit showing my work: `repeat_trials.py`, `eval/runs/day25_3trials_live_local.jsonl`
+- One example that worked and why: Froze 10 balanced `dev` IDs (`c-011`, `c-013`, `c-071`, `c-073`, `c-054`, `c-056`, `c-025`, `c-026`, `c-007`, `c-039`) and ran 3 live `LLM_V4` trials (`30` attempts) vs. deterministic Week 2 baselines on the same 10 cases. `5/10` tickets were `3/3` consistent (`c-013`, `c-039`, `c-054`, `c-056`, `c-071`), and `LLM_V4` generalized on `c-026` (`"refusing connections"` → `outage` on `2/3` trials) where `word_rule` missed (`bug`).
+- One failure I tested or mistake I made: `LLM_V4` scored `21/30` (`70.0%` end-to-end) vs. `word_rule` `8/10` (`80.0%`, `<1 ms`, `0` variation), even though completed-valid accuracy was `21/23` (`91.3%`): `4/10` tickets flipped across trials (`2` cold-start `timeout_exhausted` on Trial 1 at `62.3s` for `c-007`, `c-011`; `5` `syntax` errors including `c-025` `3/3` and `c-026`, `c-073` on Trial 1). On `c-011`, Trial 1 is scored as `service_outcome.status="timeout_exhausted"` while Trials 2–3 (`bug`) are `category_exact_match=false` / `human_assessment="acceptable_alternative"`. Decision: `word_rule` wins right now for deterministic `<1 ms` category routing, while `LLM_V4` is needed for messy phrasing/typos (`c-073`, `c-026`) and `urgency`/`ticket_id` once cold-start timeouts and JSON syntax reliability are tightened.
+- Result or score: `30` labeled live attempts saved (`21/30 = 70.0%` end-to-end, `21/23 = 91.3%` completed-valid, `4.7–62.3s`) vs. `word_rule` `8/10` (`80.0%`), `majority` `2/10`, `ml` `2/10`.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
