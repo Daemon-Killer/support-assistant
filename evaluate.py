@@ -3,11 +3,13 @@ from output_validator import validate_output
 from model_adapter import generate_reply
 import json
 from pathlib import Path
+import argparse
 root = Path(__file__).resolve().parent / "data"/"tickets"
 manifest_path = root / "split_manifest.json"
 file_path = root/"tickets.jsonl"
 prompt_path = Path(__file__).resolve().parent/"prompts"
 fixture_path = Path(__file__).resolve().parent/"fixtures"/"day20_classify.json"
+categories = ["auth","outage","storage","bug","network"]
 def load_cases(split:str)->list[dict]:
     manifest = json.loads(manifest_path.read_text("utf-8"))
     dev_ids = set(manifest[split])
@@ -64,8 +66,38 @@ def evaluate(split:str="dev",mode:str="live local"):
     return out_path
 
 def aggregate(jsonl_path):
-    rows = [json.loads(line) for line in open(jsonl_path,encoding="utf-8") as f: if line.strip()]
+    # rows = [json.loads(line) for line in with open(jsonl_path,encoding="utf-8") as f: if line.strip()]
+    per_class = {}
+    with open(jsonl_path,encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
     statuses = Counter(r["service_outcome"]["status"] for r in rows)
+    validation_errors = Counter(r["automatic_checks"]["error_type"] for r in rows if r["automatic_checks"] is not None and r["automatic_checks"]["error_type"] is not None)
+    for cat in categories:
+        # gold = r["gold_label"]
+        # pred = (r["prediction"] or {}).get("category")
+        tp = sum(1 for r in rows if r["gold_label"]==cat and (r["prediction"] or {}).get("category")==cat)
+        fp = sum(1 for r in rows if r["gold_label"]!=cat and (r["prediction"] or {}).get("category")==cat)
+        fn = sum(1 for r in rows if r["gold_label"]==cat and (r["prediction"] or {}).get("category")!=cat)
+        support = tp+fn
+        precision = tp/(tp+fp) if tp+fp>0 else 0.0
+        recall = tp/(tp+fn) if tp+fn>0 else 0.0
+        f1 = 2*tp/(2*tp+fp+fn) if 2*tp+fn+fp>0 else 0.0
+        per_class[cat] = {"tp":tp,"fp":fp,"fn":fn,"support":round(support,4),"precision":round(precision,4),"f1":round(f1,4),"recall":round(recall,4)}           
+            
     exact = sum(1 for r in rows if (r["prediction"] or {}).get("category")==r["gold_label"])
-    return {"total":len(rows),"statuses":dict(statuses),"accuracy":exact/len(rows) if rows else 0.0}
-    
+    return {"total":len(rows),"statuses":dict(statuses),"accuracy":exact/len(rows) if rows else 0.0,"validation_errors":dict(validation_errors),"per_class":per_class,"unsupported_fields":rows[0].get("unsupported_fields",[]) if rows else []}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split",default="dev")
+    parser.add_argument("--mode",default="live local")
+    parser.add_argument("--aggregate",default=None)
+    args = parser.parse_args()
+
+    if args.aggregate:
+        print(json.dumps(aggregate(args.aggregate),indent=2))
+    else:
+        out_path = evaluate(args.split,args.mode)
+        print(f"Saved: {out_path}")
+        print(json.dumps(aggregate(out_path),indent=2))

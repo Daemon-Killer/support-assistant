@@ -189,6 +189,15 @@
 - Result or score: `eval/rubric.md` complete; all 4 failure modes and ambiguous walkthrough documented.
 - Next review date and actual API spend: $0.00
 
+## Day 23
+
+- Day and date: Day 23 (2026-12-08)
+- File or commit showing my work: `evaluate.py`, `test_evaluate.py`, `eval/runs/dev_live_local.jsonl`, `eval/runs/dev_baseline_*.jsonl`
+- One example that worked and why: Built `evaluate.py` with `--split`, `--mode`, and offline `--aggregate` CLI flags, saving one inspectable JSONL row per case and recomputing per-class TP/FP/FN/support/precision/recall/F1 and failure totals from disk without calling Ollama. On the `17` `dev` classification cases, `LLM_V4` (`dev_live_local.jsonl`) scored `0.7647` (`13/17`, `auth` F1 `0.8889`, `storage` `1.0`, `bug` `0.8571`, `network` `0.75`) vs `word_rule` `0.7059` (`12/17`), `ml` `0.2353` (`4/17`), and `majority` `0.1765` (`3/17`), with baseline `unsupported_fields: ["urgency", "ticket_id"]` reported separately.
+- One failure I tested or mistake I made: Observed `1` `syntax` error (`Expecting value: line 1 column 1`) and `0/3` recall on `outage` (`dev_live_local.jsonl`), keeping the `syntax` failure in the `17` end-to-end denominator (`13/17` rather than `13/16`). Also caught `open(...) as f` inside a list comprehension, `from evaluate.py import ...`, and missing zero-division guard on `f1` (verified via `test_aggregate_reconciles_synthetic_rows`).
+- Result or score: `3 passed` in `test_evaluate.py` (`39 passed` in `pytest -q --ignore=checkpoint --ignore=test_benchmark.py`).
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
