@@ -198,6 +198,15 @@
 - Result or score: `3 passed` in `test_evaluate.py` (`39 passed` in `pytest -q --ignore=checkpoint --ignore=test_benchmark.py`).
 - Next review date and actual API spend: $0.00
 
+## Day 24
+
+- Day and date: Day 24 (2026-12-08)
+- File or commit showing my work: `prompts/v4_structured.txt`, `eval/runs/dev_live_local_before_day24.jsonl`, `eval/runs/dev_live_local.jsonl`, `test_evaluate.py`
+- One example that worked and why: Grouped the 4 `dev` failures from Day 23 (`c-004`, `c-025` symptom `wrong label` `network`; `c-026` symptom `parse error`/`syntax`; `c-011` `ambiguous gold label`) and targeted the largest group (`outage` vs `network`, 3/4 failures) with one prompt edit in `prompts/v4_structured.txt` excluding `"connection refused"` from `network` and clarifying dropped/refused connections under `outage`. Rerunning all `17` `dev` classification cases with identical settings improved accuracy from `13/17` (`0.7647`, `outage` F1 `0.00`, `1` `syntax` error) to `15/17` (`0.8824`, `outage` F1 `0.80`, `0` `syntax` errors, `0` regressions): `c-004` (`network` → `outage`) and `c-026` (`syntax` → `outage`) both fixed.
+- One failure I tested or mistake I made: Two cases stayed wrong after the single prompt edit: `c-025` (`"All API requests get connection refused"`, `outage` → `network`) and `c-011` (`"Reset email delayed"`, `auth` → `bug`). Saved both before/after JSONL runs (`dev_live_local_before_day24.jsonl` and `dev_live_local.jsonl`) for inspection.
+- Result or score: `15/17` (`0.8824`) on `dev` classification subset (`+2` improved, `2` stayed wrong, `0` regressions); `39 passed` in `pytest -q --ignore=checkpoint --ignore=test_benchmark.py`.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

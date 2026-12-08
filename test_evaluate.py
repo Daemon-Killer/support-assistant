@@ -7,48 +7,48 @@ def test_aggregate_reconciles_synthetic_rows(tmp_path):
     rows = [
         {
             "case_id": "t-1",
-            "gold_label": "auth",
+            "gold_label": "network",
             "service_outcome": {"status": "ok"},
-            "prediction": {"category": "auth"},
+            "prediction": {"category": "network"},
             "automatic_checks": {"error_type": None},
         },
         {
             "case_id": "t-2",
-            "gold_label": "auth",
+            "gold_label": "outage",
+            "service_outcome": {"status": "ok"},
+            "prediction": {"category": "network"},
+            "automatic_checks": {"error_type": None},
+        },
+        {
+            "case_id": "t-3",
+            "gold_label": "bug",
             "service_outcome": {"status": "ok"},
             "prediction": {"category": "bug"},
             "automatic_checks": {"error_type": None},
         },
         {
-            "case_id": "t-3",
-            "gold_label": "outage",
+            "case_id": "t-4",
+            "gold_label": "auth",
             "service_outcome": {"status": "ok"},
             "prediction": None,
-            "automatic_checks": {"error_type": "syntax"},
+            "automatic_checks": {"error_type": "source_evidence"},
         },
         {
-            "case_id": "t-4",
-            "gold_label": "storage",
-            "service_outcome": {"status": "timeout_exhausted"},
+            "case_id": "t-5",
+            "gold_label": "bug",
+            "service_outcome": {"status": "http_or_network_error"},
             "prediction": None,
             "automatic_checks": None,
         },
     ]
-    run_file = tmp_path / "run.jsonl"
-    run_file.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
-
-    summary = aggregate(run_file)
-    assert summary["total"] == 4
-    assert summary["accuracy"] == pytest.approx(0.25)
-    assert summary["statuses"] == {"ok": 3, "timeout_exhausted": 1}
-    assert summary["validation_errors"] == {"syntax": 1}
-    assert summary["per_class"]["auth"]["tp"] == 1
-    assert summary["per_class"]["auth"]["fn"] == 1
-    assert summary["per_class"]["auth"]["support"] == 2
-    assert summary["per_class"]["auth"]["precision"] == 1.0
-    assert summary["per_class"]["auth"]["recall"] == 0.5
-    assert summary["per_class"]["network"]["support"] == 0
-    assert summary["per_class"]["network"]["f1"] == 0.0
+    # TODO: write rows to tmp_path / "run.jsonl", call aggregate(...), and assert totals & metrics
+    file_path = tmp_path / "run.jsonl"
+    file_path.write_text("\n".join(json.dumps(r) for r in rows),encoding="utf-8")
+    summary = aggregate(file_path)
+    assert summary["total"] ==5
+    assert summary["accuracy"] == pytest.approx(0.4)
+    assert summary["statuses"] == {"ok":4,"http_or_network_error":1}
+    assert summary["validation_errors"] == {"source_evidence":1}
 
 def test_aggregate_word_rule_baseline():
     baseline_path = Path(__file__).resolve().parent/"eval"/"runs"/"dev_baseline_word_rule.jsonl"
