@@ -216,6 +216,15 @@
 - Result or score: `30` labeled live attempts saved (`21/30 = 70.0%` end-to-end, `21/23 = 91.3%` completed-valid, `4.7–62.3s`) vs. `word_rule` `8/10` (`80.0%`), `majority` `2/10`, `ml` `2/10`.
 - Next review date and actual API spend: $0.00
 
+## Day 26
+
+- Day and date: Day 26 (2026-12-09)
+- File or commit showing my work: `eval/held_out_report.md`, `eval/runs/held_out_live_local.jsonl`, `eval/runs/held_out_word_rule.jsonl`, `README.md`, `eval/job_ads_mapping.md`, `evaluate.py`
+- One example that worked and why: Froze commit `760d6fa` (`prompts/v4_structured.txt`, `qwen3:1.7b`, `num_predict=512`, `word_based_rule`, `eval/rubric.md`) before opening `held_out` once across all `20` cases (`17` classification + `3` `validation_reject`). On unseen families, `LLM_V4` beat `word_rule` (`11/17 = 64.71%` vs `7/17 = 41.18%`, and `11/12 = 91.7%` when JSON was valid), while `normalizer.py` rejected `3/3` (`100%`) `validation_reject` cases (`c-008`, `c-090`, `c-091`).
+- One failure I tested or mistake I made: Observed `5/17` `syntax` errors (`c-027`, `c-028`, `c-036`, `c-074`, `c-075`, `7.5–11.0s`) and `1` wrong label (`c-009`: `outage` → `storage`) on `held_out`, while `word_rule` dropped from `70.6%` on `dev` to `41.2%` (`0/3` `network`, `10` `bug` false positives). Preserved `held_out` untouched without post-hoc prompt tuning, drafted Release A `README.md`, and mapped 5 real job postings with honest gaps in `eval/job_ads_mapping.md`.
+- Result or score: `held_out` `LLM_V4` `11/17` (`0.6471`) vs `word_rule` `7/17` (`0.4118`), `validation_reject` `3/3`; `44 passed` in `pytest -q --ignore=checkpoint`.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
