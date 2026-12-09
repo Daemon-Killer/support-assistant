@@ -225,6 +225,15 @@
 - Result or score: `held_out` `LLM_V4` `11/17` (`0.6471`) vs `word_rule` `7/17` (`0.4118`), `validation_reject` `3/3`; `44 passed` in `pytest -q --ignore=checkpoint`.
 - Next review date and actual API spend: $0.00
 
+## Day 27
+
+- Day and date: Day 27 (2026-12-09)
+- File or commit showing my work: `output_validator.py`, `test_output_validator.py`, `requirements.txt`, `README.md`, tag `release-a`
+- One example that worked and why: Passed Quiz 4 (`8/10`) and Gate A verification: ran live-local `POST /tickets/classify` (`"Login fails after password reset"` → `200`, `auth`, `3967.87 ms`), verified all injected failures (`422`, `502` syntax, `504` timeout, `502` outage) in `test_api.py`, and traced `held_out` failure `c-027` (`raw_output=""`, `syntax`, `7545.64 ms`) and `c-009` (`storage` vs `outage`) while preserving Day 26's frozen `held_out` scores at `27ffef2`. Added pinned `requirements.txt` and Gate A verdicts to `README.md`.
+- One failure I tested or mistake I made: Reproduced and fixed a new defect in `output_validator.py`: `ticket_id: ""` previously returned `ok=True` because `"" in ticket_text` is `True` in Python. Added `test_empty_ticket_id_rejected` (`test_output_validator.py`), caught a missing `not` on the first fix attempt (`2 failed`), then fixed `if not validated.ticket_id.strip():` (`7 passed` in `test_output_validator.py`, `45 passed` full suite). Also observed live-local `"Bug T-19: checkout fails"` hallucinating `"c-19"`, caught by `source_evidence` (`502`).
+- Result or score: Gate A **PASSED** — Quiz 4 `8/10`, Practical `95/100` (`40/40` behavior, `25/25` tests/evidence, `15/20` explanation, `15/15` reproducibility). `45 passed` in `pytest -q --ignore=checkpoint`. Tagged `release-a`.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

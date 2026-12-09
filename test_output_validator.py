@@ -32,3 +32,8 @@ def test_unexpected_category_and_extra_field(bad_json):
     res = validate_output(bad_json,"Network timeout")
     assert res.ok is False
     assert res.error_type=="schema"
+
+def test_empty_ticket_id_rejected():
+    res = validate_output('{"category":"bug","ticket_id":"","urgency":"low"}',"login fails")
+    assert res.ok is False
+    assert res.error_type =="source_evidence"

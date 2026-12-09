@@ -7,7 +7,7 @@ A FastAPI ticket-normalization and classification service comparing a determinis
 ```bash
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install fastapi uvicorn httpx pydantic pytest scikit-learn
+pip install -r requirements.txt
 ```
 
 For live local inference, install [Ollama](https://docs.ollama.com/quickstart) and pull the local model:
@@ -20,7 +20,7 @@ No API keys or secrets are required or committed; optional `MODEL_NAME` env var 
 
 ## Demo & Verification Commands
 
-Run the offline test suite (`44 passed` excluding `checkpoint/`):
+Run the offline test suite (`45 passed` excluding `checkpoint/`):
 
 ```bash
 .venv/bin/pytest -q --ignore=checkpoint
@@ -87,3 +87,16 @@ Full freeze record and case-level breakdown: [eval/held_out_report.md](eval/held
 ## Job-Ad Mapping
 
 See [eval/job_ads_mapping.md](eval/job_ads_mapping.md) for five real job postings mapped to Release A artifacts and honest gaps.
+
+## Gate A Verdicts
+
+### Engineering Checks
+- `test_api.py::test_injected_timeout` verifies a simulated `httpx.ReadTimeout` exhausts the bounded retry limit (`attempts=3`) and returns HTTP `504` with `error_type="timeout_exhausted"`.
+- `test_api.py::test_classify_malformed_model_json` verifies malformed model output returns HTTP `502` with `error_type="syntax"` without retrying.
+- `test_api.py::test_classify_outage_bounded` verifies a simulated `httpx.ConnectError` stops at `attempts=3` and returns HTTP `502` with `error_type="http_or_network_error"`.
+- `test_output_validator.py::test_empty_ticket_id_rejected` (added Day 27 after the frozen Day 26 `held_out` commit `27ffef2`) verifies empty/whitespace `ticket_id` values are rejected (`error_type="source_evidence"`). Full post-fix regression suite: `.venv/bin/pytest -q --ignore=checkpoint` → `45 passed`.
+
+### Live Model Results & Release Verdict
+- On the frozen `17`-case `held_out` classification split (commit `27ffef2`), `LLM_V4` scored **`11/17` (`0.6471`)** vs `word_rule` **`7/17` (`0.4118`)** (`validation_reject` `3/3` rejected by `normalizer.py`).
+- **Failed case trace (`c-027`, gold `outage`):** `service_outcome.status="ok"` (`7545.64 ms`), `raw_output=""` (thinking tokens exhausted `num_predict=512`), `prediction=None`, `automatic_checks.syntax_ok=False` (`error_type="syntax"`), kept in the `17`-case denominator. (`c-009` also returned valid JSON predicting `"storage"` instead of `"outage"`.)
+- **Release Decision:** Ship **`LLM_V4`** as the primary classifier because it generalizes better to unseen phrasing (`64.7%` vs `41.2%` on `held_out`, `91.7%` when JSON is valid) and extracts `urgency` + grounded `ticket_id`, paired with **`word_rule`** as an explicitly labeled fallback under timeouts or heavy load.

@@ -34,6 +34,8 @@ def validate_output(raw_text:str,ticket_text:str,known_ids:set[str]|None = None)
         return ValidationResult(ok = False,error_type="schema",error=str(err))
     if validated.ticket_id is not None:
         known_ticket = known_ids is not None and validated.ticket_id in known_ids
+        if not validated.ticket_id.strip():
+            return ValidationResult(ok=False,error_type="source_evidence",error="empty ticket id")
         if validated.ticket_id not in ticket_text and not  known_ticket:
             return ValidationResult(ok = False,error_type="source_evidence",error=f"Invented ID: {validated.ticket_id}")
         
