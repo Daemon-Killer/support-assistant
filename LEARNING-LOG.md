@@ -234,6 +234,15 @@
 - Result or score: Gate A **PASSED** — Quiz 4 `8/10`, Practical `95/100` (`40/40` behavior, `25/25` tests/evidence, `15/20` explanation, `15/15` reproducibility). `45 passed` in `pytest -q --ignore=checkpoint`. Tagged `release-a`.
 - Next review date and actual API spend: $0.00
 
+## Day 28
+
+- Day and date: Day 28 (2026-12-09)
+- File or commit showing my work: `README.md`, `eval/held_out_report.md`, `tag release-a` (`c30a035`)
+- One example that worked and why: Verified `release-a` tag, `README.md`, `eval/held_out_report.md`, and `pytest -q --ignore=checkpoint` (`45 passed`) all agree. Logged 3 evidenced strengths: (1) `LLM_V4` generalizes semantically on unseen families (`11/17 = 64.71%` end-to-end and `11/12 = 91.7%` when JSON-valid on `held_out` vs. `word_rule` `7/17 = 41.18%`; `15/17 = 88.24%` on `dev`); (2) robust engineering pipeline (`45 passed` tests, bounded timeouts/retries returning `502`/`504`/`422`, `validate_output` catching syntax/schema/hallucinated IDs); (3) 3-layer `eval/rubric.md` separating infra failures from human-reviewed ambiguity.
+- One failure I tested or mistake I made: Logged 3 concrete gaps: (1) CPU latency (`4.7–62.3s` per ticket, `2` cold-start `timeout_exhausted` `504`s on `c-007` and `c-011`) — identified as the **first gap a real user would notice** (mitigable in production via GPU-hosted inference or fast Flash-class models); (2) entry-level `qwen3:1.7b` JSON syntax failures (`5/17` on `held_out` e.g. `c-027` returning `""`, `5/30` on Day 25 `c-025` `3/3`); (3) ambiguous cases like `c-011` (`"Reset email delayed"` → `bug` vs `auth`).
+- Result or score: Gate A **PASSED** (`Quiz 4: 8/10`, `Practical: 95/100`, `45 passed`). Week 4 complete; proceeding to **Day 29 (Week 5: Retrieval)** on `2026-12-10`.
+- Next review date and actual API spend: 2026-12-10 | $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
