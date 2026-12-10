@@ -1,0 +1,274 @@
+The Schrödinger equation is a partial differential equation that governs the wave function of a non-relativistic quantum-mechanical system. Its discovery was a significant landmark in the development of quantum mechanics. It is named after Erwin Schrödinger, an Austrian physicist, who postulated the equation in 1925 and published it in 1926, forming the basis for the work that resulted in his Nobel Prize in Physics in 1933.
+Conceptually, the Schrödinger equation is the quantum counterpart of Newton's second law in classical mechanics. Given a set of known initial conditions, Newton's second law makes a mathematical prediction as to what path a given physical system will take over time. The Schrödinger equation gives the evolution over time of the wave function, the quantum-mechanical characterization of an isolated physical system. The equation was postulated by Schrödinger based on a postulate of Louis de Broglie that all matter has an associated matter wave. The equation predicted bound states of the atom in agreement with experimental observations.
+The Schrödinger equation is not the only way to study quantum mechanical systems and make predictions. Other formulations of quantum mechanics include matrix mechanics, introduced by Werner Heisenberg, and the path integral formulation, developed chiefly by Richard Feynman. When these approaches are compared, the use of the Schrödinger equation is sometimes called "wave mechanics".
+The equation given by Schrödinger is non-relativistic because it contains a first derivative in time and a second derivative in space, and therefore space and time are not on equal footing. Paul Dirac incorporated special relativity and quantum mechanics into a single formulation that simplifies to the Schrödinger equation in the non-relativistic limit: the Dirac equation, which contains a single derivative in both space and time. Another partial differential equation, the Klein–Gordon equation, led to a problem with probability density even though it was a relativistic wave equation. The probability density could be negative, which is physically unviable. This was fixed by Dirac by introducing Dirac matrices. In a modern context, the Klein–Gordon equation describes spin-less particles, while the Dirac equation describes spin-1/2 particles.
+
+
+== Definition ==
+
+
+=== Preliminaries ===
+Introductory courses on physics or chemistry typically introduce the Schrödinger equation in a way that can be appreciated knowing only the concepts and notations of basic calculus, particularly derivatives with respect to space and time. A special case of the Schrödinger equation that admits a statement in those terms is the position-space Schrödinger equation for a single nonrelativistic particle in one dimension:
+iℏ∂∂tΨ(x,t)=[−ℏ22m∂2∂x2+V(x,t)]Ψ(x,t).
+Here, Ψ(x,t) is a wave function, a function that assigns a complex number to each point x at each time t. The parameter m is the mass of the particle, and V(x,t) is the potential energy function that represents the environment in which the particle exists. The constant i is the imaginary unit, and ℏ is the reduced Planck constant, which has units of action (energy multiplied by time).
+
+Broadening beyond this simple case, the mathematical formulation of quantum mechanics developed by Paul Dirac, David Hilbert, John von Neumann, and Hermann Weyl defines the state of a quantum mechanical system to be a vector |ψ⟩ belonging to a separable complex Hilbert space ℋ. This vector is postulated to be normalized under the Hilbert space's inner product, that is, in Dirac notation it obeys ⟨ψ|ψ⟩=1. The exact nature of this Hilbert space is dependent on the system – for example, for describing position and momentum the Hilbert space is the space of square-integrable functions L2, while the Hilbert space for the spin of a single proton is the two-dimensional complex vector space ℂ2 with the usual inner product.
+Physical quantities of interest – position, momentum, energy, spin – are represented by observables, which are self-adjoint operators acting on the Hilbert space. A wave function can be an eigenvector of an observable, in which case it is called an eigenstate, and the associated eigenvalue corresponds to the value of the observable in that eigenstate. More generally, a quantum state will be a linear combination of the eigenstates, known as a quantum superposition. When an observable is measured, the result will be one of its eigenvalues with probability given by the Born rule: in the simplest case the eigenvalue λ is non-degenerate and the probability is given by |⟨λ|ψ⟩|2, where |λ⟩ is its associated eigenvector. More generally, the eigenvalue is degenerate and the probability is given by ⟨ψ|Pλ|ψ⟩, where Pλ is the projector onto its associated eigenspace.
+A momentum eigenstate would be a perfectly monochromatic wave of infinite extent, which is not square-integrable. Likewise a position eigenstate would be a Dirac delta distribution, not square-integrable and technically not a function at all. Consequently, neither can belong to the particle's Hilbert space. Physicists sometimes regard these eigenstates, composed of elements outside the Hilbert space, as "generalized eigenvectors". These are used for calculational convenience and do not represent physical states. Thus, a position-space wave function Ψ(x,t) as used above can be written as the inner product of a time-dependent state vector |Ψ(t)⟩ with unphysical but convenient "position eigenstates" |x⟩:
+Ψ(x,t)=⟨x|Ψ(t)⟩.
+
+
+=== Time-dependent equation ===
+
+The form of the Schrödinger equation depends on the physical situation. The most general form is the time-dependent Schrödinger equation, which gives a description of a system evolving with time:
+
+where t is time, |Ψ(t)⟩ is the state vector of the quantum system (Ψ being the Greek letter psi), and Ĥ is an observable, the Hamiltonian operator.
+The term "Schrödinger equation" can refer to both the general equation, or the specific nonrelativistic version. The general equation is indeed quite general, used throughout quantum mechanics, for everything from the Dirac equation to quantum field theory, by plugging in diverse expressions for the Hamiltonian. The specific nonrelativistic version is an approximation that yields accurate results in many situations, but only to a certain extent (see relativistic quantum mechanics and relativistic quantum field theory).
+To apply the Schrödinger equation, write down the Hamiltonian for the system, accounting for the kinetic and potential energies of the particles constituting the system, then insert it into the Schrödinger equation. The resulting partial differential equation is solved for the wave function, which contains information about the system. In practice, the square of the absolute value of the wave function at each point is taken to define a probability density function. For example, given a wave function in position space Ψ(x,t) as above, we have
+Pr⁡(x,t)=|Ψ(x,t)|2.
+
+
+=== Time-independent equation ===
+The time-dependent Schrödinger equation described above predicts that wave functions can form standing waves, called stationary states. These states are particularly important as their individual study later simplifies the task of solving the time-dependent Schrödinger equation for any state. Stationary states can also be described by a simpler form of the Schrödinger equation, the time-independent Schrödinger equation:
+
+where E is the energy of the system. This is only used when the Hamiltonian itself is not dependent on time explicitly. However, even in this case the total wave function is dependent on time as explained in the section on linearity below. In the language of linear algebra, this equation is an eigenvalue equation. Therefore, the wave function is an eigenfunction of the Hamiltonian operator with corresponding eigenvalue(s) E.
+
+
+== Properties ==
+
+
+=== Linearity ===
+The Schrödinger equation is a linear differential equation, meaning that if two state vectors |ψ1⟩ and |ψ2⟩ are solutions, then so is any linear combination
+|ψ⟩=a|ψ1⟩+b|ψ2⟩
+of the two state vectors where a and b are any complex numbers. Moreover, the sum can be extended for any number of state vectors. This property allows superpositions of quantum states to be solutions of the Schrödinger equation. Even more generally, it holds that a general solution to the Schrödinger equation can be found by taking a weighted sum over a basis of states. A choice often employed is the basis of energy eigenstates, which are solutions of the time-independent Schrödinger equation. In this basis, a time-dependent state vector |Ψ(t)⟩ can be written as the linear combination
+|Ψ(t)⟩=∑nAne−iEnt/ℏ|ψEn⟩,
+where An are complex numbers and the vectors |ψEn⟩ are solutions of the time-independent equation Ĥ|ψEn⟩=En|ψEn⟩.
+
+
+=== Unitarity ===
+
+Holding the Hamiltonian Ĥ constant, the Schrödinger equation has the solution
+|Ψ(t)⟩=e−iĤt/ℏ|Ψ(0)⟩.
+The operator Û(t)=e−iĤt/ℏ is known as the time-evolution operator, and it is unitary: it preserves the inner product between vectors in the Hilbert space. Unitarity is a general feature of time evolution under the Schrödinger equation. If the initial state is |Ψ(0)⟩, then the state at a later time t will be given by
+|Ψ(t)⟩=Û(t)|Ψ(0)⟩
+for some unitary operator Û(t). Conversely, suppose that Û(t) is a continuous family of unitary operators parameterized by t. Without loss of generality, the parameterization can be chosen so that Û(0) is the identity operator and that Û(t/N)N=Û(t) for any N>0. Then Û(t) depends upon the parameter t in such a way that
+Û(t)=e−iĜt
+for some self-adjoint operator Ĝ, called the generator of the family Û(t). A Hamiltonian is just such a generator (up to the factor of the Planck constant that would be set to 1 in natural units).
+To see that the generator is Hermitian, note that with Û(δt)≈Û(0)−iĜδt, we have
+Û(δt)†Û(δt)≈(Û(0)†+iĜ†δt)(Û(0)−iĜδt)=I+iδt(Ĝ†−Ĝ)+O(δt2), so Û(t) is unitary only if, to first order, its derivative is Hermitian.
+
+
+=== Changes of basis ===
+The Schrödinger equation is often presented using quantities varying as functions of position, but as a vector-operator equation it has a valid representation in any arbitrary complete basis of kets in Hilbert space. As mentioned above, "bases" that lie outside the physical Hilbert space are also employed for calculational purposes. This is illustrated by the position-space and momentum-space Schrödinger equations for a nonrelativistic, spinless particle. The Hilbert space for such a particle is the space of complex square-integrable functions on three-dimensional Euclidean space, and its Hamiltonian is the sum of a kinetic-energy term that is quadratic in the momentum operator and a potential-energy term:
+iℏddt|Ψ(t)⟩=(12mp̂2+V̂)|Ψ(t)⟩.
+Writing 𝐫 for a three-dimensional position vector and 𝐩 for a three-dimensional momentum vector, the position-space Schrödinger equation is
+iℏ∂∂tΨ(𝐫,t)=−ℏ22m∇2Ψ(𝐫,t)+V(𝐫)Ψ(𝐫,t).
+The momentum-space counterpart involves the Fourier transforms of the wave function and the potential:
+iℏ∂∂tΨ~(𝐩,t)=𝐩22mΨ~(𝐩,t)+(2πℏ)−3/2∫d3𝐩′V~(𝐩−𝐩′)Ψ~(𝐩′,t).
+The functions Ψ(𝐫,t) and Ψ~(𝐩,t) are derived from |Ψ(t)⟩ by
+Ψ(𝐫,t)=⟨𝐫|Ψ(t)⟩,
+Ψ~(𝐩,t)=⟨𝐩|Ψ(t)⟩,
+where |𝐫⟩ and |𝐩⟩ do not belong to the Hilbert space itself, but have well-defined inner products with all elements of that space.
+When restricted from three dimensions to one, the position-space equation is just the first form of the Schrödinger equation given above. The relation between position and momentum in quantum mechanics can be appreciated in a single dimension. In canonical quantization, the classical variables x and p are promoted to self-adjoint operators x̂ and p̂ that satisfy the canonical commutation relation
+[x̂,p̂]=iℏ.
+This implies that
+⟨x|p̂|Ψ⟩=−iℏddxΨ(x),
+so the action of the momentum operator p̂ in the position-space representation is −iℏddx. Thus, p̂2 becomes a second derivative, and in three dimensions, the second derivative becomes the Laplacian ∇2.
+The canonical commutation relation also implies that the position and momentum operators are Fourier conjugates of each other. Consequently, functions originally defined in terms of their position dependence can be converted to functions of momentum using the Fourier transform. In solid-state physics, the Schrödinger equation is often written for functions of momentum, as Bloch's theorem ensures the periodic crystal lattice potential couples Ψ~(p) with Ψ~(p+ℏK) for only discrete reciprocal lattice vectors K. This makes it convenient to solve the momentum-space Schrödinger equation at each point in the Brillouin zone independently of the other points in the Brillouin zone.
+
+
+=== Probability current ===
+
+The Schrödinger equation is consistent with local probability conservation. It also ensures that a normalized wavefunction remains normalized after time evolution. In matrix mechanics, this means that the time evolution operator is a unitary operator. In contrast to, for example, the Klein Gordon equation, although a redefined inner product of a wavefunction can be time independent, the total volume integral of modulus square of the wavefunction need not be time independent.
+The continuity equation for probability in nonrelativistic quantum mechanics is stated as: 
+∂∂tρ(𝐫,t)+∇⋅𝐣=0,where
+𝐣=12m(Ψ∗𝐩̂Ψ−Ψ𝐩̂Ψ∗)=−iℏ2m(ψ∗∇ψ−ψ∇ψ∗)=ℏmIm⁡(ψ∗∇ψ)
+is the probability current or probability flux (flow per unit area).
+If the wavefunction is represented as ⁠ψ(𝐱,t)=ρ(𝐱,t)exp⁡(iℏS(𝐱,t))⁠, where S(𝐱,t) is a real function that represents the complex phase of the wavefunction, then the probability flux is calculated as:𝐣=ρ∇Sm. Hence, the spatial variation of the phase of a wavefunction is said to characterize the probability flux of the wavefunction. Although the factor ∇S/m appears to play the role of velocity, it does not represent velocity at a point since simultaneous measurement of position and velocity violates uncertainty principle.
+
+
+=== Separation of variables ===
+If the Hamiltonian is not an explicit function of time, Schrödinger's equation reads: 
+iℏ∂∂tΨ(𝐫,t)=[−ℏ22m∇2+V(𝐫)]Ψ(𝐫,t). The operator on the left side depends only on time; the one on the right side depends only on space.
+Solving the equation by separation of variables means seeking a solution of the form of a product of spatial and temporal parts
+Ψ(𝐫,t)=ψ(𝐫)τ(t),
+where ψ(𝐫) is a function of all the spatial coordinate(s) of the particle(s) constituting the system only, and τ(t) is a function of time only. Substituting this expression for Ψ into the time dependent left hand side shows that τ(t) is a phase factor:
+Ψ(𝐫,t)=ψ(𝐫)e−iEt/ℏ.
+A solution of this type is called stationary, since the only time dependence is a phase factor that cancels when the probability density is calculated via the Born rule.
+The spatial part of the full wave function solves the equation
+∇2ψ(𝐫)+2mℏ2[E−V(𝐫)]ψ(𝐫)=0,
+where the energy E appears in the phase factor.
+This generalizes to any number of particles in any number of dimensions (in a time-independent potential): the standing wave solutions of the time-independent equation are the states with definite energy, instead of a probability distribution of different energies. In physics, these standing waves are called "stationary states" or "energy eigenstates"; in chemistry they are called "atomic orbitals" or "molecular orbitals". Superpositions of energy eigenstates change their properties according to the relative phases between the energy levels. The energy eigenstates form a basis: any wave function may be written as a sum over the discrete energy states or an integral over continuous energy states, or more generally as an integral over a measure. This is an example of the spectral theorem, and in a finite-dimensional state space it is just a statement of the completeness of the eigenvectors of a Hermitian matrix.
+Separation of variables can also be a useful method for the time-independent Schrödinger equation. For example, depending on the symmetry of the problem, the Cartesian axes might be separated, as in
+ψ(𝐫)=ψx(x)ψy(y)ψz(z),
+or radial and angular coordinates might be separated:
+ψ(𝐫)=ψr(r)ψθ(θ)ψϕ(ϕ).
+
+
+== Examples ==
+
+
+=== Particle in a box ===
+
+The particle in a one-dimensional potential energy box is the most mathematically simple example where restraints lead to the quantization of energy levels. The box is defined as having zero potential energy inside a certain region and infinite potential energy outside. For the one-dimensional case in the x direction, the time-independent Schrödinger equation may be written
+−ℏ2ψ2mx2d2ψdx2=Eψ.
+With the differential operator defined by
+p̂x=−iℏddx
+the previous equation is evocative of the classic kinetic energy analogue,
+12mp̂x2=E,
+with state ψ in this case having energy E coincident with the kinetic energy of the particle.
+The general solutions of the Schrödinger equation for the particle in a box are
+ψ(x)=Aeikx+Be−ikxE=ℏ2k22m
+or, from Euler's formula,
+ψ(x)=Csin⁡(kx)+Dcos⁡(kx).
+The infinite potential walls of the box determine the values of C,D, and k at x=0 and x=L where ψ must be zero. Thus, at x=0,
+ψ(0)=0=Csin⁡(0)+Dcos⁡(0)=D
+and D=0. At x=L,
+ψ(L)=0=Csin⁡(kL),
+in which C cannot be zero as this would conflict with the postulate that ψ has norm 1. Therefore, since sin⁡(kL)=0, kL must be an integer multiple of π,
+k=nπLn=1,2,3,….
+This constraint on k implies a constraint on the energy levels, yielding
+En=ℏ2π2n22mL2=n2h28mL2.
+A finite potential well is the generalization of the infinite potential well problem to potential wells having finite depth. The finite potential well problem is mathematically more complicated than the infinite particle-in-a-box problem as the wave function is not pinned to zero at the walls of the well. Instead, the wave function must satisfy more complicated mathematical boundary conditions as it is nonzero in regions outside the well. Another related problem is that of the rectangular potential barrier, which furnishes a model for the quantum tunneling effect that plays an important role in the performance of modern technologies such as flash memory and scanning tunneling microscopy.
+
+
+=== Harmonic oscillator ===
+
+The Schrödinger equation for this situation is
+Eψ=−ℏ22mx2d2dx2ψ+12x2mω2x2ψ,
+where x is the displacement and ω the angular frequency. Furthermore, it can be used to describe approximately a wide variety of other systems, including vibrating atoms, molecules, and atoms or ions in lattices, and approximating other potentials near equilibrium points. It is also the basis of perturbation methods in quantum mechanics.
+The solutions in position space are
+ψn(x)=12nn! (mωπℏ)1/4 e−mωx22ℏ ℋn(mωℏx),
+where n∈{0,1,2,…}, and the functions ℋn are the Hermite polynomials of order n. The solution set may be generated by
+ψn(x)=1n!(mω2ℏ)n(x−ℏmωddx)n(mωπℏ)14e−mωx22ℏ.
+The eigenvalues are
+En=(n+12)ℏω.
+The case n=0 is called the ground state, its energy is called the zero-point energy, and the wave function is a Gaussian.
+The harmonic oscillator, like the particle in a box, illustrates the generic feature of the Schrödinger equation that the energies of bound eigenstates are discretized.
+
+
+=== Hydrogen atom ===
+
+The Schrödinger equation for the electron in a hydrogen atom (or a hydrogen-like atom) is
+Eψ=−ℏ22μ∇2ψ−q24πε0rψ
+where q is the electron charge, 𝐫 is the position of the electron relative to the nucleus, r=|𝐫| is the magnitude of the relative position, the potential term is due to the Coulomb interaction, wherein ε0 is the permittivity of free space and
+μ=mqmpmq+mp
+is the 2-body reduced mass of the hydrogen nucleus (just a proton) of mass mp and the electron of mass mq. The negative sign arises in the potential term since the proton and electron are oppositely charged. The reduced mass in place of the electron mass is used since the electron and proton together orbit each other about a common center of mass, and constitute a two-body problem to solve. The motion of the electron is of principal interest here, so the equivalent one-body problem is the motion of the electron using the reduced mass.
+The Schrödinger equation for a hydrogen atom can be solved by separation of variables. In this case, spherical polar coordinates are the most convenient. Thus,
+ψ(r,θ,φ)=R(r) Yℓm(θ,φ)=R(r) Θ(θ) Φ(φ),
+where R are radial functions and Ylm(θ,φ) are spherical harmonics of degree ℓ and order m. This is the only atom for which the Schrödinger equation has been solved exactly. Multi-electron atoms require approximate methods. The family of solutions are:
+ψnℓm(r,θ,φ)=(2na0)3(n−ℓ−1)!2n[(n+ℓ)!]e−r/na0(2rna0)ℓLn−ℓ−12ℓ+1(2rna0)⋅Yℓm(θ,φ)
+where
+
+a0=4πε0ℏ2mqq2 is the Bohr radius,
+Ln−ℓ−12ℓ+1(⋯) are the generalized Laguerre polynomials of degree n−ℓ−1,
+n,ℓ,m are the principal, azimuthal, and magnetic quantum numbers respectively, which take the values n=1,2,3,…, ℓ=0,1,2,…,n−1, m=−ℓ,…,ℓ.
+
+
+=== Approximate solutions ===
+It is typically not possible to solve the Schrödinger equation exactly for situations of physical interest. Accordingly, approximate solutions are obtained using techniques like variational methods and WKB approximation. It is also common to treat a problem of interest as a small modification to a problem that can be solved exactly, a method known as perturbation theory.
+
+
+== Semiclassical limit ==
+One simple way to compare classical to quantum mechanics is to consider the time-evolution of the expected position and expected momentum, which can then be compared to the time-evolution of the ordinary position and momentum in classical mechanics. The quantum expectation values satisfy the Ehrenfest theorem. For a one-dimensional quantum particle moving in a potential V, the Ehrenfest theorem says
+mddt⟨x⟩=⟨p⟩;ddt⟨p⟩=−⟨V′(X)⟩.
+Although the first of these equations is consistent with the classical behavior, the second is not: If the pair (⟨X⟩,⟨P⟩) were to satisfy Newton's second law, the right-hand side of the second equation would have to be
+−V′(⟨X⟩)
+which is typically not the same as −⟨V′(X)⟩. For a general V′, therefore, quantum mechanics can lead to predictions where expectation values do not mimic the classical behavior. In the case of the quantum harmonic oscillator, however, V′ is linear and this distinction disappears, so that in this very special case, the expected position and expected momentum do exactly follow the classical trajectories.
+For general systems, the best we can hope for is that the expected position and momentum will approximately follow the classical trajectories. If the wave function is highly concentrated around a point x0, then V′(⟨X⟩) and ⟨V′(X)⟩ will be almost the same, since both will be approximately equal to V′(x0). In that case, the expected position and expected momentum will remain very close to the classical trajectories, at least for as long as the wave function remains highly localized in position.
+The Schrödinger equation in its general form
+iℏ∂∂tΨ(𝐫,t)=ĤΨ(𝐫,t)
+is closely related to the Hamilton–Jacobi equation (HJE)
+−∂∂tS(qi,t)=H(qi,∂S∂qi,t)
+where S is the classical action and H is the Hamiltonian function (not operator). Here the generalized coordinates qi for i=1,2,3 (used in the context of the HJE) can be set to the position in Cartesian coordinates as 𝐫=(q1,q2,q3)=(x,y,z).
+Substituting
+Ψ=ρ(𝐫,t)eiS(𝐫,t)/ℏ
+where ρ is the probability density, into the Schrödinger equation and then taking the limit ℏ→0 in the resulting equation yield the Hamilton–Jacobi equation.
+
+
+== Density matrices ==
+
+Wave functions are not always the most convenient way to describe quantum systems and their behavior. When the preparation of a system is only imperfectly known, or when the system under investigation is a part of a larger whole, density matrices may be used instead. A density matrix is a positive semi-definite operator whose trace is equal to 1. (The term "density operator" is also used, particularly when the underlying Hilbert space is infinite-dimensional.) The set of all density matrices is convex, and the extreme points are the operators that project onto vectors in the Hilbert space. These are the density-matrix representations of wave functions; in Dirac notation, they are written ρ̂=|Ψ⟩⟨Ψ|.
+The density-matrix analogue of the Schrödinger equation for wave functions is
+iℏ∂ρ̂∂t=[Ĥ,ρ̂],
+where the brackets denote a commutator. This is variously known as the von Neumann equation, the Liouville–von Neumann equation, or just the Schrödinger equation for density matrices. If the Hamiltonian is time-independent, this equation can be easily solved to yield
+ρ̂(t)=e−iĤt/ℏ ρ̂(0) eiĤt/ℏ.
+More generally, if the unitary operator Û(t) describes wave function evolution over some time interval, then the time evolution of a density matrix over that same interval is given by
+ρ̂(t)=Û(t) ρ̂(0) Û(t)†.
+Unitary evolution of a density matrix conserves its von Neumann entropy.
+
+
+== Relativistic quantum physics and quantum field theory ==
+The one-particle Schrödinger equation described above is valid only in the nonrelativistic domain. The effect of a Galilean transformation upon the Schrödinger equation can be creates a phase factor times the wave function, but the probabilities, as calculated via the Born rule, are unchanged. But the time coordinate in the Schrödinger equation  is not proper time and relativistic effects on mass are absent.
+Moreover, processes that change particle number are natural in relativity, and so an equation for one particle (or any fixed number thereof) can only be of limited use. A more general form of the Schrödinger equation that also applies in relativistic situations can be formulated within quantum field theory (QFT), a framework that allows the combination of quantum mechanics with special relativity. The region in which both simultaneously apply may be described by relativistic quantum mechanics. Such descriptions may use time evolution generated by a Hamiltonian operator, as in the Schrödinger functional method.
+
+
+=== Klein–Gordon and Dirac equations ===
+Attempts to combine quantum physics with special relativity began with building relativistic wave equations from the relativistic energy–momentum relation
+E2=(pc)2+(m0c2)2,
+instead of nonrelativistic energy equations. The Klein–Gordon equation and the Dirac equation are two such equations. The Klein–Gordon equation,
+−1c2∂2∂t2ψ+∇2ψ=m2c2ℏ2ψ,
+was the first such equation to be obtained, even before the nonrelativistic one-particle Schrödinger equation, and applies to massive spinless particles. Historically, Dirac obtained the Dirac equation by seeking a differential equation that would be first-order in both time and space, a desirable property for a relativistic theory. However this required a different form for the energy momentum relation:
+E=βmc2+c(∑n=13αnpn)
+where the β and αi quantities are 4 × 4 matrices. Consequently, the wave function also became a four-component function, governed by the Dirac equation:
+
+(iℏ𝜶⋅𝜵+βmc)𝝍(t,x)=iℏc∂∂t𝝍(t,x).
+It has the form of the Schrödinger equation, with the time derivative of the wave function being given by a Hamiltonian operator acting upon the wave function. Including influences upon the particle requires modifying the Hamiltonian operator. For example, the Dirac Hamiltonian for a particle of mass m and electric charge q in an electromagnetic field (described by the electromagnetic potentials φ and A) is:
+ĤDirac=γ0[c𝜸⋅(𝐩̂−q𝐀)+mc2+γ0qφ],
+in which the γ = (γ1, γ2, γ3) and γ0 are the Dirac gamma matrices related to the spin of the particle. The Dirac equation is true for all spin-1⁄2 particles, and the solutions to the equation are 4-component spinor fields with two components corresponding to the particle and the other two for the antiparticle.
+For the Klein–Gordon equation, the general form of the Schrödinger equation is inconvenient to use, and in practice the Hamiltonian is not expressed in an analogous way to the Dirac Hamiltonian. The equations for relativistic quantum fields, of which the Klein–Gordon and Dirac equations are two examples, can be obtained in other ways, such as starting from a Lagrangian density and using the Euler–Lagrange equations for fields, or using the representation theory of the Lorentz group in which certain representations can be used to fix the equation for a free particle of given spin (and mass).
+In general, the Hamiltonian to be substituted in the general Schrödinger equation is not just a function of the position and momentum operators (and possibly time), but also of spin matrices. Also, the solutions to a relativistic wave equation, for a massive particle of spin s, are complex-valued 2(2s + 1)-component spinor fields.
+
+
+=== Fock space ===
+As originally formulated, the Dirac equation is an equation for a single quantum particle, just like the single-particle Schrödinger equation with wave function Ψ(x,t). This is of limited use in relativistic quantum mechanics, where particle number is not fixed. Heuristically, this complication can be motivated by noting that mass–energy equivalence implies material particles can be created from energy. A common way to address this in QFT is to introduce a Hilbert space where the basis states are labeled by particle number, a so-called Fock space. The Schrödinger equation can then be formulated for quantum states on this Hilbert space. However, because the Schrödinger equation picks out a preferred time axis, the Lorentz invariance of the theory is no longer manifest, and accordingly, the theory is often formulated in other ways.
+
+
+== History ==
+
+Following Max Planck's quantization of light (see black-body radiation), Albert Einstein interpreted Planck's quanta to be photons, particles of light, and proposed that the energy of a photon is proportional to its frequency, one of the first signs of wave–particle duality. Since energy and momentum are related in the same way as frequency and wave number in special relativity, it followed that the momentum p of a photon is inversely proportional to its wavelength λ, or proportional to its wave number k:
+p=hλ=ℏk,
+where h is the Planck constant and ℏ=h/2π is the reduced Planck constant. Louis de Broglie hypothesized that this is true for all particles, even particles which have mass such as electrons. He showed that, assuming that the matter waves propagate along with their particle counterparts, electrons form standing waves, meaning that only certain discrete rotational frequencies about the nucleus of an atom are allowed.
+These quantized orbits correspond to discrete energy levels, and de Broglie reproduced the Bohr model formula for the energy levels. The Bohr model was based on the assumed quantization of angular momentum L according to
+L=nh2π=nℏ.
+According to de Broglie, the electron is described by a wave, and a whole number of wavelengths must fit along the circumference of the electron's orbit:
+nλ=2πr.
+This approach essentially confined the electron wave in one dimension, along a circular orbit of radius r.
+In 1921, prior to de Broglie, Arthur C. Lunn at the University of Chicago had used the same argument based on the completion of the relativistic energy–momentum 4-vector to derive what we now call the de Broglie relation.
+Following up on de Broglie's ideas, physicist Peter Debye made an offhand comment that if particles behaved as waves, they should satisfy some sort of wave equation. Inspired by Debye's remark, Schrödinger decided to find a proper 3-dimensional wave equation for the electron. He was guided by William Rowan Hamilton's analogy between mechanics and optics, encoded in the observation that the zero-wavelength limit of optics resembles a mechanical system—the trajectories of light rays become sharp tracks that obey Fermat's principle, an analog of the principle of least action.
+
+The equation he found is
+iℏ∂∂tΨ(𝐫,t)=−ℏ22m∇2Ψ(𝐫,t)+V(𝐫)Ψ(𝐫,t).
+By that time Arnold Sommerfeld had refined the Bohr model with relativistic corrections. Schrödinger used the relativistic energy–momentum relation to find what is now known as the Klein–Gordon equation in a Coulomb potential (in natural units):
+(E+e2r)2ψ(x)=−∇2ψ(x)+m2ψ(x).
+He found the standing waves of this relativistic equation, but the relativistic corrections disagreed with Sommerfeld's formula. Discouraged, he put away his calculations and secluded himself with a mistress in a mountain cabin in December 1925.
+While at the cabin, Schrödinger decided that his earlier nonrelativistic calculations were novel enough to publish and decided to leave off the problem of relativistic corrections for the future. Despite the difficulties in solving the differential equation for hydrogen (he had sought help from his friend the mathematician Hermann Weyl) Schrödinger showed that his nonrelativistic version of the wave equation produced the correct spectral energies of hydrogen in a paper published in 1926. Schrödinger computed the hydrogen spectral series by treating a hydrogen atom's electron as a wave Ψ(𝐱,t), moving in a potential well V, created by the proton. This computation accurately reproduced the energy levels of the Bohr model.
+The Schrödinger equation details the behavior of Ψ but says nothing of its nature. Schrödinger tried to interpret the real part of Ψ∂Ψ∗∂t as a charge density, and then revised this proposal, saying in his next paper that the modulus squared of Ψ is a charge density. This approach was, however, unsuccessful. In 1926, just a few days after this paper was published, Max Born successfully interpreted Ψ as the probability amplitude, whose modulus squared is equal to probability density. Later, Schrödinger himself explained this interpretation as follows:
+
+The already ... mentioned psi-function.... is now the means for predicting probability of measurement results. In it is embodied the momentarily attained sum of theoretically based future expectation, somewhat as laid down in a catalog.
+
+
+== Interpretation ==
+
+The Schrödinger equation provides a way to calculate the wave function of a system and how it changes dynamically in time. However, the Schrödinger equation does not directly say what, exactly, the wave function is. The meaning of the Schrödinger equation and how the mathematical entities in it relate to physical reality depends upon the interpretation of quantum mechanics that one adopts.
+In the views often grouped together as the Copenhagen interpretation, a system's wave function is a collection of statistical information about that system. The Schrödinger equation relates information about the system at one time to information about it at another. While the time-evolution process represented by the Schrödinger equation is continuous and deterministic, in that knowing the wave function at one instant is in principle sufficient to calculate it for all future times, wave functions can also change discontinuously and stochastically during a measurement. The wave function changes, according to this school of thought, because new information is available. The post-measurement wave function generally cannot be known prior to the measurement, but the probabilities for the different possibilities can be calculated using the Born rule. Other, more recent interpretations of quantum mechanics, such as relational quantum mechanics and QBism, view the Schrödinger equation in a similar way.
+Schrödinger himself suggested in 1952 that the different terms of a superposition evolving under the Schrödinger equation are "not alternatives but all really happen simultaneously". This has been interpreted as an early version of Everett's many-worlds interpretation. This interpretation, formulated independently in 1956, holds that all the possibilities described by quantum theory simultaneously occur in a multiverse composed of mostly independent parallel universes. This interpretation removes the axiom of wave function collapse, leaving only continuous evolution under the Schrödinger equation, and so all possible states of the measured system and the measuring apparatus, together with the observer, are present in a real physical quantum superposition. While the multiverse is deterministic, we perceive non-deterministic behavior governed by probabilities, because we do not observe the multiverse as a whole, but only one parallel universe at a time. Exactly how this is supposed to work has been the subject of much debate. Why should we assign probabilities at all to outcomes that are certain to occur in some worlds, and why should the probabilities be given by the Born rule? Several ways to answer these questions in the many-worlds framework have been proposed, but there is no consensus on whether they are successful.
+Bohmian mechanics reformulates quantum mechanics to make it deterministic, at the price of adding a force due to a "quantum potential". It attributes to each physical system not only a wave function but in addition a real position that evolves deterministically under a nonlocal guiding equation. The evolution of a physical system is given at all times by the Schrödinger equation together with the guiding equation.
+
+
+== See also ==
+
+
+== Notes ==
+
+
+== References ==
+
+
+== External links ==
+
+"Schrödinger equation". Encyclopedia of Mathematics. EMS Press. 2001 [1994].
+Quantum Cook Book (PDF) and PHYS 201: Fundamentals of Physics II by Ramamurti Shankar, Yale OpenCourseware
+The Modern Revolution in Physics – an online textbook.
+Quantum Physics I at MIT OpenCourseWare
+Interactive 2D Schrödinger simulator

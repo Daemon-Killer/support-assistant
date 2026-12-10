@@ -1,0 +1,133 @@
+Quantum superposition is a fundamental principle of quantum mechanics that states that linear combinations of solutions to the Schrödinger equation are also solutions of the Schrödinger equation. This follows from the fact that the Schrödinger equation is a linear differential equation in time and position. More precisely, the state of a system is given by a linear combination of all the eigenfunctions of the Schrödinger equation governing that system.
+An example is a qubit used in quantum information processing. A qubit state is most generally a superposition of the basis states |0⟩ and |1⟩:
+
+|Ψ⟩=c0|0⟩+c1|1⟩,
+where |Ψ⟩ is the quantum state of the qubit, and |0⟩, |1⟩ denote particular solutions to the Schrödinger equation in Dirac notation weighted by the two probability amplitudes c0 and c1 that both are complex numbers. Here |0⟩ corresponds to the classical 0 bit, and |1⟩ to the classical 1 bit. The probabilities of measuring the system in the |0⟩ or |1⟩ state are given by |c0|2 and |c1|2 respectively (see the Born rule). Before the measurement occurs the qubit is in a superposition of both states.
+The interference fringes in the double-slit experiment provide another example of the superposition principle.
+
+
+== Wave postulate ==
+The theory of quantum mechanics postulates that a wave equation completely describes the state of a quantum system at all times. Furthermore, this differential equation is restricted to be linear and homogeneous. These conditions mean that for any two solutions of the wave equation, Ψ1 and Ψ2, a linear combination of those solutions also solve the wave equation:
+Ψ=c1Ψ1+c2Ψ2
+for arbitrary complex coefficients c1 and c2. If the wave equation has more than two solutions, combinations of all such solutions are again valid solutions.
+
+
+== Transformation ==
+The quantum wave equation can be solved using functions of position, Ψ(r→), or using functions of momentum, Φ(p→) and consequently the superposition of momentum functions are also solutions:
+Φ(p→)=d1Φ1(p→)+d2Φ2(p→)
+The position and momentum solutions are related by a linear transformation, a Fourier transformation.  This transformation is itself a quantum superposition and every position wave function can be represented as a superposition of momentum wave functions and vice versa. These superpositions involve an infinite number of component waves.
+
+
+== Generalization to basis states ==
+Other transformations express a quantum solution as a superposition of eigenvectors, each corresponding to a possible result of a measurement on the quantum system. An eigenvector ψi for a mathematical operator, Â, has the equation
+Âψi=λiψi
+where λi is one possible measured quantum value for the observable A. A superposition of these eigenvectors can represent any solution:
+Ψ=∑naiψi.
+The states like ψi are called basis states. 
+
+
+== Compact notation for superpositions ==
+Important mathematical operations on quantum system solutions can be performed using only the coefficients of the superposition, suppressing the details of the superposed functions. This leads to quantum systems expressed in the Dirac bra-ket notation:
+|v⟩=d1|1⟩+d2|2⟩
+This approach is especially effective for systems like quantum spin with no classical coordinate analog. Such shorthand notation is very common in textbooks and papers on quantum mechanics, and superposition of basis states is a fundamental tool in quantum mechanics.
+
+
+== Consequences ==
+Paul Dirac described the superposition principle as follows:
+
+The non-classical nature of the superposition process is brought out clearly if we consider the superposition of two states, A and B, such that there exists an observation which, when made on the system in state A, is certain to lead to one particular result, a say, and when made on the system in state B is certain to lead to some different result, b say. What will be the result of the observation when made on the system in the superposed state? The answer is that the result will be sometimes a and sometimes b, according to a probability law depending on the relative weights of A and B in the superposition process. It will never be different from both a and b [i.e., either a or b]. The intermediate character of the state formed by superposition thus expresses itself through the probability of a particular result for an observation being intermediate between the corresponding probabilities for the original states, not through the result itself being intermediate between the corresponding results for the original states.
+Anton Zeilinger, referring to the prototypical example of the double-slit experiment, has elaborated regarding the creation and destruction of quantum superposition:
+
+"[T]he superposition of amplitudes ... is only valid if there is no way to know, even in principle, which path the particle took. It is important to realize that this does not imply that an observer actually takes note of what happens. It is sufficient to destroy the interference pattern, if the path information is accessible in principle from the experiment or even if it is dispersed in the environment and beyond any technical possibility to be recovered, but in principle still ‘‘out there.’’ The absence of any such information is the essential criterion for quantum interference to appear.
+
+
+== Macroscopic vs microscopic states ==
+
+Erwin Schrödinger proposed that a cat, enclosed in a steel chamber with a radioactive source which could trigger poisonous gas, should be represented by a superposition of two states, one with a cat alive and one with the cat dead by poisoning. Other analysis declines to include the macroscopic or classical aspects of the thought experiment in the quantum system: only the microscopic quantum aspect of the radioactive source and its detector are in superposed states in this model. Schrödinger himself posed the concept to illustrate how outlandish the quantum superposition concept would become if not used carefully.
+
+
+== Theory ==
+
+
+=== General formalism ===
+Any quantum state can be expanded as a sum or superposition of the eigenstates of an Hermitian operator, like the Hamiltonian, because the eigenstates form a complete basis:
+
+|α⟩=∑ncn|n⟩,
+where |n⟩ are the energy eigenstates of the Hamiltonian. For continuous variables like position eigenstates, |x⟩:
+
+|α⟩=∫dx′|x′⟩⟨x′|α⟩,
+where ϕα(x)=⟨x|α⟩ is the projection of the state into the |x⟩ basis and is called the wave function of the particle. In both instances we notice that |α⟩ can be expanded as a superposition of an infinite number of basis states.
+
+
+=== Example ===
+Given the Schrödinger equation
+
+Ĥ|n⟩=En|n⟩,
+where |n⟩ indexes the set of eigenstates of the Hamiltonian with energy eigenvalues En, we see immediately that
+
+Ĥ(|n⟩+|n′⟩)=En|n⟩+En′|n′⟩,
+where
+
+|Ψ⟩=|n⟩+|n′⟩
+is a solution of the Schrödinger equation but is not generally an eigenstate because En and En′ are not generally equal. We say that |Ψ⟩ is made up of a superposition of energy eigenstates. Now consider the more concrete case of an electron that has either spin up or down. We now index the eigenstates with the spinors in the ẑ basis:
+
+|Ψ⟩=c1|↑⟩+c2|↓⟩,
+where |↑⟩ and |↓⟩ denote spin-up and spin-down states respectively. As previously discussed, the magnitudes of the complex coefficients give the probability of finding the electron in either definite spin state:
+
+P(|↑⟩)=|c1|2,
+P(|↓⟩)=|c2|2,
+Ptotal=P(|↑⟩)+P(|↓⟩)=|c1|2+|c2|2=1,
+where the probability of finding the particle with either spin up or down is normalized to 1. Notice that c1 and c2 are complex numbers, so that
+
+|Ψ⟩=35i|↑⟩+45|↓⟩.
+is an example of an allowed state. We now get
+
+P(|↑⟩)=|3i5|2=925,
+P(|↓⟩)=|45|2=1625,
+Ptotal=P(|↑⟩)+P(|↓⟩)=925+1625=1.
+If we consider a qubit with both position and spin, the state is a superposition of all possibilities for both:
+
+Ψ=ψ+(x)⊗|↑⟩+ψ−(x)⊗|↓⟩,
+where we have a general state Ψ is the sum of the tensor products of the position space wave functions and spinors.
+
+
+== Experiments ==
+Successful experiments involving superpositions of relatively large (by the standards of quantum physics) objects have been performed.
+
+A beryllium ion has been trapped in a superposed state.
+A double slit experiment has been performed with molecules as large as buckyballs and functionalized oligoporphyrins with up to 2000 atoms.
+Molecules with masses exceeding 10,000 and composed of over 810 atoms have successfully been superposed, and metal clusters with masses over 170,000 Da and containing more than 7,000 atoms have also been demonstrated in quantum superposition.
+Very sensitive magnetometers have been realized using superconducting quantum interference devices (SQUIDS) that operate using quantum  interference effects in superconducting circuits.
+A piezoelectric "tuning fork" has been constructed, which can be placed into a superposition of vibrating and non-vibrating states. The resonator comprises about 10 trillion atoms.
+Recent research indicates that chlorophyll within plants appears to exploit the feature of quantum superposition to achieve greater efficiency in transporting energy, allowing pigment proteins to be spaced further apart than would otherwise be possible.
+
+
+== In quantum computers ==
+In quantum computers, a qubit is the analog of the classical information bit, but rather than having one of two distinct values, qubits are a  superposition of two values. Controlling this superposition qubits is a central challenge in quantum computation. The superposition needs to be robust to unintended interactions and yet interactions are needed for computing with qubits. Qubit systems like nuclear spins with small coupling strength are robust to outside disturbances but the same small coupling makes it difficult to readout results.
+
+
+== See also ==
+Eigenstate – Mathematical entity to describe the probability of each possible measurement on a systemPages displaying short descriptions of redirect targets
+Mach–Zehnder interferometer – Device to determine relative phase shift
+Penrose interpretation – Interpretation of quantum mechanics
+Pure qubit state – Basic unit of quantum informationPages displaying short descriptions of redirect targets
+Quantum computation – Computer hardware technology that uses quantum mechanicsPages displaying short descriptions of redirect targets
+Schrödinger's cat – Thought experiment in quantum mechanics
+Superposition principle – Fundamental principle of physics
+Wave packet – Short "burst" or "envelope" of restricted wave action that travels as a unit
+
+
+== References ==
+
+
+== Further reading ==
+Bohr, N. (1927/1928). The quantum postulate and the recent development of atomic theory, Nature Supplement 14 April 1928, 121: 580–590.
+Cohen-Tannoudji, C., Diu, B., Laloë, F. (1973/1977). Quantum Mechanics, translated from the French by S. R. Hemley, N. Ostrowsky, D. Ostrowsky, second edition, volume 1, Wiley, New York, ISBN 0471164321.
+Einstein, A. (1949). Remarks concerning the essays brought together in this co-operative volume, translated from the original German by the editor, pp. 665–688 in Schilpp, P. A. editor (1949), Albert Einstein: Philosopher-Scientist, volume II, Open Court, La Salle IL.
+Feynman, R. P., Leighton, R.B., Sands, M. (1965). The Feynman Lectures on Physics, volume 3, Addison-Wesley, Reading, MA.
+Merzbacher, E. (1961/1970). Quantum Mechanics, second edition, Wiley, New York.
+Messiah, A. (1961). Quantum Mechanics, volume 1, translated by G.M. Temmer from the French Mécanique Quantique, North-Holland, Amsterdam.
+Wheeler, J. A.; Zurek, W.H. (1983). Quantum Theory and Measurement. Princeton NJ: Princeton University Press.
+Nielsen, Michael A.; Chuang, Isaac (2000). Quantum Computation and Quantum Information. Cambridge: Cambridge University Press. ISBN 0521632358. OCLC 43641333.
+Williams, Colin P. (2011). Explorations in Quantum Computing. Springer. ISBN 978-1-84628-887-6.
+Yanofsky, Noson S.; Mannucci, Mirco (2013). Quantum computing for computer scientists. Cambridge University Press. ISBN 978-0-521-87996-5.

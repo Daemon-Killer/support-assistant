@@ -243,6 +243,15 @@
 - Result or score: Gate A **PASSED** (`Quiz 4: 8/10`, `Practical: 95/100`, `45 passed`). Week 4 complete; proceeding to **Day 29 (Week 5: Retrieval)** on `2026-12-10`.
 - Next review date and actual API spend: 2026-12-10 | $0.00
 
+## Day 29
+
+- Day and date: Day 29 (2026-12-10)
+- File or commit showing my work: `build_corpus.py`, `test_build_corpus.py`, `corpus/raw/` (40 docs), `corpus/manifest.jsonl`
+- One example that worked and why: Built a reproducible 40-document corpus (34 Wikipedia pages via MediaWiki API + 6 local Markdown notes) split evenly across two synthetic tenants (`20` `acme_science`, `20` `beta_eng`). Each row in `corpus/manifest.jsonl` records `source_id`, `origin`, `license`, `version` (Wikipedia `revid` / `v1`), `local_path`, `sha256`, `owner`, and `tenant`, and `python build_corpus.py --verify` checks every file against its manifest hash.
+- One failure I tested or mistake I made: Hit a real `429 Too Many Requests` rate limit from Wikipedia on back-to-back fetches; fixed it by pacing requests (`time.sleep(1.0)`) and adding a bounded retry loop using `Retry-After` with a `5 * (attempt + 1)` fallback. Also tested `hash_mismatch` (tampering a temporary copy in `tmp_path`) and `missing` file detection in `test_build_corpus.py` without altering originals.
+- Result or score: `3 passed` in `test_build_corpus.py` (`48 passed` in `pytest -q --ignore=checkpoint`); `40/40` manifest files verified.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

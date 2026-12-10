@@ -1,0 +1,220 @@
+Black-body radiation is the thermal electromagnetic radiation emitted from a body in thermodynamic equilibrium with its environment. A black body is an idealized opaque and non-reflective body. The radiation emitted is a continuous spectrum over all possible radiation wavelengths that depends only on the body's temperature.
+A perfectly-insulated enclosure which is in thermal equilibrium internally contains black-body radiation and will emit it through a hole made in its wall, provided the hole is small enough to have a negligible effect upon the equilibrium. The thermal radiation spontaneously emitted by many ordinary objects can be approximated as black-body radiation.
+Of particular importance, although planets and stars (including the Earth and Sun) are neither in thermal equilibrium with their surroundings nor perfect black bodies, black-body radiation is still a good first approximation for the energy they emit.
+A black body at room temperature (23 °C (296 K; 73 °F)) radiates mostly in the infrared spectrum, which cannot be perceived by the human eye, but can be sensed by some reptiles. As the object increases in temperature to about 500 °C (773 K; 932 °F), the emission spectrum gets stronger and extends into the human visual range, and the object appears dull red. As its temperature increases further, it emits more and more orange, yellow, green, and then blue light (and ultimately beyond violet, ultraviolet).
+
+The term black body was introduced by Gustav Kirchhoff in 1860. Black-body radiation is also called thermal radiation, cavity radiation, complete radiation or temperature radiation.
+
+
+== Theory ==
+
+
+=== Spectrum ===
+
+Black-body radiation has a characteristic, continuous frequency spectrum that depends only on the body's temperature,  called the Planck spectrum or Planck's law.  The spectrum is peaked at a characteristic frequency that shifts to higher frequencies with increasing temperature, and at room temperature most of the emission is in the infrared region of the electromagnetic spectrum.  As the temperature increases past about 500 degrees Celsius, black bodies start to emit significant amounts of visible light. Viewed in the dark by the human eye, the first faint glow appears as a "ghostly" grey (the visible light is actually red, but low intensity light activates only the eye's grey-level sensors). With rising temperature, the glow becomes visible even when there is some background surrounding light: first as a dull red, then yellow, and eventually a "dazzling bluish-white" as the temperature rises. When the body appears white, it is emitting a substantial fraction of its energy as ultraviolet radiation. The Sun, with an effective temperature of approximately 5800 K, is an approximate black body with an emission spectrum peaked in the central, yellow-green part of the visible spectrum, but with significant power in the ultraviolet as well.
+Black-body radiation provides insight into the thermodynamic equilibrium state of cavity radiation.
+
+
+=== Black body ===
+
+Most types of matter emit electromagnetic radiation while at a temperature above absolute zero. The radiation represents a conversion of a body's internal energy into electromagnetic energy, and is therefore called thermal radiation. It is a spontaneous process of radiative distribution of entropy.
+
+Conversely, all normal matter absorbs electromagnetic radiation to some degree. An object that absorbs all radiation falling on it, at all wavelengths, is called a black body. When a black body is at a uniform temperature, its emission has a characteristic frequency distribution that depends on the temperature. Its emission is called black-body radiation.
+The concept of the black body is an idealization, as perfect black bodies do not exist in nature. Graphite and lamp black have emissivities greater than 0.95, and are good approximations to an ideal black material. Experimentally, black-body radiation may be established best as the steady state equilibrium radiation inside a cavity within a rigid body, at a uniform temperature, that is entirely opaque and is only partly reflective.  A closed box with walls of graphite at a constant temperature with a small hole on one side produces a good approximation to ideal black-body radiation emanating from the opening.
+Black-body radiation has the unique absolutely stable distribution of radiative intensity that can persist in thermodynamic equilibrium inside a cavity. In equilibrium, for each frequency, the intensity of radiation which is emitted and reflected from a body relative to other frequencies (that is, the net amount of radiation leaving its surface, called the spectral radiance) is determined solely by the equilibrium temperature and does not depend upon the shape, material or structure of the body. For a black body (a perfect absorber) there is no reflected radiation, and so the spectral radiance is entirely due to emission. In addition, a black body is a diffuse emitter (its emission is independent of direction). 
+Black-body radiation becomes a visible glow of light if the temperature of the object is high enough. The Draper point is the temperature at which all solids glow a dim red, about 525 °C (800 K; 980 °F). At 1000 K, a small opening in the wall of a large uniformly heated opaque-walled cavity (such as an oven), viewed from outside, looks red; at 6000 K, it looks white. No matter how the oven is constructed, or of what material, as long as it is built so that almost all light entering is absorbed by its walls, it will contain a good approximation to black-body radiation. The spectrum, and therefore color, of the light that comes out will be a function of the cavity temperature alone. A graph of the spectral radiation intensity plotted versus frequency(or wavelength) is called the black-body curve. Different curves are obtained by varying the temperature.
+
+When the body looks black, the absorption is obvious: the amount of light absorbed is all the light that hits the surface. When the black body is much bigger than the wavelength, the light energy absorbed is strictly proportional to the black-body curve. When the black body is small, so that its size is comparable to the wavelength of light, the absorption is modified, because a small object is not an efficient absorber of light of long wavelength, but the principle of strict equality of emission and absorption is always upheld in a condition of thermodynamic equilibrium.
+In the laboratory, black-body radiation is approximated by the radiation from a small hole in a large cavity, a hohlraum, in an entirely opaque body that is only partly reflective, that is maintained at a constant temperature. This technique leads to the alternative term cavity radiation. Any light entering the hole would have to reflect off the walls of the cavity multiple times before it escaped, in which process it is nearly certain to be absorbed. Absorption occurs regardless of the wavelength of the radiation entering (as long as it is small compared to the hole). The hole, then, is a close approximation of a theoretical black body and, if the cavity is heated, the spectrum of the hole's radiation (that is, the amount of light emitted from the hole at each wavelength) will be continuous, and will depend only on the temperature and the fact that the walls are opaque and at least partly absorptive, but not on the particular material of which they are built nor on the material in the cavity (compare with emission spectrum).
+The radiance or observed intensity is not a function of direction. Therefore, a black body is a perfect Lambertian radiator.
+Real objects never behave as full-ideal black bodies, and instead the emitted radiation at a given frequency is a fraction of what the ideal emission would be. The emissivity of a material specifies how well a real body radiates energy as compared with a black body. This emissivity depends on factors such as temperature, emission angle, and wavelength. However, it is typical in engineering to assume that a surface's spectral emissivity and absorptivity do not depend on wavelength so that the emissivity is a constant. This is known as the gray body assumption.
+
+With non-black surfaces, the deviations from ideal black-body behavior are determined by both the surface structure, such as roughness or granularity, and the chemical composition. On a "per wavelength" basis, real objects in states of local thermodynamic equilibrium still follow Kirchhoff's Law: emissivity equals absorptivity, so that an object that does not absorb all incident light will also emit less radiation than an ideal black body; the incomplete absorption can be due to some of the incident light being transmitted through the body or to some of it being reflected at the surface of the body.
+In astronomy, objects such as stars are frequently regarded as black bodies, though this is often a poor approximation. An almost perfect black-body spectrum is exhibited by the cosmic microwave background radiation. Hawking radiation is the hypothetical black-body radiation emitted by black holes, at a temperature that depends on the mass, charge, and spin of the hole. If this prediction is correct, black holes will very gradually shrink and evaporate over time as they lose mass by the emission of photons and other particles.
+A black body radiates energy at all frequencies, but its intensity rapidly tends to zero at high frequencies (short wavelengths). For example, a black body at room temperature (300 K) with one square meter of surface area will emit a photon in the visible range (390–750 nm) at an average rate of one photon every 41 seconds, meaning that, for most practical purposes, such a black body does not emit in the visible range.
+The study of the laws of black bodies and the failure of classical physics to describe them helped establish the foundations of quantum mechanics.
+
+
+=== Additional explanations ===
+According to the classical theory of radiation, if each Fourier mode of the equilibrium radiation (in an otherwise empty cavity with perfectly reflective walls) is considered as a degree of freedom capable of exchanging energy, then, according to the equipartition theorem of classical physics, there would be an equal amount of energy in each mode. Since there are an infinite number of modes, this would imply infinite heat capacity, as well as a nonphysical (i.e. not real) spectrum of emitted radiation that grows without bound with increasing frequency, predicting infinite emission power. The problem is known as the ultraviolet catastrophe. Moreover, the classical theory cannot explain the experimentally observed peak in emission spectra (see also Wien's law).
+Instead, in the quantum treatment of this problem, the numbers of the energy modes are quantized, attenuating the spectrum at high frequency in agreement with experimental observation and resolving the catastrophe.  The modes that had more energy than the thermal energy of the substance itself were not considered, and because of quantization modes having infinitesimally little energy were excluded.
+Thus for shorter wavelengths very few modes (having energy more than hν)  were allowed, supporting the data that the energy emitted is reduced for wavelengths less than the wavelength of the observed peak of emission.
+Notice that there are two factors responsible for the shape of the graph, which can be seen as working opposite to one another. Firstly, shorter wavelengths have a larger number of modes associated with them. This accounts for the increase in spectral radiance as one moves from the longest wavelengths towards the peak at relatively shorter wavelengths. Secondly, though, at shorter wavelengths more energy is needed to reach the threshold level to occupy each mode: the more energy needed to excite the mode, the lower the probability that this mode will be occupied. As the wavelength decreases, the probability of exciting the mode becomes exceedingly small, leading to fewer of these modes being occupied: this accounts for the decrease in spectral radiance at very short wavelengths, left of the peak. Combined, they give the characteristic graph.
+Calculating the black-body curve was a major challenge in theoretical physics during the late nineteenth century. The problem was solved in 1901 by Max Planck in the formalism now known as Planck's law of black-body radiation. By making changes to Wien's radiation law (not to be confused with Wien's displacement law) consistent with thermodynamics and electromagnetism, he found a mathematical expression fitting the experimental data satisfactorily. Planck had to assume that the energy of the oscillators in the cavity was quantized, which is to say that it existed in integer multiples of some quantity. Einstein built on this idea and proposed the quantization of electromagnetic radiation itself in 1905 to explain the photoelectric effect. These theoretical advances eventually resulted in the superseding of classical electromagnetism by quantum electrodynamics. These quanta were called photons and the black-body cavity was thought of as containing a gas of photons. In addition, it led to the development of quantum probability distributions, called Fermi–Dirac statistics and Bose–Einstein statistics, each applicable to a different class of particles, fermions and bosons.
+The wavelength at which the radiation is strongest is given by Wien's displacement law, and the overall power emitted per unit area is given by the Stefan–Boltzmann law. So, as temperature increases, the glow color changes from red to yellow to white to blue. As the peak wavelength moves into the ultra-violet and further on, a tail of the spectrum will remain in the visible range and even will increase its intensity, appearing blue. It will never become invisible—indeed, the radiation of visible light increases monotonically with temperature. 
+The Stefan–Boltzmann law says that the total radiant heat power emitted from a surface of a black body is proportional to the fourth power of its absolute temperature. The law was formulated by Josef Stefan in 1879 and later derived by Ludwig Boltzmann. The formula E = σT4 is given, where E is the radiant heat emitted from a unit of area per unit time (power emitted from a unit area), T is the absolute temperature, and σ = 5.670367×10−8 W·m−2⋅K−4 is the Stefan–Boltzmann constant.
+
+
+== Equations ==
+
+
+=== Planck's law of black-body radiation ===
+
+Planck's law states that
+Bν(T)=2hν3c2(ehνkT−1) ,
+where
+
+For a black body surface, the spectral radiance density (defined per unit of area normal to the propagation) is independent of the angle θ of emission with respect to the normal. However, this means that, following Lambert's cosine law, Bν(T)cos⁡θ is the radiance density per unit area of emitting surface as the surface area involved in generating the radiance is increased by a factor 1/cos⁡θ with respect to an area normal to the propagation direction. At oblique angles, the solid angle spans involved do get smaller, resulting in lower aggregate intensities.
+The emitted energy flux density or irradiance Bν(T,E) is related to the photon flux density bν(T,E) through
+Bν(T,E)=E⋅bν(T,E)
+The same equation in terms of ω will be different:
+Bω(T)=ℏω34π3c2(eℏωkT−1) .
+
+
+=== Wien's displacement law ===
+
+Wien's displacement law shows how the spectrum of black-body radiation at any temperature is related to the spectrum at any other temperature. If we know the shape of the spectrum at one temperature, we can calculate the shape at any other temperature. Spectral intensity can be expressed as a function of wavelength or of frequency.
+A consequence of Wien's displacement law is that the wavelength at which the intensity per unit wavelength of the radiation produced by a black body has a local maximum or peak, λ𝗉𝖾𝖺𝗄, is a function only of the temperature:
+λ𝗉𝖾𝖺𝗄=bT ,
+where the constant b, known as Wien's displacement constant, is equal to  
+b=hck[5+W0(−5e−5)]≈2.897771955×10−3 𝗆𝖪,
+and W0 is the Lambert W function. At a typical room temperature of 293 K (20 °C), the maximum intensity is at 9.9 μm.
+Planck's law was also stated above as a function of frequency. The intensity maximum for this is given by
+νpeak=T×5.879...×1010Hz/K .
+In unitless form, the maximum occurs when ex(1−13x)=1, where x=hνkT. The approximate numerical solution is x≈2.82. At a typical room temperature of 293 K (20 °C), the maximum intensity is for ν= 17 THz.
+
+
+=== Stefan–Boltzmann law ===
+
+By integrating Bν(T)cos⁡(θ) over the frequency, the radiance (luminosity) L (units: [power] / ( [area] × [solid angle] ) ) is
+L=∫0∞Bν(T)cos⁡(θ) dν=2π5k4T415c2h3cos⁡(θ)π=σT4cos⁡(θ)π
+by using ∫0∞x3ex−1 dx=π415 with x≡hνkT and with σ≡2π5k415c2h3≈5.670373×10−8Wm2K4 being the Stefan–Boltzmann constant.
+On a side note, at a distance d̂, the intensity dI per area dA of radiating surface is the useful expression
+dI=σT4cos⁡θπd̂2 dA
+when the receiving surface is perpendicular to the radiation.
+By subsequently integrating L over the solid angle Ω for all azimuthal angle (0 to 2π) and polar angle θ from 0 to 12π, we arrive at the Stefan–Boltzmann law: the power j⋆ emitted per unit area of the surface of a black body is directly proportional to the fourth power of its absolute temperature:
+j⋆=σT4,
+We used
+∫cos⁡θ dΩ=∫02π∫0π/2cos⁡θsin⁡θdθ dϕ=π .
+
+
+== Applications ==
+
+
+=== Human-body emission ===
+
+The human body radiates energy as infrared light. The net power radiated is the difference between the power emitted and the power absorbed:
+Pnet=Pemit−Pabsorb.
+Applying the Stefan–Boltzmann law,
+Pnet=Aσε(T4−T04),
+where A and T are the body surface area and temperature, σ is the Stefan–Boltzmann constant (See above), ε is the emissivity, and T0 is the ambient temperature.
+The total surface area of an adult is about 2 m2, and the mid- and far-infrared emissivity of skin and most clothing is near unity, as it is for most nonmetallic surfaces. Skin temperature is about 33 °C, but clothing reduces the surface temperature to about 28 °C when the ambient temperature is 20 °C. Hence, the net radiative heat loss is about
+Pnet=Pemit−Pabsorb=100 W.
+The total energy radiated in one day is about 8 MJ, or 2000 kcal (food calories). Basal metabolic rate for a 40-year-old male is about 35 kcal/(m2·h), which is equivalent to 1700 kcal per day, assuming the same 2 m2 area. However, the mean metabolic rate of sedentary adults is about 50% to 70% greater than their basal rate.
+There are other important thermal loss mechanisms, including convection and evaporation. Conduction is negligible – the Nusselt number is much greater than unity. Evaporation by perspiration is only required if radiation and convection are insufficient to maintain a steady-state temperature (but evaporation from the lungs occurs regardless). Free-convection rates are comparable, albeit somewhat lower, than radiative rates. Thus, radiation accounts for about two-thirds of thermal energy loss in cool, still air. Given the approximate nature of many of the assumptions, this can only be taken as a crude estimate. Ambient air motion, causing forced convection, or evaporation reduces the relative importance of radiation as a thermal-loss mechanism.
+Application of Wien's law to human-body emission results in a peak wavelength of
+λpeak=2.898×10−3 K⋅m305 K=9.50 μm.
+For this reason, thermal imaging devices for human subjects are most sensitive in the 7–14 micrometer range.
+
+
+=== Temperature relation between a planet and its star ===
+
+The black-body law may be used to estimate the temperature of a planet orbiting its star.
+
+The temperature of a planet depends on several factors:
+
+Incident radiation from its star
+Emitted radiation of the planet (for example, Earth's infrared glow)
+The albedo effect causing a fraction of light to be reflected by the planet
+The greenhouse effect for planets with an atmosphere
+Energy generated internally by a planet itself due to radioactive decay, tidal heating, and adiabatic contraction due to cooling.
+The analysis only considers the Sun's heat for a planet in a Solar System.
+The Stefan–Boltzmann law gives the total power (energy/second) that the Sun emits:
+
+where 
+The Sun emits that power equally in all directions. Because of this, the planet is hit with only a tiny fraction of it. The power from the Sun that strikes the planet (at the top of the atmosphere) is:
+
+where 
+Because of its high temperature, the Sun emits to a large extent in the ultraviolet and visible (UV-Vis) frequency range. In this frequency range, the planet reflects a fraction α of this energy where α is the albedo or reflectance of the planet in the UV-Vis range. In other words, the planet absorbs a fraction 1−α of the Sun's light, and reflects the rest. The power absorbed by the planet and its atmosphere is then:
+
+Even though the planet only absorbs as a circular area πR2, it emits in all directions; the spherical surface area being 4πR2. If the planet were a perfect black body, it would emit according to the Stefan–Boltzmann law
+
+where TE is the temperature of the planet.  This temperature, calculated for the case of the planet acting as a black body by setting Pabs=Pemtbb, is known as the effective temperature.  The actual temperature of the planet will likely be different, depending on its surface and atmospheric properties. Ignoring the atmosphere and greenhouse effect, the planet, since it is at a much lower temperature than the Sun, emits mostly in the infrared (IR) portion of the spectrum. In this frequency range, it emits ϵ‾ of the radiation that a black body would emit where ϵ‾ is the average emissivity in the IR range. The power emitted by the planet is then:
+
+For a body in radiative exchange equilibrium with its surroundings, the rate at which it emits radiant energy is equal to the rate at which it absorbs it:
+
+Substituting the expressions for solar and planet power in equations 1–6 and simplifying yields the estimated temperature of the planet, ignoring greenhouse effect, TP:
+
+In other words, given the assumptions made, the temperature of a planet depends only on the surface temperature of the Sun, the radius of the Sun, the distance between the planet and the Sun, the albedo and the IR emissivity of the planet.
+Notice that a gray (flat spectrum) ball where (1−α)=ε‾ comes to the same temperature as a black body no matter how dark or light gray.
+
+
+==== Effective temperature of Earth ====
+Substituting the measured values for the Sun and Earth yields:
+
+TS=5772 K,
+RS=6.957×108 m,
+D=1.496×1011 m,
+α=0.309 
+With the average emissivity ε‾ set to unity, the effective temperature of the Earth is:
+TE=254.356 K
+or −18.8 °C.
+This is the temperature of the Earth if it radiated as a perfect black body in the infrared, assuming an unchanging albedo and ignoring greenhouse effects (which can raise the surface temperature of a body above what it would be if it were a perfect black body in all spectrums). The Earth in fact radiates not quite as a perfect black body in the infrared which will raise the estimated temperature a few degrees above the effective temperature. If we wish to estimate what the temperature of the Earth would be if it had no atmosphere, then we could take the albedo and emissivity of the Moon as a good estimate. The albedo and emissivity of the Moon are about 0.1054 and 0.95 respectively, yielding an estimated temperature of about 1.36 °C.
+Estimates of the Earth's average albedo vary in the range 0.3–0.4, resulting in different estimated effective temperatures. Estimates are often based on the solar constant (total insolation power density) rather than the temperature, size, and distance of the Sun. For example, using 0.4 for albedo, and an insolation of 1400 W m−2, one obtains an effective temperature of about 245 K.
+Similarly using albedo 0.3 and solar constant of 1372 W m−2, one obtains an effective temperature of 255 K.
+
+
+=== Cosmology ===
+The cosmic microwave background radiation observed today is the most perfect black-body radiation ever observed in nature, with a temperature of about 2.7 K. It is a "snapshot" of the radiation at the time of decoupling between matter and radiation in the early universe. Prior to this time, most matter in the universe was in the form of an ionized plasma in thermal, though not full thermodynamic, equilibrium with radiation.
+At very high temperatures (above 1010 K; such temperatures existed in the very early universe), where the thermal motion separates protons and neutrons in spite of the strong nuclear forces, electron-positron pairs appear and disappear spontaneously and are in thermal equilibrium with electromagnetic radiation. These particles form a part of the black body spectrum, in addition to the electromagnetic radiation.
+
+
+=== Light bulb ===
+Tungsten filament lights have a continuous black body spectrum with a colour temperature of around 2,700 K (2,430 °C; 4,400 °F), and also emits considerable energy in the infrared range. Modern-day fluorescent and LED lights, which are more efficient, do not have a continuous black body emission spectrum, rather emitting directly, or using combinations of phosphors that emit multiple narrow spectrums.
+
+
+== History ==
+In query 6 of Isaac Newton's Opticks, he states that "Do not black Bodies conceive heat more easily from Light than those of other Colours do, by reason that the Light falling on them is not reflected outwards, but enters into the Bodies, and is often reflected and refracted within them, until it be stifled and lost?", thereby introducing the notion of a black body. In his first memoir, Augustin-Jean Fresnel (1788–1827) responded to a view he extracted from a French translation of Newton's Opticks. He says that Newton imagined particles of light traversing space uninhibited by the caloric medium filling it, and refutes this view (never actually held by Newton) by saying that a black body under illumination would increase indefinitely in heat.
+
+
+=== Balfour Stewart ===
+In 1858, Balfour Stewart described his experiments on the thermal radiative emissive and absorptive powers of polished plates of various substances, compared with the powers of lamp-black surfaces, at the same temperature. Stewart chose lamp-black surfaces as his reference because of various previous experimental findings, especially those of Pierre Prevost and of John Leslie. He wrote, "Lamp-black, which absorbs all the rays that fall upon it, and therefore possesses the greatest possible absorbing power, will possess also the greatest possible radiating power." (lamp-black is soot produced by burning oil or other combustible organic materials). Stewart's statement assumed a general principle: that there exists a body or surface that has the greatest possible absorbing and radiative power for every wavelength and equilibrium temperature.
+Stewart was concerned with selective thermal radiation, which he investigated using plates which selectively radiated and absorbed different wavelengths. He discussed the experiments in terms of rays which could be reflected and refracted, and which obeyed the Stokes-Helmholtz reciprocity principle. His research did not consider that properties of rays are dependent on wavelength, and he did not use tools such as prisms or diffraction gratings. His work was quantitative within these constraints. He made his measurements in a room temperature environment, and quickly so as to catch his bodies in a condition near the thermal equilibrium in which they had been prepared. 
+
+
+=== Gustav Kirchhoff ===
+In 1859, Gustav Robert Kirchhoff reported the coincidence of the wavelengths of spectrally resolved lines of absorption and emission of visible light. Importantly for thermal physics, he also observed that bright lines or dark lines were apparent depending on the temperature difference between emitter and absorber.
+Kirchhoff then went on to consider some bodies that emit and absorb heat radiation, in an opaque enclosure or cavity, in equilibrium at a temperature T.
+Here is used a notation different from Kirchhoff's. Here, the emitting power E(T, i) denotes a dimensioned quantity, the total radiation emitted by a body labeled by index i at temperature T. The total absorption ratio a(T, i) of that body is dimensionless, the ratio of absorbed to incident radiation in the cavity at temperature T . (In contrast with Balfour Stewart's, Kirchhoff's definition of his absorption ratio did not refer in particular to a lamp-black surface as the source of the incident radiation.) Thus the ratio E(T, i) / a(T, i) of emitting power to absorptivity is a dimensioned quantity, with the dimensions of emitting power, because a(T, i) is dimensionless. Also here the wavelength-specific emitting power of the body at temperature T is denoted by E(λ, T, i) and the wavelength-specific absorption ratio by a(λ, T, i) . Again, the ratio E(λ, T, i) / a(λ, T, i) of emitting power to absorptivity is a dimensioned quantity, with the dimensions of emitting power.
+In a second report made in 1859, Kirchhoff announced a new general principle or law for which he offered a theoretical and mathematical proof, though he did not offer quantitative measurements of radiation powers. His theoretical proof was and still is considered by some writers to be invalid. His principle, however, has endured: it was that for heat rays of the same wavelength, in equilibrium at a given temperature, the wavelength-specific ratio of emitting power to absorptivity has one and the same common value for all bodies that emit and absorb at that wavelength. In symbols, the law stated that the wavelength-specific ratio E(λ, T, i) / a(λ, T, i) has one and the same value for all bodies. In this report there was no mention of black bodies.
+In 1860, still not knowing of Stewart's measurements for selected qualities of radiation, Kirchhoff pointed out that it was long established experimentally that for total heat radiation emitted and absorbed by a body in equilibrium, the dimensioned total radiation ratio E(T, i) / a(T, i) has one and the same value common to all bodies. Again without measurements of radiative powers or other new experimental data, Kirchhoff then offered a fresh theoretical proof of his new principle of the universality of the value of the wavelength-specific ratio E(λ, T, i) / a(λ, T, i) at thermal equilibrium. His fresh theoretical proof was and still is considered by some writers to be invalid.
+But more importantly, it relied on a new theoretical postulate of "perfectly black bodies," which is the reason why one speaks of Kirchhoff's law. Such black bodies showed complete absorption in their infinitely thin most superficial surface. They correspond to Balfour Stewart's reference bodies, with internal radiation, coated with lamp-black. They were not the more realistic perfectly black bodies later considered by Planck. Planck's black bodies radiated and absorbed only by the material in their interiors; their interfaces with contiguous media were only mathematical surfaces, capable neither of absorption nor emission, but only of reflecting and transmitting with refraction.
+Kirchhoff's proof considered an arbitrary non-ideal body labeled i as well as various perfect black bodies labeled BB. It required that the bodies be kept in a cavity in thermal equilibrium at temperature T. His proof intended to show that the ratio E(λ, T, i) / a(λ, T, i) was independent of the nature i of the non-ideal body, however partly transparent or partly reflective it was.
+His proof first argued that for wavelength λ and at temperature T, at thermal equilibrium, all perfectly black bodies of the same size and shape have the one and the same common value of emissive power E(λ, T, BB), with the dimensions of power. His proof noted that the dimensionless wavelength-specific absorptivity a(λ, T, BB) of a perfectly black body is by definition exactly 1. Then for a perfectly black body, the wavelength-specific ratio of emissive power to absorptivity E(λ, T, BB) / a(λ, T, BB) is again just E(λ, T, BB), with the dimensions of power. Kirchhoff considered thermal equilibrium with the arbitrary non-ideal body, and with a perfectly black body of the same size and shape, in place in his cavity in equilibrium at temperature T. He argued that the flows of heat radiation must be the same in each case. Thus he argued that at thermal equilibrium the ratio E(λ, T, i) / a(λ, T, i) was equal to E(λ, T, BB), which may now be denoted Bλ (λ, T). Bλ (λ, T) is a continuous function, dependent only on λ at fixed temperature T, and an increasing function of T at fixed wavelength λ. It vanishes at low temperatures for visible wavelengths, which does not depend on the nature i of the arbitrary non-ideal body (Geometrical factors, taken into detailed account by Kirchhoff, have been ignored in the foregoing).
+Thus Kirchhoff's law of thermal radiation can be stated: For any material at all, radiating and absorbing in thermodynamic equilibrium at any given temperature T, for every wavelength λ, the ratio of emissive power to absorptivity has one universal value, which is characteristic of a perfect black body, and is an emissive power which we here represent by Bλ (λ, T). (For our notation Bλ (λ, T), Kirchhoff's original notation was simply e.)
+Kirchhoff announced that the determination of the function Bλ (λ, T) was a problem of the highest importance, though he recognized that there would be experimental difficulties to be overcome. He supposed that like other functions that do not depend on the properties of individual bodies, it would be a simple function. Occasionally by historians that function Bλ (λ, T) has been called "Kirchhoff's (emission, universal) function," though its precise mathematical form would not be known for another forty years, till it was discovered by Planck in 1900. The theoretical proof for Kirchhoff's universality principle was worked on and debated by various physicists over the same time, and later. Kirchhoff stated later in 1860 that his theoretical proof was better than Balfour Stewart's, and in some respects it was so. Kirchhoff's 1860 paper did not mention the second law of thermodynamics, and of course did not mention the concept of entropy which had not at that time been established. In a more considered account in a book in 1862, Kirchhoff mentioned the connection of his law with Carnot's principle, which is a form of the second law.
+According to Helge Kragh, "Quantum theory owes its origin to the study of thermal radiation, in particular to the "blackbody" radiation that Robert Kirchhoff had first defined in 1859–1860."
+
+
+== Doppler effect ==
+The relativistic Doppler effect causes a shift in the frequency f of light originating from a source that is moving in relation to the observer, so that the wave is observed to have frequency f':
+f′=f1−vccos⁡θ1−v2/c2,
+where v is the velocity of the source in the observer's rest frame, θ is the angle between the velocity vector and the observer-source direction measured in the reference frame of the source, and c is the speed of light. This can be simplified for the special cases of objects moving directly towards (θ = π) or away (θ = 0) from the observer, and for speeds much less than c.
+Through Planck's law the temperature spectrum of a black body is proportionally related to the frequency of light and one may substitute the temperature (T) for the frequency in this equation.
+For the case of a source moving directly towards or away from the observer, this reduces to
+T′=Tc−vc+v.
+Here v > 0 indicates a receding source, and v < 0 indicates an approaching source.
+This is an important effect in astronomy, where the velocities of stars and galaxies can reach significant fractions of c. An example is found in the cosmic microwave background radiation, which exhibits a dipole anisotropy from the Earth's motion relative to this black-body radiation field.
+
+
+== See also ==
+
+
+== References ==
+
+
+=== Bibliography ===
+
+
+== Further reading ==
+Kroemer, Herbert; Kittel, Charles (1980). Thermal Physics (2nd ed.). W. H. Freeman Company. ISBN 0-7167-1088-9.
+Tipler, Paul; Llewellyn, Ralph (2002). Modern Physics (4th ed.). W. H. Freeman. ISBN 0-7167-4345-0.
+
+
+== External links ==
+Calculating Blackbody Radiation Interactive calculator with Doppler Effect. Includes most systems of units.
+Color-to-Temperature demonstration at Academo.org
+Cooling Mechanisms for Human Body – From Hyperphysics
+Descriptions of radiation emitted by many different objects
+Blackbody Emission Applet Archived 2010-06-09 at the Wayback Machine
+"Blackbody Spectrum" by Jeff Bryant, Wolfram Demonstrations Project, 2007.
