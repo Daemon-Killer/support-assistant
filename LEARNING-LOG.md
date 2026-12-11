@@ -252,6 +252,15 @@
 - Result or score: `3 passed` in `test_build_corpus.py` (`48 passed` in `pytest -q --ignore=checkpoint`); `40/40` manifest files verified.
 - Next review date and actual API spend: $0.00
 
+## Day 30
+
+- Day and date: Day 30 (2026-12-10 to 2026-12-11)
+- File or commit showing my work: `ingest.py`, `test_ingest.py`, `corpus/extracted.jsonl`, `corpus/ingest_report.json`, `corpus/day30_excerpts.md`
+- One example that worked and why: Built `ingest.py` with a heading-stack extractor (`parse_heading`, `extract_sections`) handling both Wikipedia (`==`/`===`) and Markdown (`#`/`##`) headings while stripping boilerplate sections (`See also`, `References`, `External links`, `Further reading`, `Notes`, `Bibliography`) via `skip_level`. Reconciled all `40/40` manifest docs (`40` extracted, `0` deduplicated, `0` failed) and saved before/after excerpts in `corpus/day30_excerpts.md` for `wiki-cache_invalidation` and `wiki-matter_wave` (where repeated `Electrons`/`Neutrons`/`Molecules` headings stay distinct via full `heading_path`).
+- One failure I tested or mistake I made: Tested corrupted UTF-8 bytes (`UnicodeDecodeError`) and a missing file (`FileNotFoundError`) in a `tmp_path` copy (`test_ingest.py`) confirming fault isolation (`total=3`, `extracted=1`, `failed=2`) and cross-tenant deduplication preserving both tenants' `tenant`, `owner`, and `sections`. Hand-traced `extract_sections` across a nested boilerplate subheading (`=== Primary sources ===` under `== References ==`) to verify `level <= skip_level` exits skipping only at a sibling/parent heading.
+- Result or score: `3 passed` in `test_ingest.py` (`51 passed` in `pytest -q --ignore=checkpoint`); `40/40` docs reconciled.
+- Next review date and actual API spend: $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
