@@ -261,6 +261,15 @@
 - Result or score: `3 passed` in `test_ingest.py` (`51 passed` in `pytest -q --ignore=checkpoint`); `40/40` docs reconciled.
 - Next review date and actual API spend: $0.00
 
+## Day 31
+
+- Day and date: Day 31 (2026-12-12 to 2026-12-13)
+- File or commit showing my work: `chunker.py`, `test_chunker.py`, `corpus/chunks_heading.jsonl`, `corpus/day31_comparison.md`
+- One example that worked and why: Implemented all 3 chunking strategies (`heading` 256/0 → `1,041` chunks, `token_80` 80/16 → `3,408` chunks, `token_160` 160/32 → `1,642` chunks) using `tokenizers` (`sentence-transformers/all-MiniLM-L6-v2` with `no_padding()` and `no_truncation()`), deterministic SHA-256 `chunk_id`s, exact `char_span` source reconstruction, and exported `1,041` heading-strategy chunks to `corpus/chunks_heading.jsonl`. Verified a concrete Spring Boot broken-boundary case (`NoSuchBeanDefinitionException` vs `@Repository`): `token_80` splits exception and fix across chunks while `heading` and `token_160` keep both intact.
+- One failure I tested or mistake I made: (1) Caught default MiniLM 128-token padding/truncation during smoke testing and disabled both via `no_padding()`/`no_truncation()`. (2) Caught ~1% of chunks landing 1–2 tokens over `max_tokens` (`heading`: 5, `token_80`: 44, `token_160`: 14) from WordPiece re-tokenization at slice boundaries; added a trim-by-1 loop plus `start = max(end - overlap, start + 1)` to hit `0` over-limit across all `6,091` chunks with zero skipped tokens. (3) **Interview practice (deduplicate incident IDs preserving order):** self-corrected from using both a `set` and a `dict` down to a single `seen = set()` + `result = []` ($O(n)$ time / $O(u)$ space vs. $O(n^2)$ for list membership scans). **Correction:** replaced a size bound (`i < n`, `len(seen) <= n`) with the true correctness loop invariant—*after `i` items, `result` contains all unique IDs from `ids[:i]` in first-seen order with no duplicates and `seen == set(result)`*.
+- Result or score: `5 passed` in `test_chunker.py` (`56 passed` in `pytest -q --ignore=checkpoint`); `0` over-limit chunks across all 3 strategies; `1,041` chunks written to `corpus/chunks_heading.jsonl`.
+- Next review date and actual API spend: 2026-12-13 | $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

@@ -1,4 +1,6 @@
 
+from  pathlib import Path
+import json
 import hashlib
 from  tokenizers import Tokenizer
 
@@ -69,3 +71,21 @@ def chunk_document(doc,tok,strategy,max_tokens=256,overlap=0):
                 "splitter_settings":{"max_tokens":max_tokens,"overlap":overlap}
             })
     return results
+
+
+if __name__ == "__main__":
+    tok = load_tokenizer()
+    path = Path("corpus/extracted.jsonl")
+    all_chunks = []
+    with open(path,"r",encoding="utf-8") as f:
+        for line_num,line in enumerate(f,1):
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            all_chunks.extend(chunk_document(record,tok,"heading",256,0))
+    new_path = Path("corpus/chunks_heading.jsonl")
+    with open(new_path,"w",encoding="utf-8",newline="\n") as f:
+        for c in all_chunks:
+            f.write(json.dumps(c)+"\n")
+
+    print(len(all_chunks))
