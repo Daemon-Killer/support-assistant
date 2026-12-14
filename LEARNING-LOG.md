@@ -270,6 +270,24 @@
 - Result or score: `5 passed` in `test_chunker.py` (`56 passed` in `pytest -q --ignore=checkpoint`); `0` over-limit chunks across all 3 strategies; `1,041` chunks written to `corpus/chunks_heading.jsonl`.
 - Next review date and actual API spend: 2026-12-13 | $0.00
 
+## Day 32
+
+- Day and date: Day 32 (2026-12-13 to 2026-12-14)
+- File or commit showing my work: `search_lexical.py`, `test_search_lexical.py`, `eval/retrieval_dev_questions.jsonl`, `eval/bm25_rankings.jsonl`
+- One example that worked and why: Built a pure-Python BM25 lexical retriever (`search_lexical.py`, `k1=1.5`, `b=0.75`) over the `1,041` heading chunks with a hyphen/underscore-preserving tokenizer (`ERR-4017`, `FIN-RATIO-4017`, `ERR-8821` stay intact) and pre-ranking tenant/version filtering. Evaluated on 30 pre-labeled dev questions (`10` exact ID, `14` paraphrase, `6` unanswerable across `acme_science` & `beta_eng`): achieved `Top-1: 22/24` (`91.7%`, `10/10` exact IDs, `12/14` paraphrases), `Top-5: 24/24` (`100%`), and `0` cross-tenant leaks.
+- One failure I tested or mistake I made: (1) Inspected both Top-1 paraphrase misses (`q-19` consistent hashing ranked #2 behind `wiki-database_index` due to SQL-sense `"joins"` + no stemming `remapping`/`remapped`; `q-23` rate limiting ranked #2 behind `wiki-content_delivery_network` due to synonyms `throttle`/`clients` + short-chunk length boost) and observed unanswerable queries (`q-25`–`q-30`) still producing non-zero scores (`6.9–12.8`) from stopword overlaps. (2) **SQL interview practice (count open incidents per service, including zero):** initially attempted `INNER JOIN` + `WHERE status == open`. **Correction:** use `LEFT JOIN` with `AND i.status = 'open'` in the `ON` clause (putting it in `WHERE` turns `LEFT JOIN` back into `INNER JOIN` by filtering out `NULL` rows!), `COUNT(i.incident_id)` instead of `COUNT(*)` (which counts the `NULL` row as `1`), single `=` / `'open'`, and `GROUP BY s.service_id, s.service_name`.
+- Result or score: `4 passed` in `test_search_lexical.py` (`60 passed` in `pytest -q --ignore=checkpoint`); BM25 dev baseline `Top-1: 22/24`, `Top-5: 24/24`, `0` tenant leaks.
+- Next review date and actual API spend: 2026-12-14 | $0.00
+
+## Day 33
+
+- Day and date: Day 33 (2026-12-14)
+- File or commit showing my work: `rag_answer.py`, `test_rag_answer.py`, `eval/day33_trace.json`
+- One example that worked and why: Wired the full end-to-end RAG loop (`search` → `select_passages` under token budget → `build_rag_prompt` → local Ollama `qwen3:1.7b` via `model_adapter.generate_reply` → `validate_rag_response` enforcing `source_evidence` citations against retained `source_id`s). Live local run on `"What causes ERR-4017?"` (`acme_science`, `k=3`, `context_budget=450`) returned `ok=True`, `abstained=False`, `citations=['local-note_sysdesign_cache_invalidation']`, `11.66s`, answer `"Uncoordinated expiration of a hot key leading to concurrent requests missing the cache simultaneously"` — verified by hand directly against retained chunk `3ff72e7ad98c1517`. On unanswerable `"What is the exact date of the next Bitcoin block reward halving?"`, `select_passages` dropped chunk #3 under budget and `qwen3:1.7b` cleanly abstained (`ok=True`, `abstained=True`, `citations=[]`, `"Insufficient evidence."`, `4.78s`).
+- One failure I tested or mistake I made: (1) Initial `k=5, context_budget=900` hit `model_adapter.py`'s `30s` per-attempt CPU timeout (`Time budget exhausted` at `62.3s`), proving bounded timeouts protect callers; tightening to `k=3, context_budget=450` dropped latency to `4.8–11.7s`. (2) On the compound query `"What causes ERR-4017 and how do we mitigate it?"`, `## Standard Mitigations` lived under a separate heading without repeating `"ERR-4017"` and missed Top-3, causing the 1.7B model to ground the cause from chunk `3ff72e7ad98c1517` while inventing generic mitigations — caught by hand inspection and validator testing (`ungrounded_citation` verified in `test_rag_answer.py`). (3) **SQL vs. RAG:** Explained that structured counts (e.g., open incidents per service) belong in authorized SQL because SQL is deterministic over live rows with zero hallucination, whereas top-k RAG only sees a small slice of chunks and cannot aggregate across the full table.
+- Result or score: `4 passed` in `test_rag_answer.py` (`64 passed` in `pytest -q --ignore=checkpoint`); both live-local answerable and unanswerable traces saved in `eval/day33_trace.json`.
+- Next review date and actual API spend: 2026-12-15 (Day 34 ingestion checkpoint + version-leak drill) | $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

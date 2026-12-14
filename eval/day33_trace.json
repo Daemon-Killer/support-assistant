@@ -1,0 +1,109 @@
+{
+  "answerable_trace": {
+    "question": "What causes ERR-4017?",
+    "tenant": "acme_science",
+    "retrieved_chunk_ids": [
+      "3ff72e7ad98c1517",
+      "1d4861ee16290bcc",
+      "f604ec3a6332ee79"
+    ],
+    "retained_chunk_ids": [
+      "3ff72e7ad98c1517",
+      "1d4861ee16290bcc",
+      "f604ec3a6332ee79"
+    ],
+    "retained_passages": [
+      {
+        "chunk_id": "3ff72e7ad98c1517",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "tenant": "acme_science",
+        "version": "v1",
+        "heading_path": [
+          "Caching Patterns and Stampede Mitigation",
+          "Cache Stampede (Thundering Herd) and ERR-4017"
+        ],
+        "score": 9.9288,
+        "text": "Caching Patterns and Stampede Mitigation > Cache Stampede (Thundering Herd) and ERR-4017\nWhen a hot key expires, hundreds of concurrent requests miss the cache at the exact same millisecond and hammer the primary database simultaneously. In our internal gateway runbook, a database connection pool exhaustion caused by an uncoordinated hot-key expiry surfaces as error code `ERR-4017` (*Cache Stampede Upstream Timeout*)."
+      },
+      {
+        "chunk_id": "1d4861ee16290bcc",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "tenant": "acme_science",
+        "version": "v1",
+        "heading_path": [
+          "Caching Patterns and Stampede Mitigation"
+        ],
+        "score": 9.6475,
+        "text": "Caching Patterns and Stampede Mitigation\n**Document Code:** ERR-4017\n**Tenant:** science\n**Owner:** science-platform-eng"
+      },
+      {
+        "chunk_id": "f604ec3a6332ee79",
+        "source_id": "wiki-double_slit_experiment",
+        "tenant": "acme_science",
+        "version": "1388863978",
+        "heading_path": [
+          "Variations of the experiment",
+          "Other variations",
+          "Hydrodynamic pilot wave analogs"
+        ],
+        "score": 5.8405,
+        "text": "Variations of the experiment > Other variations > Hydrodynamic pilot wave analogs\nHydrodynamic analogs have been developed that can recreate various aspects of quantum mechanical systems, including single-particle interference through a double-slit. A silicone oil droplet, bouncing along the surface of a liquid, self-propels via resonant interactions with its own wave field. The droplet gently sloshes the liquid with every bounce. At the same time, ripples from past bounces affect its course. The droplet's interaction with its own ripples, which form what is known as a pilot wave, causes it to exhibit behaviors previously thought to be peculiar to elementary particles \u2013 including behaviors customarily taken as evidence that elementary particles are spread through space like waves, without any specific location, until they are measured.\nBehaviors mimicked via this hydrodynamic pilot-wave system include quantum single particle diffraction, tunneling, quantized orbits, orbital level splitting, spin, and multimodal statistics. It is also possible to infer uncertainty relations and exclusion principles.  Videos are available illustrating various features of this system. (See the External links.)\nHowever, more complicated systems that involve two or more particles in superposition are"
+      }
+    ],
+    "elapsed_ms": 11656.0,
+    "raw_text": "{\"abstained\":false,\"answer\":\"Uncoordinated expiration of a hot key leading to concurrent requests missing the cache simultaneously\",\"citations\":[\"local-note_sysdesign_cache_invalidation\"]}",
+    "ok": true,
+    "abstained": false,
+    "answer": "Uncoordinated expiration of a hot key leading to concurrent requests missing the cache simultaneously",
+    "citations": [
+      "local-note_sysdesign_cache_invalidation"
+    ],
+    "error": null
+  },
+  "unanswerable_trace": {
+    "question": "What is the exact date of the next Bitcoin block reward halving?",
+    "tenant": "acme_science",
+    "retrieved_chunk_ids": [
+      "12617ced8d46ba90",
+      "8f89b437cb42e680",
+      "32fc79a6af8c6469"
+    ],
+    "retained_chunk_ids": [
+      "12617ced8d46ba90",
+      "8f89b437cb42e680"
+    ],
+    "retained_passages": [
+      {
+        "chunk_id": "12617ced8d46ba90",
+        "source_id": "wiki-general_relativity",
+        "tenant": "acme_science",
+        "version": "1390316346",
+        "heading_path": [
+          "Definition and basic applications",
+          "Model-building and basic applications"
+        ],
+        "score": 8.5542,
+        "text": "Definition and basic applications > Model-building and basic applications\n, and the Friedmann\u2013Lema\u00eetre\u2013Robertson\u2013Walker and de Sitter universes, each describing an expanding cosmos. Exact solutions of great theoretical interest include the G\u00f6del universe (which opens up the intriguing possibility of time travel in curved spacetimes), the Taub\u2013NUT solution (a model universe that is homogeneous, but anisotropic), and anti-de Sitter space (which has recently come to prominence in the context of what is called the Maldacena conjecture).\nGiven the difficulty of finding exact solutions, Einstein's field equations are also solved frequently by numerical integration on a computer, or by considering small perturbations of exact solutions. In the field of numerical relativity, powerful computers are employed to simulate the geometry of spacetime and to solve Einstein's equations for interesting situations such as two colliding black holes. In principle, such methods may be applied to any system, given sufficient computer resources, and may address fundamental questions such as naked singularities. Approximate solutions may also be found by perturbation theories such as linearized gravity and its generalization, the post-Newtonian expansion, both of which were developed by Einstein. The"
+      },
+      {
+        "chunk_id": "8f89b437cb42e680",
+        "source_id": "wiki-uncertainty_principle",
+        "tenant": "acme_science",
+        "version": "1388666690",
+        "heading_path": [
+          "History",
+          "Heisenberg's microscope"
+        ],
+        "score": 7.9758,
+        "text": "History > Heisenberg's microscope\nthe accuracy of both resolutions is the other way around.\nThe combination of these trade-offs implies that no matter what photon wavelength and aperture size are used, the product of the uncertainty in measured position and measured momentum is greater than or equal to a lower limit, which is (up to a small numerical factor) equal to the Planck constant. Heisenberg did not care to formulate the uncertainty principle as an exact limit, and preferred to use it instead, as a heuristic quantitative statement, correct up to small numerical factors, which makes the radically new noncommutativity of quantum mechanics inevitable."
+      }
+    ],
+    "elapsed_ms": 4781.0,
+    "raw_text": "{\"abstained\":true,\"answer\":\"Insufficient evidence.\",\"citations\":[]}",
+    "ok": true,
+    "abstained": true,
+    "answer": "Insufficient evidence.",
+    "citations": [],
+    "error": null
+  }
+}
