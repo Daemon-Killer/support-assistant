@@ -71,21 +71,26 @@ def chunk_document(doc,tok,strategy,max_tokens=256,overlap=0):
                 "splitter_settings":{"max_tokens":max_tokens,"overlap":overlap}
             })
     return results
-
-
-if __name__ == "__main__":
-    tok = load_tokenizer()
-    path = Path("corpus/extracted.jsonl")
+def build_chunks(extracted_path:Path = Path("corpus/extracted.jsonl"),out_path:Path=Path("corpus/chunks_heading.jsonl"),tok=None,
+                 strategy:str="heading",
+                 max_tokens:int=256,
+                 overlap:int=0)->list[dict]:
+    if tok is None:
+        tok = load_tokenizer()
+    path = extracted_path
     all_chunks = []
     with open(path,"r",encoding="utf-8") as f:
         for line_num,line in enumerate(f,1):
             if not line.strip():
                 continue
             record = json.loads(line)
-            all_chunks.extend(chunk_document(record,tok,"heading",256,0))
-    new_path = Path("corpus/chunks_heading.jsonl")
+            all_chunks.extend(chunk_document(record,tok,strategy,max_tokens,overlap))
+    new_path = out_path
     with open(new_path,"w",encoding="utf-8",newline="\n") as f:
         for c in all_chunks:
             f.write(json.dumps(c)+"\n")
+    # print(len(all_chunks))
+    return all_chunks
 
-    print(len(all_chunks))
+if __name__ == "__main__":
+    print(len(build_chunks()))
