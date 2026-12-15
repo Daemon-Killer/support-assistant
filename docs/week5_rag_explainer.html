@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Visual Explainer · Support Assistant</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes pulseFlow {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-slide { animation: slideIn 0.28s ease-out; }
+    .anim-pulse-node { animation: pulseFlow 1.4s ease-in-out infinite; }
+    .token-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 py-5 space-y-4">
+
+    <!-- Header & Video-Style Player Bar -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
+            Interactive Animated Explainer · Support Assistant (Weeks 5–6)
+          </div>
+          <h1 class="text-lg font-semibold text-[var(--foreground)] mt-0.5">
+            How Your RAG Pipeline &amp; Math Fit Together
+          </h1>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnPrev" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+            Prev
+          </button>
+          <button id="btnPlay" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Play Tour
+          </button>
+          <button id="btnNext" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+            Next
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+        <div id="tourProgress" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 16.66%"></div>
+      </div>
+
+      <!-- Scene Tabs -->
+      <nav id="sceneTabs" class="flex gap-1.5 overflow-x-auto pb-1 whitespace-nowrap">
+        <button data-scene="0" class="scene-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">1. The Whole Machine</button>
+        <button data-scene="1" class="scene-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">2. SHA-256 &amp; Bytes</button>
+        <button data-scene="2" class="scene-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">3. Heading Stack</button>
+        <button data-scene="3" class="scene-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">4. MiniLM Chunker</button>
+        <button data-scene="4" class="scene-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">5. BM25 Math</button>
+        <button data-scene="5" class="scene-tab px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">6. Vectors &amp; Cosine</button>
+      </nav>
+    </header>
+
+    <!-- Main Stage -->
+    <main id="stage" class="space-y-4">
+
+      <!-- ================= SCENE 0: THE WHOLE MACHINE ================= -->
+      <section data-panel="0" class="scene-panel anim-slide bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold text-[var(--primary)]">SCENE 1 OF 6 · BIG PICTURE</span>
+            <h2 class="text-base font-semibold mt-0.5">Why Days 29–31 Felt Abstract: You Built the Engine Before Turning the Key</h2>
+          </div>
+          <button id="btnStepPipeline" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+            Step Query Pulse
+          </button>
+        </div>
+
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          RAG (Retrieval-Augmented Generation) splits into two phases: <strong class="text-[var(--foreground)]">Indexing (offline, Days 29–31)</strong> prepares trusted, traceable passages, and <strong class="text-[var(--foreground)]">Retrieval + Generation (online, Days 32–33)</strong> finds the best passages for a user question and feeds them to your local LLM. Watch one query travel through your exact files:
+        </p>
+
+        <!-- Pipeline Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5" id="pipelineGrid">
+          <div data-stage="0" class="pipe-node rounded-lg p-3 border border-[var(--border)] bg-[var(--background)] space-y-1.5 transition-all">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-semibold text-[var(--primary)]">Day 29</span>
+              <span class="px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--success)] font-medium">Built</span>
+            </div>
+            <div class="text-sm font-semibold">build_corpus.py</div>
+            <div class="text-xs text-[var(--muted-foreground)]">40 raw docs + SHA-256 manifest + 2 tenants</div>
+          </div>
+
+          <div data-stage="1" class="pipe-node rounded-lg p-3 border border-[var(--border)] bg-[var(--background)] space-y-1.5 transition-all">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-semibold text-[var(--primary)]">Day 30</span>
+              <span class="px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--success)] font-medium">Built</span>
+            </div>
+            <div class="text-sm font-semibold">ingest.py</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Strip boilerplate, keep heading stack &amp; dedup</div>
+          </div>
+
+          <div data-stage="2" class="pipe-node rounded-lg p-3 border border-[var(--border)] bg-[var(--background)] space-y-1.5 transition-all">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-semibold text-[var(--primary)]">Day 31</span>
+              <span class="px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--success)] font-medium">Built</span>
+            </div>
+            <div class="text-sm font-semibold">chunker.py</div>
+            <div class="text-xs text-[var(--muted-foreground)]">MiniLM-bounded chunks + reproducible IDs</div>
+          </div>
+
+          <div data-stage="3" class="pipe-node rounded-lg p-3 border border-[var(--border)] bg-[var(--background)] space-y-1.5 transition-all">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-semibold text-[var(--warning)]">Day 32</span>
+              <span class="px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--warning)] font-medium">Next</span>
+            </div>
+            <div class="text-sm font-semibold">search_lexical.py</div>
+            <div class="text-xs text-[var(--muted-foreground)]">BM25 keyword ranking + tenant filter</div>
+          </div>
+
+          <div data-stage="4" class="pipe-node rounded-lg p-3 border border-[var(--border)] bg-[var(--background)] space-y-1.5 transition-all">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-semibold text-[var(--warning)]">Day 33</span>
+              <span class="px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--warning)] font-medium">Alive!</span>
+            </div>
+            <div class="text-sm font-semibold">Grounded Answer</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Top-3 chunks + question → local Qwen + citation</div>
+          </div>
+        </div>
+
+        <!-- Live Packet Inspector -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Data Passing Through Active Stage</span>
+            <span id="pipeStageBadge" class="text-xs font-mono font-semibold text-[var(--primary)]">Stage 1/5 · Day 29</span>
+          </div>
+          <div id="pipeExplanation" class="text-sm text-[var(--foreground)] leading-relaxed"></div>
+          <pre id="pipePayload" class="text-xs font-mono bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 overflow-x-auto text-[var(--code-foreground)]"></pre>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 1: SHA-256 & BYTES ================= -->
+      <section data-panel="1" class="scene-panel hidden anim-slide bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div>
+          <span class="text-xs font-semibold text-[var(--primary)]">SCENE 2 OF 6 · DAY 29 (build_corpus.py)</span>
+          <h2 class="text-base font-semibold mt-0.5">SHA-256 Avalanche Effect &amp; Why Git's CRLF Broke Your Hashes</h2>
+        </div>
+
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          SHA-256 turns <strong class="text-[var(--foreground)]">exact raw bytes</strong> into a 256-bit (64 hex character) fingerprint. Flip even one invisible byte—like Windows Git turning <code class="font-mono">\n</code> into <code class="font-mono">\r\n</code>—and roughly half the bits scramble. Try editing the text or toggling line endings below:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <label class="text-xs font-semibold text-[var(--muted-foreground)] block">Document Content (edit even 1 letter!)</label>
+            <textarea id="shaInput" rows="4" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-xs text-[var(--foreground)]">ERR-4017: Cache Stampede Upstream Timeout
+Mitigation: add TTL jitter and singleflight coalescing.</textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnLf" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Unix LF (\n)</button>
+              <button id="btnCrlf" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Windows CRLF (\r\n)</button>
+              <button id="btnResetSha" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Reset to Original</button>
+            </div>
+          </div>
+
+          <div class="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">verify() Status</span>
+              <span id="shaStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            </div>
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)] mb-1">Manifest Stored Hash (Mac / LF bytes):</div>
+              <div id="shaOrig" class="font-mono text-xs break-all p-2 rounded bg-[var(--card)] border border-[var(--border)]"></div>
+            </div>
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)] mb-1">Current Disk Bytes Hash (<span id="shaByteCount" class="font-mono"></span>):</div>
+              <div id="shaCurr" class="font-mono text-xs break-all p-2 rounded bg-[var(--card)] border border-[var(--border)]"></div>
+            </div>
+            <div id="shaDiffNote" class="text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 2: HEADING STACK ================= -->
+      <section data-panel="2" class="scene-panel hidden anim-slide bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold text-[var(--primary)]">SCENE 3 OF 6 · DAY 30 (ingest.py)</span>
+            <h2 class="text-base font-semibold mt-0.5">Animated Dry Run: Heading Stack + Boilerplate Mute</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnStackPrev" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Step Back</button>
+            <button id="btnStackNext" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Step Next Line</button>
+            <button id="btnStackAuto" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Auto-Step</button>
+          </div>
+        </div>
+
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          Watch <code class="font-mono">extract_sections()</code> scan line by line. <strong class="text-[var(--foreground)]">Rule:</strong> before pushing a new heading of <code class="font-mono">level</code>, pop everything on <code class="font-mono">stack</code> with <code class="font-mono">top.level &gt;= level</code>. When a boilerplate heading hits, mute until a heading of <code class="font-mono">level &lt;= skip_level</code> appears.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <!-- Source Lines -->
+          <div class="md:col-span-5 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-2">Raw File Lines</div>
+            <div id="stackLines" class="space-y-1 font-mono text-xs"></div>
+          </div>
+
+          <!-- Stack + State -->
+          <div class="md:col-span-7 space-y-3">
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">What Happened on This Line</span>
+                <span id="skipBadge" class="px-2 py-0.5 rounded text-xs font-mono font-semibold"></span>
+              </div>
+              <div id="stackAction" class="text-xs text-[var(--foreground)] leading-relaxed"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">Active Heading Stack (LIFO)</div>
+                <div id="stackVisual" class="space-y-1.5 min-h-[76px]"></div>
+              </div>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">Current Buffer (buf)</div>
+                <div id="bufVisual" class="font-mono text-xs text-[var(--foreground)] min-h-[76px]"></div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Emitted Sections (extracted.jsonl)</div>
+              <div id="sectionsVisual" class="space-y-1.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 3: MINILM CHUNKER ================= -->
+      <section data-panel="3" class="scene-panel hidden anim-slide bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div>
+          <span class="text-xs font-semibold text-[var(--primary)]">SCENE 4 OF 6 · DAY 31 (chunker.py)</span>
+          <h2 class="text-base font-semibold mt-0.5">WordPiece Tokens, Budget Arithmetic &amp; Sliding Windows</h2>
+        </div>
+
+        <!-- WordPiece mini strip -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">How all-MiniLM-L6-v2 Tokenizes "ERR-4017 quantum tunneling" (10 tokens total)</div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <span class="token-chip bg-[var(--secondary)] text-[var(--warning)] font-semibold">[CLS]</span>
+            <span class="token-chip bg-[var(--card)]">er</span>
+            <span class="token-chip bg-[var(--card)] text-[var(--primary)]">##r</span>
+            <span class="token-chip bg-[var(--card)]">-</span>
+            <span class="token-chip bg-[var(--card)]">401</span>
+            <span class="token-chip bg-[var(--card)] text-[var(--primary)]">##7</span>
+            <span class="token-chip bg-[var(--card)]">quantum</span>
+            <span class="token-chip bg-[var(--card)]">tunnel</span>
+            <span class="token-chip bg-[var(--card)] text-[var(--primary)]">##ing</span>
+            <span class="token-chip bg-[var(--secondary)] text-[var(--warning)] font-semibold">[SEP]</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">##</strong> means "attach to previous piece with no space". <strong class="text-[var(--foreground)]">[CLS]</strong> &amp; <strong class="text-[var(--foreground)]">[SEP]</strong> take 2 slots, so <code class="font-mono text-[var(--foreground)]">body_budget = max_tokens - heading_tokens - 2</code>.
+          </div>
+        </div>
+
+        <!-- Interactive Chunker Playground -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-4 text-xs">
+              <label class="flex items-center gap-2">
+                <span class="text-[var(--muted-foreground)]">Strategy / max_tokens:</span>
+                <select id="chunkMaxSelect" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-xs text-[var(--foreground)]">
+                  <option value="80">token_80 (max 80)</option>
+                  <option value="160">token_160 (max 160)</option>
+                  <option value="256">heading (max 256)</option>
+                </select>
+              </label>
+              <label class="flex items-center gap-2">
+                <span class="text-[var(--muted-foreground)]">Overlap:</span>
+                <input id="chunkOverlap" type="range" min="0" max="40" value="16" class="accent-[var(--primary)]" />
+                <span id="chunkOverlapVal" class="font-mono tabular-nums font-semibold">16</span>
+              </label>
+            </div>
+            <div id="chunkVerdict" class="px-2.5 py-1 rounded-full text-xs font-semibold"></div>
+          </div>
+
+          <!-- Formula readout -->
+          <div id="chunkMathBar" class="flex flex-wrap gap-3 text-xs font-mono text-[var(--muted-foreground)] border-y border-[var(--border)] py-2"></div>
+
+          <!-- Chunks output -->
+          <div id="chunkCards" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 4: BM25 MATH ================= -->
+      <section data-panel="4" class="scene-panel hidden anim-slide bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div>
+          <span class="text-xs font-semibold text-[var(--primary)]">SCENE 5 OF 6 · DAY 32 PREVIEW (search_lexical.py)</span>
+          <h2 class="text-base font-semibold mt-0.5">BM25 Keyword Search: Three Simple Ideas Behind the Formula</h2>
+        </div>
+
+        <!-- 3 pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+            <div class="font-semibold text-[var(--primary)]">1. IDF · Rarity Wins</div>
+            <p class="text-[var(--muted-foreground)]">Words appearing in 40/40 docs ("the", "system") score near 0. Rare terms in 1/40 docs (<code class="font-mono">ERR-4017</code>) score huge.</p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+            <div class="font-semibold text-[var(--primary)]">2. TF Saturation (k1)</div>
+            <p class="text-[var(--muted-foreground)]">Matching a keyword 3 times beats 1 time, but repeating it 50 times gives diminishing returns—preventing keyword spam.</p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+            <div class="font-semibold text-[var(--primary)]">3. Length Norm (b)</div>
+            <p class="text-[var(--muted-foreground)]">A match inside a focused 60-word note outranks a stray match buried inside a 4,000-word Wikipedia essay.</p>
+          </div>
+        </div>
+
+        <!-- Interactive BM25 Simulator -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-7 rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button data-q="ERR-4017" class="bm25-q px-2.5 py-1 rounded-md text-xs font-mono border border-[var(--border)] cursor-pointer">ERR-4017</button>
+                <button data-q="cache stampede timeout" class="bm25-q px-2.5 py-1 rounded-md text-xs font-mono border border-[var(--border)] cursor-pointer">cache stampede timeout</button>
+                <button data-q="server froze hot key" class="bm25-q px-2.5 py-1 rounded-md text-xs font-mono border border-[var(--border)] cursor-pointer">server froze hot key</button>
+              </div>
+              <label class="flex items-center gap-1.5 text-xs">
+                <span class="text-[var(--muted-foreground)]">Tenant:</span>
+                <select id="bm25Tenant" class="rounded border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-xs text-[var(--foreground)]">
+                  <option value="acme_science">acme_science</option>
+                  <option value="beta_eng">beta_eng</option>
+                </select>
+              </label>
+            </div>
+            <div id="bm25Bars" class="space-y-2"></div>
+            <div id="bm25Insight" class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]"></div>
+          </div>
+
+          <div class="md:col-span-5 rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[var(--muted-foreground)]">TF Saturation Curve</span>
+              <span class="font-mono text-[var(--primary)]">k1 = <span id="k1Val">1.5</span></span>
+            </div>
+            <canvas id="bm25Canvas" width="320" height="170" class="w-full h-auto block"></canvas>
+            <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+              Adjust k1:
+              <input id="k1Slider" type="range" min="0.2" max="3.0" step="0.1" value="1.5" class="accent-[var(--primary)] flex-1" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCENE 5: VECTORS & COSINE ================= -->
+      <section data-panel="5" class="scene-panel hidden anim-slide bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold text-[var(--primary)]">SCENE 6 OF 6 · WEEK 6 PREVIEW (EMBEDDINGS)</span>
+            <h2 class="text-base font-semibold mt-0.5">Why BM25 Misses Synonyms — And How Vectors Fix It</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-vq="0" class="vec-q px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] cursor-pointer">Query: "server froze hot key"</button>
+            <button data-vq="1" class="vec-q px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] cursor-pointer">Query: "spooky action particles"</button>
+            <button data-vq="2" class="vec-q px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] cursor-pointer">Query: "downside risk ratio"</button>
+          </div>
+        </div>
+
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          In Scene 5, BM25 scored <strong class="text-[var(--foreground)]">0.0</strong> for <code class="font-mono">"server froze hot key"</code> because the words didn't literally match <code class="font-mono">"cache stampede timeout"</code>. An embedding model (<code class="font-mono">all-MiniLM-L6-v2</code>) converts each chunk into a 384-number arrow (vector) pointing in the direction of its <strong class="text-[var(--foreground)]">meaning</strong>. <strong class="text-[var(--foreground)]">Cosine similarity</strong> simply measures the angle between two arrows: small angle → score near <strong class="text-[var(--foreground)]">1.0</strong>!
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-7 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+            <canvas id="vecCanvas" width="460" height="270" class="w-full h-auto block"></canvas>
+          </div>
+          <div class="md:col-span-5 space-y-2.5">
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Cosine Similarity Ranking</div>
+              <div id="vecRanking" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong class="text-[var(--foreground)]">Why Week 7 combines BOTH (Hybrid Search):</strong><br/>
+              • <strong class="text-[var(--foreground)]">BM25</strong> crushes exact codes like <code class="font-mono">ERR-4017</code>.<br/>
+              • <strong class="text-[var(--foreground)]">Vectors</strong> crush paraphrases like <code class="font-mono">"server froze hot key"</code>.<br/>
+              • Together (RRF fusion), you get the best of both worlds!
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ===================== SCENE NAVIGATION & TOUR =====================
+    let currentScene = 0;
+    const totalScenes = 6;
+    let tourTimer = null;
+
+    const tabs = document.querySelectorAll(".scene-tab");
+    const panels = document.querySelectorAll(".scene-panel");
+    const progressEl = document.getElementById("tourProgress");
+    const btnPlay = document.getElementById("btnPlay");
+
+    function showScene(idx) {
+      currentScene = (idx + totalScenes) % totalScenes;
+      panels.forEach((p, i) => p.classList.toggle("hidden", i !== currentScene));
+      tabs.forEach((t, i) => {
+        if (i === currentScene) {
+          t.style.background = "var(--primary)";
+          t.style.color = "var(--primary-foreground)";
+          t.style.borderColor = "var(--primary)";
+        } else {
+          t.style.background = "var(--secondary)";
+          t.style.color = "var(--secondary-foreground)";
+          t.style.borderColor = "var(--border)";
+        }
+      });
+      progressEl.style.width = (((currentScene + 1) / totalScenes) * 100) + "%";
+      if (currentScene === 4) drawBm25Curve();
+      if (currentScene === 5) drawVectors();
+    }
+
+    tabs.forEach(t => t.addEventListener("click", () => { stopTour(); showScene(Number(t.dataset.scene)); }));
+    document.getElementById("btnPrev").addEventListener("click", () => { stopTour(); showScene(currentScene - 1); });
+    document.getElementById("btnNext").addEventListener("click", () => { stopTour(); showScene(currentScene + 1); });
+
+    function stopTour() {
+      if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+      btnPlay.textContent = "Play Tour";
+    }
+
+    btnPlay.addEventListener("click", () => {
+      if (tourTimer) { stopTour(); return; }
+      btnPlay.textContent = "Pause Tour";
+      tourTimer = setInterval(() => {
+        if (currentScene === 0 && pipeIdx < 4) {
+          renderPipe(pipeIdx + 1);
+        } else if (currentScene === totalScenes - 1) {
+          stopTour();
+        } else {
+          showScene(currentScene + 1);
+        }
+      }, 4500);
+    });
+
+    // ===================== SCENE 0: PIPELINE PULSE =====================
+    const pipeStages = [
+      {
+        badge: "Stage 1/5 · Day 29 (build_corpus.py)",
+        explain: "Offline: You collect 40 raw documents (34 Wikipedia + 6 notes), assign each to a tenant (acme_science or beta_eng), and lock every file with a SHA-256 hash in corpus/manifest.jsonl.",
+        payload: `{"source_id": "note-sysdesign-cache-invalidation", "tenant": "acme_science",\n "version": "1.0.0", "local_path": "corpus/raw/note_sysdesign_cache_invalidation.md",\n "sha256": "8f4a...c19e"}`
+      },
+      {
+        badge: "Stage 2/5 · Day 30 (ingest.py)",
+        explain: "Offline: You strip noisy boilerplate (See also, References, External links), preserve nested heading_path breadcrumbs via a LIFO stack, hash cleaned text to flag duplicates, and isolate corrupted files safely.",
+        payload: `{"source_id": "note-sysdesign-cache-invalidation", "tenant": "acme_science",\n "sections": [\n   {"heading_path": ["Caching Patterns", "Cache Stampede and ERR-4017"],\n    "text": "When a hot key expires... surfaces as error code ERR-4017..."}\n ]}`
+      },
+      {
+        badge: "Stage 3/5 · Day 31 (chunker.py)",
+        explain: "Offline: You cut long sections into MiniLM-safe chunks (<= 256 / 160 / 80 tokens including [CLS], [SEP], and heading prefix), saving exact char_span offsets and a deterministic SHA-256 chunk_id.",
+        payload: `{"chunk_id": "a7c2e9104f18b302", "source_id": "note-sysdesign-cache-invalidation",\n "tenant": "acme_science", "token_count": 74, "char_span": [0, 312],\n "text": "Caching Patterns > Cache Stampede and ERR-4017\\nWhen a hot key expires..."}`
+      },
+      {
+        badge: "Stage 4/5 · Day 32 (search_lexical.py · NEXT!)",
+        explain: "Online (Query Time): User from acme_science asks: 'How do we fix ERR-4017?' BM25 filters strictly to tenant == 'acme_science' and ranks chunks by keyword rarity (IDF), frequency (TF), and length.",
+        payload: `Query: "How do we fix ERR-4017?" (tenant="acme_science", k=3)\n  #1 [score 11.42] chunk a7c2e910... (note-sysdesign-cache-invalidation)\n  #2 [score  2.18] chunk 3b91d044... (wiki-cache_invalidation)\n  #3 [score  0.94] chunk 9e04a112... (wiki-content_delivery_network)`
+      },
+      {
+        badge: "Stage 5/5 · Day 33 (Grounded Answer · SYSTEM COMES ALIVE!)",
+        explain: "Online (Generation): Your local Qwen model receives ONLY the top-3 chunks + the user's question, and must answer strictly from those passages with an explicit source citation (or decline if unsupported).",
+        payload: `Answer: "ERR-4017 (Cache Stampede Upstream Timeout) happens when a hot key\n expires and concurrent requests hammer the primary DB. Mitigate with TTL\n jitter, singleflight request coalescing, or stale-while-revalidate."\nCitation: [note-sysdesign-cache-invalidation · chunk a7c2e9104f18b302]`
+      }
+    ];
+    let pipeIdx = 0;
+    function renderPipe(i) {
+      pipeIdx = i % pipeStages.length;
+      document.querySelectorAll(".pipe-node").forEach((el, idx) => {
+        if (idx === pipeIdx) {
+          el.style.borderColor = "var(--primary)";
+          el.style.boxShadow = "0 0 0 2px var(--primary)";
+          el.classList.add("anim-pulse-node");
+        } else {
+          el.style.borderColor = "var(--border)";
+          el.style.boxShadow = "none";
+          el.classList.remove("anim-pulse-node");
+        }
+      });
+      document.getElementById("pipeStageBadge").textContent = pipeStages[pipeIdx].badge;
+      document.getElementById("pipeExplanation").textContent = pipeStages[pipeIdx].explain;
+      document.getElementById("pipePayload").textContent = pipeStages[pipeIdx].payload;
+    }
+    document.querySelectorAll(".pipe-node").forEach((el, idx) => {
+      el.style.cursor = "pointer";
+      el.addEventListener("click", () => renderPipe(idx));
+    });
+    document.getElementById("btnStepPipeline").addEventListener("click", () => renderPipe(pipeIdx + 1));
+
+    // ===================== SCENE 1: SHA-256 AVALANCHE =====================
+    const shaOriginalText = "ERR-4017: Cache Stampede Upstream Timeout\nMitigation: add TTL jitter and singleflight coalescing.";
+    let useCrlf = false;
+    let origHashHex = "";
+
+    async function sha256Hex(str) {
+      const bytes = new TextEncoder().encode(str);
+      const buf = await crypto.subtle.digest("SHA-256", bytes);
+      return {
+        len: bytes.length,
+        hex: Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("")
+      };
+    }
+
+    async function updateSha() {
+      const raw = document.getElementById("shaInput").value.replace(/\r\n/g, "\n");
+      const diskStr = useCrlf ? raw.replace(/\n/g, "\r\n") : raw;
+      if (!origHashHex) origHashHex = (await sha256Hex(shaOriginalText)).hex;
+      const curr = await sha256Hex(diskStr);
+
+      document.getElementById("shaOrig").textContent = origHashHex;
+      document.getElementById("shaCurr").textContent = curr.hex;
+      document.getElementById("shaByteCount").textContent = `${curr.len} bytes · ${useCrlf ? "CRLF (\\r\\n)" : "LF (\\n)"}`;
+
+      const match = curr.hex === origHashHex;
+      const badge = document.getElementById("shaStatusBadge");
+      badge.textContent = match ? "MATCH (Verified)" : "HASH_MISMATCH (Tampered / CRLF!)";
+      badge.style.background = match ? "var(--secondary)" : "var(--secondary)";
+      badge.style.color = match ? "var(--success)" : "var(--error)";
+
+      // Count hex diffs
+      let diffs = 0;
+      for (let i = 0; i < 64; i++) if (origHashHex[i] !== curr.hex[i]) diffs++;
+      document.getElementById("shaDiffNote").textContent = match
+        ? "Every single byte matches the Mac original. Zero bits changed."
+        : `${diffs}/64 hex characters changed! Even a 1-byte difference (like \\n → \\r\\n) completely scrambles SHA-256.`;
+
+      document.getElementById("btnLf").style.background = !useCrlf ? "var(--primary)" : "var(--secondary)";
+      document.getElementById("btnLf").style.color = !useCrlf ? "var(--primary-foreground)" : "var(--secondary-foreground)";
+      document.getElementById("btnCrlf").style.background = useCrlf ? "var(--primary)" : "var(--secondary)";
+      document.getElementById("btnCrlf").style.color = useCrlf ? "var(--primary-foreground)" : "var(--secondary-foreground)";
+    }
+
+    document.getElementById("shaInput").addEventListener("input", updateSha);
+    document.getElementById("btnLf").addEventListener("click", () => { useCrlf = false; updateSha(); });
+    document.getElementById("btnCrlf").addEventListener("click", () => { useCrlf = true; updateSha(); });
+    document.getElementById("btnResetSha").addEventListener("click", () => {
+      document.getElementById("shaInput").value = shaOriginalText;
+      useCrlf = false;
+      updateSha();
+    });
+
+    // ===================== SCENE 2: HEADING STACK DRY RUN =====================
+    const dryLines = [
+      "Intro: Light acts as wave & particle.",
+      "== Physics ==",
+      "Photons carry energy E = hv.",
+      "=== Lasers ===",
+      "Coherent monochromatic light.",
+      "== References ==",
+      "=== Books ===",
+      "Feynman Lectures Vol. 3",
+      "== History ==",
+      "Einstein explained it in 1905.",
+      "[END OF FILE → final flush()]"
+    ];
+    const BOILERPLATE = new Set(["see also", "references", "external links", "further reading", "notes", "bibliography"]);
+
+    function computeStackStates() {
+      const states = [];
+      let stack = [];
+      let buf = [];
+      let sections = [];
+      let skipLevel = null;
+
+      for (let i = 0; i < dryLines.length; i++) {
+        const line = dryLines[i];
+        let action = "";
+        if (i === dryLines.length - 1) {
+          const body = buf.join("\n").trim();
+          if (body) sections.push({ heading_path: stack.map(x => x[1]), text: body });
+          buf = [];
+          action = "Loop finished → final flush() emits the remaining buffer under the active stack.";
+        } else {
+          const m = line.match(/^(={2,6})\s*(.+?)\s*\1$/);
+          if (m) {
+            const level = m[1].length;
+            const title = m[2].trim();
+            if (skipLevel !== null) {
+              if (level <= skipLevel) {
+                skipLevel = null;
+                action += `level ${level} <= skip_level → UNMUTE! `;
+              } else {
+                action = `Ignored: inside boilerplate (skip_level=${skipLevel}) and subheading level ${level} > ${skipLevel}.`;
+                states.push({ i, action, skipLevel, stack: [...stack], buf: [...buf], sections: sections.map(s => ({ ...s })) });
+                continue;
+              }
+            }
+            const body = buf.join("\n").trim();
+            if (body) {
+              sections.push({ heading_path: stack.map(x => x[1]), text: body });
+              action += `flush() saved old buf under [${stack.map(x => x[1]).join(" > ")}]. `;
+            }
+            buf = [];
+            if (BOILERPLATE.has(title.toLowerCase())) {
+              skipLevel = level;
+              action += `"${title}" is boilerplate → MUTE (skip_level = ${level}).`;
+            } else {
+              let popped = [];
+              while (stack.length && stack[stack.length - 1][0] >= level) {
+                popped.push(stack.pop()[1]);
+              }
+              stack.push([level, title]);
+              action += (popped.length ? `Popped [${popped.join(", ")}] (>= level ${level}), then pushed ` : `Pushed `) + `(${level}, "${title}").`;
+            }
+          } else {
+            if (skipLevel === null) {
+              buf.push(line);
+              action = `Normal text & not muted → appended line to buf.`;
+            } else {
+              action = `Muted (skip_level=${skipLevel}) → boilerplate body ignored!`;
+            }
+          }
+        }
+        states.push({ i, action, skipLevel, stack: [...stack], buf: [...buf], sections: sections.map(s => ({ ...s })) });
+      }
+      return states;
+    }
+
+    const stackStates = computeStackStates();
+    let stackStep = 0;
+    let stackAutoTimer = null;
+
+    function renderStackStep(idx) {
+      stackStep = (idx + stackStates.length) % stackStates.length;
+      const st = stackStates[stackStep];
+      const linesEl = document.getElementById("stackLines");
+      linesEl.innerHTML = dryLines.map((l, i) => {
+        const active = i === st.i;
+        return `<div class="px-2 py-1 rounded transition-all" style="background:${active ? 'var(--primary)' : 'transparent'};color:${active ? 'var(--primary-foreground)' : 'var(--foreground)'};opacity:${i < st.i ? 0.65 : 1};">${i + 1}. ${l}</div>`;
+      }).join("");
+
+      const skipBadge = document.getElementById("skipBadge");
+      if (st.skipLevel === null) {
+        skipBadge.textContent = "skip_level = None (Recording)";
+        skipBadge.style.color = "var(--success)";
+        skipBadge.style.background = "var(--secondary)";
+      } else {
+        skipBadge.textContent = `skip_level = ${st.skipLevel} (MUTED)`;
+        skipBadge.style.color = "var(--error)";
+        skipBadge.style.background = "var(--secondary)";
+      }
+      document.getElementById("stackAction").textContent = st.action;
+
+      const stackEl = document.getElementById("stackVisual");
+      stackEl.innerHTML = st.stack.length === 0
+        ? `<div class="text-xs text-[var(--muted-foreground)] italic">[] (empty — intro section)</div>`
+        : [...st.stack].reverse().map(([lvl, name], rIdx) => `
+            <div class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] font-mono text-xs flex justify-between">
+              <span>(level ${lvl}, "${name}")</span>
+              <span class="text-[var(--muted-foreground)]">${rIdx === 0 ? "← top" : ""}</span>
+            </div>`).join("");
+
+      document.getElementById("bufVisual").textContent = st.buf.length ? st.buf.join("\n") : "(empty)";
+
+      const secEl = document.getElementById("sectionsVisual");
+      secEl.innerHTML = st.sections.length === 0
+        ? `<div class="text-[var(--muted-foreground)] italic">No sections flushed yet...</div>`
+        : st.sections.map((s, k) => `
+            <div class="p-2 rounded border border-[var(--border)] bg-[var(--card)]">
+              <span class="font-mono font-semibold text-[var(--primary)]">#${k + 1} [${s.heading_path.join(" > ") || "intro"}]</span>
+              <span class="text-[var(--muted-foreground)] ml-1.5">${s.text}</span>
+            </div>`).join("");
+    }
+
+    document.getElementById("btnStackPrev").addEventListener("click", () => renderStackStep(stackStep - 1));
+    document.getElementById("btnStackNext").addEventListener("click", () => renderStackStep(stackStep + 1));
+    document.getElementById("btnStackAuto").addEventListener("click", (e) => {
+      if (stackAutoTimer) {
+        clearInterval(stackAutoTimer); stackAutoTimer = null; e.target.textContent = "Auto-Step";
+      } else {
+        e.target.textContent = "Stop Auto";
+        stackAutoTimer = setInterval(() => renderStackStep(stackStep + 1), 1600);
+      }
+    });
+
+    // ===================== SCENE 3: MINILM CHUNKER PLAYGROUND =====================
+    const springPassage = "Deployment failed on startup with NoSuchBeanDefinitionException for OrderRepository during Spring Boot application context initialization. During container boot, the service loads production YAML properties, configures the HikariCP PostgreSQL connection pool, registers Flyway database migrations, validates actuator health endpoints, initializes the Kafka consumer group, binds metrics to Micrometer Prometheus registries, and scans all service packages in order to wire controller and service dependencies before opening port 8080 for incoming HTTP traffic. Root cause and fix: OrderRepository is missing the @Repository annotation or sits outside the @SpringBootApplication @ComponentScan base package.";
+    // Approximate MiniLM WordPiece count (~1.32 tokens per whitespace word for technical Java terms)
+    const words = springPassage.split(/\s+/);
+    const wordTokWeights = words.map(w => {
+      if (w.includes("NoSuchBeanDefinitionException")) return 7;
+      if (w.includes("@SpringBootApplication")) return 5;
+      if (w.includes("@ComponentScan") || w.includes("OrderRepository")) return 4;
+      if (w.includes("@Repository") || w.includes("HikariCP") || w.includes("PostgreSQL") || w.includes("Micrometer")) return 3;
+      return w.length > 8 ? 2 : 1;
+    });
+
+    function renderChunker() {
+      const maxTok = Number(document.getElementById("chunkMaxSelect").value);
+      const overlap = Number(document.getElementById("chunkOverlap").value);
+      document.getElementById("chunkOverlapVal").textContent = overlap;
+
+      const headingTok = 6; // "Spring Boot > Startup Errors\n"
+      const bodyBudget = maxTok - headingTok - 2;
+      const stride = Math.max(1, bodyBudget - overlap);
+
+      document.getElementById("chunkMathBar").innerHTML = `
+        <span>max_tokens = <strong class="text-[var(--foreground)]">${maxTok}</strong></span>
+        <span>heading = <strong class="text-[var(--foreground)]">${headingTok}</strong></span>
+        <span>[CLS]+[SEP] = <strong class="text-[var(--foreground)]">2</strong></span>
+        <span>body_budget = <strong class="text-[var(--primary)]">${bodyBudget}</strong></span>
+        <span>stride = <strong class="text-[var(--primary)]">${stride}</strong></span>
+      `;
+
+      // Expand into token slots referencing word index
+      const slots = [];
+      words.forEach((w, wi) => {
+        for (let k = 0; k < wordTokWeights[wi]; k++) slots.push(wi);
+      });
+
+      const chunks = [];
+      let start = 0;
+      while (start < slots.length) {
+        const end = Math.min(start + bodyBudget, slots.length);
+        const wStart = slots[start];
+        const wEnd = slots[end - 1];
+        const text = words.slice(wStart, wEnd + 1).join(" ");
+        const hasErr = text.includes("NoSuchBeanDefinitionException");
+        const hasFix = text.includes("@Repository");
+        chunks.push({ start, end, tokCount: (end - start) + headingTok + 2, text, hasErr, hasFix });
+        if (end === slots.length) break;
+        start += stride;
+      }
+
+      const preserved = chunks.some(c => c.hasErr && c.hasFix);
+      const verdict = document.getElementById("chunkVerdict");
+      verdict.textContent = preserved
+        ? "PRESERVED: Error + @Repository fix in same chunk!"
+        : "BROKEN BOUNDARY: Error & @Repository fix split apart!";
+      verdict.style.background = "var(--secondary)";
+      verdict.style.color = preserved ? "var(--success)" : "var(--error)";
+
+      const highlight = t => t
+        .replace(/NoSuchBeanDefinitionException/g, `<mark class="px-1 rounded font-semibold" style="background:var(--secondary);color:var(--error);">NoSuchBeanDefinitionException</mark>`)
+        .replace(/@Repository/g, `<mark class="px-1 rounded font-semibold" style="background:var(--secondary);color:var(--success);">@Repository</mark>`);
+
+      document.getElementById("chunkCards").innerHTML = chunks.map((c, idx) => `
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <span class="font-semibold text-[var(--primary)]">Chunk #${idx} · tokens [${c.start}..${c.end}] · total ${c.tokCount}/${maxTok}</span>
+            <span class="flex gap-1.5">
+              ${c.hasErr ? `<span style="color:var(--error);">Has Exception</span>` : ""}
+              ${c.hasFix ? `<span style="color:var(--success);">Has @Repository Fix</span>` : ""}
+            </span>
+          </div>
+          <div class="text-xs leading-relaxed text-[var(--foreground)]">${highlight(c.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("chunkMaxSelect").addEventListener("change", () => {
+      const m = Number(document.getElementById("chunkMaxSelect").value);
+      const ov = document.getElementById("chunkOverlap");
+      ov.value = m === 80 ? 16 : (m === 160 ? 32 : 0);
+      renderChunker();
+    });
+    document.getElementById("chunkOverlap").addEventListener("input", renderChunker);
+
+    // ===================== SCENE 4: BM25 SIMULATOR & CURVE =====================
+    const sampleDocs = [
+      { id: "note-sysdesign-cache-invalidation", tenant: "acme_science", len: 70, text: "ERR-4017 Cache Stampede Upstream Timeout occurs when a hot key expires and concurrent requests hit the database. Use TTL jitter and singleflight." },
+      { id: "wiki-cache_invalidation", tenant: "acme_science", len: 620, text: "Cache invalidation is a process in a computer system whereby entries in a cache are replaced or removed when data changes. Cache stampede can increase load." },
+      { id: "note-sysdesign-cap-replication", tenant: "beta_eng", len: 80, text: "ERR-8821 Quorum Write Rejected during network split. Cache and replication lag can cause read-after-write timeout anomalies." },
+      { id: "wiki-photoelectric_effect", tenant: "acme_science", len: 1800, text: "The photoelectric effect is the emission of electrons when light hits a material. Albert Einstein explained it using discrete energy packets called photons." }
+    ];
+    let activeBm25Query = "ERR-4017";
+
+    function tokenizeSimple(s) {
+      return s.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [];
+    }
+
+    function renderBm25() {
+      const tenant = document.getElementById("bm25Tenant").value;
+      const k1 = Number(document.getElementById("k1Slider").value);
+      const b = 0.75;
+      const qTerms = tokenizeSimple(activeBm25Query);
+      const avgdl = sampleDocs.reduce((a, d) => a + d.len, 0) / sampleDocs.length;
+      const N = sampleDocs.length;
+
+      document.querySelectorAll(".bm25-q").forEach(btn => {
+        const active = btn.dataset.q === activeBm25Query;
+        btn.style.background = active ? "var(--primary)" : "var(--secondary)";
+        btn.style.color = active ? "var(--primary-foreground)" : "var(--secondary-foreground)";
+      });
+
+      const scored = sampleDocs.map(doc => {
+        const eligible = doc.tenant === tenant;
+        const toks = tokenizeSimple(doc.text);
+        let score = 0;
+        const matched = [];
+        if (eligible) {
+          qTerms.forEach(qt => {
+            const tf = toks.filter(t => t === qt).length;
+            if (tf > 0) {
+              matched.push(qt);
+              const df = sampleDocs.filter(d => tokenizeSimple(d.text).includes(qt)).length;
+              const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+              score += idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + b * (doc.len / avgdl))));
+            }
+          });
+        }
+        return { ...doc, eligible, score, matched };
+      }).sort((a, c) => (c.eligible - a.eligible) || (c.score - a.score));
+
+      const maxScore = Math.max(0.1, ...scored.map(s => s.score));
+      document.getElementById("bm25Bars").innerHTML = scored.map(d => {
+        const pct = d.eligible ? Math.round((d.score / maxScore) * 100) : 0;
+        return `
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] space-y-1" style="opacity:${d.eligible ? 1 : 0.45}">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="font-semibold truncate">${d.id}</span>
+              <span class="shrink-0">${d.eligible ? `score: ${d.score.toFixed(2)}` : `BLOCKED (${d.tenant})`}</span>
+            </div>
+            <div class="w-full h-2 rounded bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full transition-all duration-300" style="width:${pct}%;background:${d.score > 0 ? 'var(--primary)' : 'var(--border)'}"></div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              len: ${d.len} words · matched: ${d.matched.length ? d.matched.join(", ") : "none"}
+            </div>
+          </div>`;
+      }).join("");
+
+      const insight = document.getElementById("bm25Insight");
+      if (activeBm25Query === "ERR-4017") {
+        insight.textContent = tenant === "acme_science"
+          ? "Exact rare code ERR-4017 gets massive IDF + short-doc length boost → #1 cleanly!"
+          : "Notice tenant isolation: ERR-4017 belongs to acme_science, so beta_eng gets 0.00 (no leak!).";
+      } else if (activeBm25Query === "server froze hot key") {
+        insight.textContent = "Notice the lexical gap! 'server' and 'froze' don't appear in the cache stampede note—BM25 barely matches or misses it. Click Scene 6 to see how Vectors solve this!";
+      } else {
+        insight.textContent = "Both cache docs match 'cache stampede', but the tighter 70-word note beats the 620-word Wikipedia essay thanks to length normalization (b=0.75).";
+      }
+    }
+
+    function drawBm25Curve() {
+      const canvas = document.getElementById("bm25Canvas");
+      const ctx = canvas.getContext("2d");
+      const cs = getComputedStyle(document.documentElement);
+      const fg = cs.getPropertyValue("--foreground").trim() || "#888";
+      const muted = cs.getPropertyValue("--muted-foreground").trim() || "#777";
+      const primary = cs.getPropertyValue("--primary").trim() || "#3b82f6";
+      const border = cs.getPropertyValue("--border").trim() || "#444";
+
+      const k1 = Number(document.getElementById("k1Slider").value);
+      document.getElementById("k1Val").textContent = k1.toFixed(1);
+
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      const padL = 36, padB = 26, padT = 14, padR = 14;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      // Axes
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB);
+      ctx.stroke();
+
+      // Ceiling dashed line (k1 + 1)
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = muted;
+      const maxY = 4.2;
+      const asymY = H - padB - ((k1 + 1) / maxY) * plotH;
+      ctx.beginPath(); ctx.moveTo(padL, asymY); ctx.lineTo(W - padR, asymY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Curve: tf*(k1+1)/(tf+k1)
+      ctx.strokeStyle = primary;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let tf = 0; tf <= 20; tf += 0.25) {
+        const yVal = (tf * (k1 + 1)) / (tf + k1);
+        const x = padL + (tf / 20) * plotW;
+        const y = H - padB - (yVal / maxY) * plotH;
+        if (tf === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = muted;
+      ctx.font = "12px ui-monospace, monospace";
+      ctx.fillText("Term Count (tf) → 20", padL + 60, H - 6);
+      ctx.fillStyle = fg;
+      ctx.fillText(`cap = ${(k1 + 1).toFixed(1)}`, padL + 6, Math.max(padT + 12, asymY - 4));
+    }
+
+    document.querySelectorAll(".bm25-q").forEach(btn => btn.addEventListener("click", () => {
+      activeBm25Query = btn.dataset.q;
+      renderBm25();
+    }));
+    document.getElementById("bm25Tenant").addEventListener("change", renderBm25);
+    document.getElementById("k1Slider").addEventListener("input", () => { drawBm25Curve(); renderBm25(); });
+
+    // ===================== SCENE 5: VECTORS & COSINE SIMILARITY =====================
+    const vecDocs = [
+      { label: "Cache Stampede (ERR-4017)", angle: 22, colorVar: "--chart-1" },
+      { label: "CAP & Replication Lag", angle: 34, colorVar: "--chart-2" },
+      { label: "EPR Paradox & Entanglement", angle: 125, colorVar: "--chart-3" },
+      { label: "Sharpe vs Sortino Ratios", angle: 235, colorVar: "--chart-4" }
+    ];
+    const vecQueries = [
+      { label: '"server froze hot key"', angle: 25 },
+      { label: '"spooky action particles"', angle: 129 },
+      { label: '"downside risk ratio"', angle: 230 }
+    ];
+    let activeVecQ = 0;
+
+    function drawVectors() {
+      const canvas = document.getElementById("vecCanvas");
+      const ctx = canvas.getContext("2d");
+      const cs = getComputedStyle(document.documentElement);
+      const fg = cs.getPropertyValue("--foreground").trim() || "#888";
+      const muted = cs.getPropertyValue("--muted-foreground").trim() || "#777";
+      const border = cs.getPropertyValue("--border").trim() || "#444";
+      const primary = cs.getPropertyValue("--primary").trim() || "#3b82f6";
+
+      document.querySelectorAll(".vec-q").forEach((b, i) => {
+        b.style.background = i === activeVecQ ? "var(--primary)" : "var(--secondary)";
+        b.style.color = i === activeVecQ ? "var(--primary-foreground)" : "var(--secondary-foreground)";
+      });
+
+      const W = canvas.width, H = canvas.height;
+      const cx = W / 2, cy = H / 2, R = 98;
+      ctx.clearRect(0, 0, W, H);
+
+      // Unit circle + crosshair
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - R - 18, cy); ctx.lineTo(cx + R + 18, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - R - 18); ctx.lineTo(cx, cy + R + 18); ctx.stroke();
+
+      function drawArrow(deg, len, color, label, dashed) {
+        const rad = (-deg * Math.PI) / 180;
+        const x = cx + Math.cos(rad) * len;
+        const y = cy + Math.sin(rad) * len;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = dashed ? 2.5 : 2;
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
+        const alignLeft = Math.cos(rad) >= 0;
+        ctx.textAlign = alignLeft ? "left" : "right";
+        ctx.fillText(label, x + (alignLeft ? 8 : -8), y + (Math.sin(rad) > 0 ? 14 : -6));
+        ctx.restore();
+      }
+
+      const q = vecQueries[activeVecQ];
+      vecDocs.forEach(d => {
+        const col = cs.getPropertyValue(d.colorVar).trim() || muted;
+        drawArrow(d.angle, R, col, d.label.split(" ")[0], false);
+      });
+      drawArrow(q.angle, R * 0.88, primary, "QUERY", true);
+
+      // Ranking list
+      const ranked = vecDocs.map(d => {
+        const diffRad = ((d.angle - q.angle) * Math.PI) / 180;
+        const cos = Math.cos(diffRad);
+        return { ...d, cos };
+      }).sort((a, b) => b.cos - a.cos);
+
+      document.getElementById("vecRanking").innerHTML = ranked.map((r, i) => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded border border-[var(--border)] bg-[var(--card)]">
+          <span class="${i === 0 ? 'font-semibold text-[var(--primary)]' : 'text-[var(--foreground)]'}">#${i + 1} ${r.label}</span>
+          <span class="font-mono font-semibold" style="color:${r.cos > 0.8 ? 'var(--success)' : 'var(--muted-foreground)'}">cos = ${r.cos.toFixed(2)}</span>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".vec-q").forEach(btn => btn.addEventListener("click", () => {
+      activeVecQ = Number(btn.dataset.vq);
+      drawVectors();
+    }));
+
+    window.addEventListener("themechange", () => {
+      drawBm25Curve();
+      drawVectors();
+    });
+
+    // Init all scenes
+    renderPipe(0);
+    updateSha();
+    renderStackStep(0);
+    renderChunker();
+    renderBm25();
+    drawBm25Curve();
+    drawVectors();
+    showScene(0);
+  </script>
+</body>
+</html>
