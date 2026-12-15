@@ -297,6 +297,15 @@
 - Result or score: Week 5 Checkpoint **PASSED** — Quiz `9/10` (≥8), Practical `98/100` (`40/40` behavior, `25/25` tests/evidence, `18/20` explanation, `15/15` reproducibility); `67 passed` in `pytest -q --ignore=checkpoint`.
 - Next review date and actual API spend: 2026-12-16 (Day 35 weak-retrieval review) | $0.00
 
+## Day 35
+
+- Day and date: Day 35 (2026-12-15)
+- File or commit showing my work: `eval/day35_search_review.md`, `eval/bm25_rankings.jsonl`
+- One example that worked and why: Diagnosed the 10 weakest Day 32 BM25 rankings (`q-23`, `q-19`, `q-01`, `q-22`, `q-06`, `q-09`, `q-20`, `q-25`, `q-27`, `q-29`) across `manifest` → `extracted` → `chunks_heading` → `bm25_rankings`, confirming zero ingestion failures and saving the 10 IDs for Week 6–7 comparisons. Verified how to tell a missing page (`source_id` absent from `chunks_heading.jsonl` / failed in `ingest_report.json`) from a passage ranked too low (present in `chunks_heading.jsonl`, appears when expanding `k`). Ran a single-variable experiment on `q-23` changing only `"throttle"` → `"rate limiting"`: `wiki-rate_limiting` jumped from `#2` (`7.30`) behind `wiki-content_delivery_network` (`7.66`, `dl=24`) to sweeping `#1` (`19.46`), `#2` (`14.45`), `#3` (`11.51`), isolating vocabulary mismatch as the primary cause.
+- One failure I tested or mistake I made: Needed hints initially to isolate one variable on `q-23` and connect `chunks_heading.jsonl` + `ingest_report.json` to distinguish missing index entries from low-ranked chunks. Also caught two structural issues for Week 6–7: `q-22` `#1` starts mid-sentence (`", International or Global..."`) from the 256-token cap, and `q-25`/`q-27`/`q-29` show unanswerable queries scoring `8.55–12.84` on stopwords/generic terms without an abstention score floor.
+- Result or score: Week 5 complete — `10` weak retrieval cases diagnosed & saved (`eval/day35_search_review.md`); `67 passed` in `pytest -q --ignore=checkpoint`. Ready for **Week 6 (Vector Embeddings & Postgres/pgvector)**.
+- Next review date and actual API spend: 2026-12-16 (Day 36: Cache Embeddings) | $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
