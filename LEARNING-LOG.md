@@ -288,6 +288,15 @@
 - Result or score: `4 passed` in `test_rag_answer.py` (`64 passed` in `pytest -q --ignore=checkpoint`); both live-local answerable and unanswerable traces saved in `eval/day33_trace.json`.
 - Next review date and actual API spend: 2026-12-15 (Day 34 ingestion checkpoint + version-leak drill) | $0.00
 
+## Day 34
+
+- Day and date: Day 34 (2026-12-15)
+- File or commit showing my work: `test_checkpoint_week5.py`, `chunker.py`, `ingest.py`, `search_lexical.py`
+- One example that worked and why: Built and passed the full Week 5 Ingestion Checkpoint (`test_checkpoint_week5.py`, `3 passed`): (1) re-ingesting twice without changes produces identical counts, chunk lengths, deterministic `chunk_id`s, and identical BM25 rankings; (2) editing `MARKER-OLD-4017` → `MARKER-NEW-9090` and bumping `v1` → `v2` removes `MARKER-OLD-4017` from search (`[]`) and retrieves the new `v2` chunk with a new `chunk_id`; (3) deleting `doc-a` (`acme_science`) while `doc-b` (`beta_eng`) shares identical text (`deduplicated == 1`) removes all `doc-a` chunks from `acme_science` search (`[]`) and storage while preserving `doc-b` for `beta_eng`.
+- One failure I tested or mistake I made: Caught a test-driver bug where `test_update_and_version_bump_reaches_search` initially updated `row["version"] = "v2"` in memory without rewriting `manifest.jsonl` or re-running `run_pipeline()`, leaving `MARKER-OLD-4017` still in `chunks`; also caught a loop-overwrite bug on `manifest.jsonl` (`write_text` inside a loop) and an accidental shared `doc-a.md` path in the deletion test. Closed-book Week 5 Quiz: `9/10` (lost 1 point on Q5 for omitting a concrete overfitting example on held-out tuning leakage).
+- Result or score: Week 5 Checkpoint **PASSED** — Quiz `9/10` (≥8), Practical `98/100` (`40/40` behavior, `25/25` tests/evidence, `18/20` explanation, `15/15` reproducibility); `67 passed` in `pytest -q --ignore=checkpoint`.
+- Next review date and actual API spend: 2026-12-16 (Day 35 weak-retrieval review) | $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.
