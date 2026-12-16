@@ -5,3 +5,5 @@ __pycache__/
 .env
 .env.*
 !.env.example
+corpus/embeddings/vector_cache.jsonl
+
