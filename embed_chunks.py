@@ -82,7 +82,7 @@ def embed_chunks(chunks_path:Path=Path("corpus/chunks_heading.jsonl"),manifest_p
         for item,k in zip(all_chunks,chunk_keys):
             row = {"chunk_id":item["chunk_id"],"source_id":item["source_id"],"document_hash":lookup[item["source_id"]],"tenant":item["tenant"],"version":item["version"],"cache_key":k}
             f.write(json.dumps(row)+"\n")
-
+    document_hashes = {chunk["source_id"]:lookup[chunk["source_id"]] for chunk in all_chunks}
     manifest = {"model_id":model_id,
                 "model_revision":model_revision,
                 "splitter_settings":all_chunks[0]["splitter_settings"] if all_chunks else None,
@@ -94,7 +94,8 @@ def embed_chunks(chunks_path:Path=Path("corpus/chunks_heading.jsonl"),manifest_p
                 "unique_vectors_cached":len(vector_cache),
                 "chunker_strategy":all_chunks[0]["strategy"] if all_chunks else None,
                 "total_chunks":len(all_chunks),
-                "computed":len(cache_misses),          
+                "computed":len(cache_misses),      
+                "document_hashes":document_hashes    
                 }
     with open(cache_dir/"embedding_manifest.json","w",encoding="utf-8") as f:
         json.dump(manifest,f,indent=2)
