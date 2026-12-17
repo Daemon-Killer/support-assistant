@@ -10,12 +10,12 @@ def make_cache_key(text:str,config:dict)->str:
         "config":config,
     }
     cache_keys = json.dumps(payload,sort_keys=True)
-    return hashlib.sha256(cache_keys.encode("utf-8")).hexdigest()
+    return hashlib.sha256(cache_keys.encode("utf-8")).hexdigest() #the embedding vector only changes when the text or the model settings change
 
 def embed_chunks(chunks_path:Path=Path("corpus/chunks_heading.jsonl"),manifest_path:Path=Path("corpus/manifest.jsonl"),cache_dir:Path=Path("corpus/embeddings")
                  ,model=None,model_id:str = "sentence-transformers/all-MiniLM-L6-v2",normalize:bool=True,batch_size:int=32):
     if model is None:
-        model = SentenceTransformer(model_id,device="cpu")
+        model = SentenceTransformer(model_id,device="cpu") # is already present then no need to reload the model
     cached = try_to_load_from_cache(model_id,"config.json")
     model_revision  = Path(cached).parent.name if isinstance(cached,str) else "unknown"
     cache_hits = 0
@@ -55,7 +55,7 @@ def embed_chunks(chunks_path:Path=Path("corpus/chunks_heading.jsonl"),manifest_p
     for chunk in all_chunks:
             key = make_cache_key(chunk["text"],config)
             chunk_keys.append(key)
-            if key in vector_cache or key in cache_misses: # why are misses also counted as hits ??? 
+            if key in vector_cache or key in cache_misses: # why are misses also counted as hits ??? because if a key is in cache misses and encountered again it is a duplicate chunk
                 cache_hits+=1
             else:
                 cache_misses[key] =chunk["text"]
