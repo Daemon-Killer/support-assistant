@@ -26,12 +26,14 @@ def run_route(conn,query_vec:np.ndarray,tenant:str,embedding_version:str,mode:st
         "embedding_version":embedding_version,
         "k":5
     }
+    mode_str = ", chunk_id asc" if mode=="default" or mode=="exact" else ""
+    order_by = f"(embedding <=> %(q)s) {mode_str}"
     # remind mw how does # work and  what was embedding again it was cosine distance that is why we need 1-x for cosine similarity
-    sql = """
+    sql = f"""
         select chunk_id,source_id,(1-(embedding<=>%(q)s)) as score 
         from chunks
         where tenant = %(tenant)s and embedding_version=%(embedding_version)s
-        order by (embedding <=> %(q)s) asc , chunk_id asc
+        order by {order_by}
         limit %(k)s
     """
 
@@ -44,6 +46,7 @@ def run_route(conn,query_vec:np.ndarray,tenant:str,embedding_version:str,mode:st
                 cur.execute("SET LOCAL enable_seqscan=off;")
                 cur.execute("SET LOCAL enable_bitmapscan=off;")
                 cur.execute("SET LOCAL hnsw.ef_search=40;")
+                cur.execute("SET LOCAL enable_sort =off;")
             cur.execute(f"explain (analyze,buffers) {sql}",params)
             plan_text = "\n".join(row[0] for row in cur.fetchall())
             t0 = time.perf_counter()# what is this now 
@@ -110,5 +113,5 @@ if __name__ == "__main__":
             hits = sum(1 for r in rows if r["hit"])
             avg_recall = sum(r["recall"] for r in rows)/len(rows)
             min_count = min(r["count"] for r in rows)
-            print(f"label = {label} plan = {plan} avg_recall = {avg_recall} hits = {hits}/{len(rows)} avg_ms = {avg_ms} min_count={min_count}")
+            print(f"label = {label} plan = {plan} avg_recall = {avg_recall} hits = {hits}/{sum(1 for r in rows if r["hit"] is not None)} avg_ms = {avg_ms} min_count={min_count}")
             
