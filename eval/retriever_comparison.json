@@ -1,0 +1,1447 @@
+{
+  "k": 5,
+  "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "normalize": true,
+  "summary": {
+    "bm25": {
+      "overall": {
+        "count": 24,
+        "recall_at_k": 0.9583333333333334,
+        "hit_at_k": 1.0,
+        "mrr": 0.9583333333333334,
+        "p50_ms": 34.47,
+        "p95_ms": 57.68
+      },
+      "exact_id": {
+        "count": 10,
+        "recall_at_k": 0.95,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "p50_ms": 19.48,
+        "p95_ms": 54.35
+      },
+      "paraphrase": {
+        "count": 14,
+        "recall_at_k": 0.9642857142857143,
+        "hit_at_k": 1.0,
+        "mrr": 0.9285714285714286,
+        "p50_ms": 51.96,
+        "p95_ms": 58.39
+      },
+      "unanswerable": {
+        "count": 6,
+        "recall_at_k": null,
+        "hit_at_k": null,
+        "mrr": null,
+        "p50_ms": 39.13,
+        "p95_ms": 61.83
+      }
+    },
+    "dense": {
+      "overall": {
+        "count": 24,
+        "recall_at_k": 0.9375,
+        "hit_at_k": 1.0,
+        "mrr": 0.9513888888888888,
+        "p50_ms": 9.44,
+        "p95_ms": 11.15
+      },
+      "exact_id": {
+        "count": 10,
+        "recall_at_k": 0.95,
+        "hit_at_k": 1.0,
+        "mrr": 0.9333333333333333,
+        "p50_ms": 9.39,
+        "p95_ms": 63.82
+      },
+      "paraphrase": {
+        "count": 14,
+        "recall_at_k": 0.9285714285714286,
+        "hit_at_k": 1.0,
+        "mrr": 0.9642857142857143,
+        "p50_ms": 9.56,
+        "p95_ms": 10.82
+      },
+      "unanswerable": {
+        "count": 6,
+        "recall_at_k": null,
+        "hit_at_k": null,
+        "mrr": null,
+        "p50_ms": 8.16,
+        "p95_ms": 9.57
+      }
+    }
+  },
+  "bm25": [
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-01",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What causes ERR-4017 and how do we mitigate it?",
+      "expected_source_ids": [
+        "local-note_sysdesign_cache_invalidation"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cache_invalidation",
+        "wiki-quantum_decoherence",
+        "local-note_sysdesign_cache_invalidation",
+        "wiki-quantum_decoherence",
+        "wiki-black_body_radiation"
+      ],
+      "top_1_score": 10.1905,
+      "top1_preview": "Caching Patterns and Stampede Mitigation > Cache Stampede (Thundering Herd) and ERR-4017\nWhen a hot key expires, hundreds of concurrent requests miss the cache at the exact same millisecond and hammer",
+      "latency_ms": 52.335
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-02",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What threshold does FIN-RATIO-4017 set for equity mutual funds?",
+      "expected_source_ids": [
+        "local-note_finance_sharpe_vs_sortino"
+      ],
+      "retrieved_sources": [
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "wiki-bell_s_theorem"
+      ],
+      "top_1_score": 35.3733,
+      "top1_preview": "Evaluating Mutual Funds: Sharpe, Sortino, and Treynor Ratios > Internal Benchmark Policy (FIN-RATIO-4017)\nUnder research guideline `FIN-RATIO-4017`, the `science` tenant study group flags any equity m",
+      "latency_ms": 49.479
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-03",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What does calibration note PHY-4017 record about Bohr and Einstein?",
+      "expected_source_ids": [
+        "local-note_quantum_double_slit"
+      ],
+      "retrieved_sources": [
+        "local-note_quantum_double_slit",
+        "wiki-quantum_entanglement",
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle",
+        "wiki-quantum_superposition"
+      ],
+      "top_1_score": 30.0123,
+      "top1_preview": "Wave-Particle Duality and the Double-Slit Experiment > Bohr vs. Einstein\nAt the 1927 Solvay Conference, Albert Einstein proposed recoiling-slit thought experiments to measure both path and interferenc",
+      "latency_ms": 55.995
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-04",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "When does the ledger service return ERR-8821?",
+      "expected_source_ids": [
+        "local-note_sysdesign_cap_and_replication"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cap_and_replication",
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-sharpe_ratio",
+        "wiki-sharpe_ratio",
+        "wiki-paxos_computer_science"
+      ],
+      "top_1_score": 17.2405,
+      "top1_preview": "CAP Theorem, Replication Lag, and Quorum Reads > Quorum Configuration and ERR-8821\nIn leaderless systems (like Dynamo-style stores) with `N` replicas, choosing write quorum `W` and read quorum `R` suc",
+      "latency_ms": 17.853
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-05",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "What checks are required under screening policy FIN-VAL-8821?",
+      "expected_source_ids": [
+        "local-note_finance_pe_pb_roe"
+      ],
+      "retrieved_sources": [
+        "local-note_finance_pe_pb_roe",
+        "local-note_finance_pe_pb_roe",
+        "wiki-sortino_ratio",
+        "wiki-write_ahead_logging",
+        "wiki-raft_algorithm"
+      ],
+      "top_1_score": 26.5795,
+      "top1_preview": "Fundamental Stock Screening: P/E, P/B, ROE, and Debt > Avoiding Value Traps (FIN-VAL-8821)\nA very low P/E ratio is not automatically a bargain\u2014it can signal shrinking revenue or deteriorating margins.",
+      "latency_ms": 14.179
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-06",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "What milestone is summarized in reference note PHY-1935-EPR?",
+      "expected_source_ids": [
+        "local-note_quantum_epr_paradox"
+      ],
+      "retrieved_sources": [
+        "local-note_quantum_epr_paradox",
+        "wiki-write_ahead_logging",
+        "local-note_quantum_epr_paradox",
+        "wiki-sharpe_ratio",
+        "wiki-sortino_ratio"
+      ],
+      "top_1_score": 19.3441,
+      "top1_preview": "Einstein's Dilemma: The EPR Paradox and Bell's Theorem > Bell's Inequality and Experimental Resolution\nFor nearly 30 years, the Bohr\u2013Einstein debate looked purely philosophical. In 1964, John Stewart ",
+      "latency_ms": 18.117
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-07",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How does PACELC extend the CAP theorem?",
+      "expected_source_ids": [
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-cap_theorem"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-cap_theorem",
+        "wiki-cap_theorem",
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-cap_theorem"
+      ],
+      "top_1_score": 17.1377,
+      "top1_preview": "CAP Theorem, Replication Lag, and Quorum Reads > CAP and PACELC in Practice\nIn any distributed datastore, network partitions (`P`) are inevitable. When a partition occurs, a system must choose between",
+      "latency_ms": 20.054
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-08",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "What quorum condition W + R > N guarantees overlapping nodes?",
+      "expected_source_ids": [
+        "local-note_sysdesign_cap_and_replication"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-paxos_computer_science",
+        "wiki-paxos_computer_science",
+        "wiki-paxos_computer_science",
+        "wiki-paxos_computer_science"
+      ],
+      "top_1_score": 30.2935,
+      "top1_preview": "CAP Theorem, Replication Lag, and Quorum Reads > Quorum Configuration and ERR-8821\nIn leaderless systems (like Dynamo-style stores) with `N` replicas, choosing write quorum `W` and read quorum `R` suc",
+      "latency_ms": 14.709
+    },
+    {
+      "recall": 0.5,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-09",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What is the Planck constant and its role in photon energy?",
+      "expected_source_ids": [
+        "wiki-planck_constant",
+        "wiki-photoelectric_effect"
+      ],
+      "retrieved_sources": [
+        "wiki-planck_constant",
+        "wiki-schr_dinger_equation",
+        "wiki-planck_constant",
+        "wiki-planck_constant",
+        "wiki-planck_constant"
+      ],
+      "top_1_score": 17.6383,
+      "top1_preview": "The Planck constant, or Planck's constant, denoted by h, is a fundamental physical constant of foundational importance in quantum mechanics: a photon's energy is equal to its frequency multiplied by t",
+      "latency_ms": 48.244
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-10",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How does Raft elect a leader and replicate logs?",
+      "expected_source_ids": [
+        "wiki-raft_algorithm"
+      ],
+      "retrieved_sources": [
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm"
+      ],
+      "top_1_score": 14.9012,
+      "top1_preview": "Basics > Approach of the consensus problem in Raft\nRaft implements consensus by a leader approach. The cluster has one and only one elected leader which is fully responsible for managing log replicati",
+      "latency_ms": 18.901
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-11",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "Why does increasing brightness of low-frequency light fail to eject electrons?",
+      "expected_source_ids": [
+        "wiki-photoelectric_effect",
+        "local-note_quantum_double_slit"
+      ],
+      "retrieved_sources": [
+        "wiki-photoelectric_effect",
+        "wiki-photoelectric_effect",
+        "wiki-photoelectric_effect",
+        "local-note_quantum_double_slit",
+        "wiki-special_relativity"
+      ],
+      "top_1_score": 14.1318,
+      "top1_preview": "The photoelectric effect is the emission of electrons from a material caused by electromagnetic radiation such as ultraviolet light. Electrons emitted in this manner are called photoelectrons. The phe",
+      "latency_ms": 52.359
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-12",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "How does placing a detector at the slits change the electron screen pattern?",
+      "expected_source_ids": [
+        "wiki-double_slit_experiment",
+        "local-note_quantum_double_slit"
+      ],
+      "retrieved_sources": [
+        "local-note_quantum_double_slit",
+        "wiki-wave_particle_duality",
+        "wiki-double_slit_experiment",
+        "wiki-double_slit_experiment",
+        "wiki-double_slit_experiment"
+      ],
+      "top_1_score": 36.944,
+      "top1_preview": "Wave-Particle Duality and the Double-Slit Experiment > The Double-Slit Dilemma\nWhen single electrons are fired one at a time through two narrow slits, an interference pattern gradually builds up on th",
+      "latency_ms": 51.559
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-13",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "Why can we never measure a particle's exact position and momentum simultaneously?",
+      "expected_source_ids": [
+        "wiki-uncertainty_principle"
+      ],
+      "retrieved_sources": [
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle"
+      ],
+      "top_1_score": 18.2812,
+      "top1_preview": "Critical reactions > Einstein's slit\nThe first of Einstein's thought experiments challenging the uncertainty principle went as follows:\n\nConsider a particle passing through a slit of width d. The slit",
+      "latency_ms": 57.707
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-14",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "How can a subatomic particle pass through an energy barrier it classically cannot climb?",
+      "expected_source_ids": [
+        "wiki-quantum_tunnelling"
+      ],
+      "retrieved_sources": [
+        "wiki-quantum_tunnelling",
+        "wiki-quantum_tunnelling",
+        "wiki-quantum_tunnelling",
+        "wiki-quantum_tunnelling",
+        "wiki-quantum_entanglement"
+      ],
+      "top_1_score": 21.2736,
+      "top1_preview": "In physics, quantum tunnelling, barrier penetration, or simply tunnelling is a quantum mechanical phenomenon in which an object such as an electron or atom passes through a potential energy barrier th",
+      "latency_ms": 55.749
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-15",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "How do interactions with the environment erase quantum interference?",
+      "expected_source_ids": [
+        "wiki-quantum_decoherence"
+      ],
+      "retrieved_sources": [
+        "wiki-quantum_decoherence",
+        "wiki-quantum_decoherence",
+        "wiki-quantum_decoherence",
+        "wiki-quantum_decoherence",
+        "wiki-quantum_decoherence"
+      ],
+      "top_1_score": 14.6154,
+      "top1_preview": "Mechanisms > Phase-space picture\ninterference. The process is effectively irreversible. The different elements effectively become \"lost\" from each other in the expanded phase space created by coupling",
+      "latency_ms": 59.658
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-16",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "Which risk-adjusted mutual fund ratio penalizes only harmful downward swings?",
+      "expected_source_ids": [
+        "local-note_finance_sharpe_vs_sortino"
+      ],
+      "retrieved_sources": [
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "wiki-black_body_radiation"
+      ],
+      "top_1_score": 47.7178,
+      "top1_preview": "Evaluating Mutual Funds: Sharpe, Sortino, and Treynor Ratios > Why Raw Return Is Not Enough\nTwo mutual funds can both deliver 12% annualized returns while exposing investors to drastically different l",
+      "latency_ms": 57.503
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-17",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "Our primary database gets hammered when a popular cached entry expires at once",
+      "expected_source_ids": [
+        "local-note_sysdesign_cache_invalidation"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cache_invalidation",
+        "local-note_sysdesign_cache_invalidation",
+        "wiki-special_relativity",
+        "wiki-quantum_tunnelling",
+        "wiki-special_relativity"
+      ],
+      "top_1_score": 33.0987,
+      "top1_preview": "Caching Patterns and Stampede Mitigation > Cache Stampede (Thundering Herd) and ERR-4017\nWhen a hot key expires, hundreds of concurrent requests miss the cache at the exact same millisecond and hammer",
+      "latency_ms": 55.231
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-18",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What happens to a photon's wavelength when it collides with a free electron?",
+      "expected_source_ids": [
+        "wiki-compton_scattering"
+      ],
+      "retrieved_sources": [
+        "wiki-compton_scattering",
+        "wiki-compton_scattering",
+        "wiki-compton_scattering",
+        "wiki-photoelectric_effect",
+        "wiki-uncertainty_principle"
+      ],
+      "top_1_score": 20.9826,
+      "top1_preview": "Description of the phenomenon > Derivation of the scattering formula\nA photon \u03b3 with wavelength \u03bb collides with an electron e in an atom, which is treated as being at rest. The collision causes the el",
+      "latency_ms": 53.839
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 0.5,
+      "question_id": "q-19",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How do distributed hash rings minimize key remapping when a server joins or leaves?",
+      "expected_source_ids": [
+        "wiki-consistent_hashing"
+      ],
+      "retrieved_sources": [
+        "wiki-database_index",
+        "wiki-consistent_hashing",
+        "wiki-consistent_hashing",
+        "wiki-consistent_hashing",
+        "wiki-replication_computing"
+      ],
+      "top_1_score": 15.4261,
+      "top1_preview": "Index architecture and indexing methods > Cluster\nWhen multiple databases and multiple tables are joined, it is called a cluster (not to be confused with clustered index described previously). The rec",
+      "latency_ms": 18.116
+    },
+    {
+      "recall": 0.5,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-20",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How does a database recover committed changes after a sudden power crash?",
+      "expected_source_ids": [
+        "wiki-write_ahead_logging",
+        "wiki-database_transaction"
+      ],
+      "retrieved_sources": [
+        "wiki-write_ahead_logging",
+        "wiki-write_ahead_logging",
+        "wiki-database_index",
+        "wiki-write_ahead_logging",
+        "wiki-raft_algorithm"
+      ],
+      "top_1_score": 12.8913,
+      "top1_preview": "In computer science, write-ahead logging (WAL) is a family of techniques for providing atomicity and durability (two of the ACID properties) in database systems.\nA write ahead log is an append-only au",
+      "latency_ms": 20.437
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-21",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How do we spread incoming client requests evenly across a fleet of backend servers?",
+      "expected_source_ids": [
+        "wiki-load_balancing_computing"
+      ],
+      "retrieved_sources": [
+        "wiki-load_balancing_computing",
+        "wiki-load_balancing_computing",
+        "wiki-load_balancing_computing",
+        "wiki-load_balancing_computing",
+        "wiki-load_balancing_computing"
+      ],
+      "top_1_score": 18.0267,
+      "top1_preview": "Use cases > Internet-based services > Server-side load balancers > Persistence\nAn important issue when operating a load-balanced service is how to handle information that must be kept across the multi",
+      "latency_ms": 20.692
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-22",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How do edge servers reduce latency for static assets worldwide?",
+      "expected_source_ids": [
+        "wiki-content_delivery_network"
+      ],
+      "retrieved_sources": [
+        "wiki-content_delivery_network",
+        "wiki-replication_computing",
+        "local-note_finance_pe_pb_roe",
+        "wiki-replication_computing",
+        "wiki-content_delivery_network"
+      ],
+      "top_1_score": 14.3722,
+      "top1_preview": "Technology\n, International or Global, etc. These sets of PoPs can be called \"edges\", \"edge nodes\", \"edge servers\", or \"edge networks\" as they would be the closest edge of CDN assets to the end user.\nC",
+      "latency_ms": 18.898
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 0.5,
+      "question_id": "q-23",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How can an API throttle abusive clients from flooding endpoints?",
+      "expected_source_ids": [
+        "wiki-rate_limiting"
+      ],
+      "retrieved_sources": [
+        "wiki-content_delivery_network",
+        "wiki-rate_limiting",
+        "wiki-content_delivery_network",
+        "wiki-return_on_equity",
+        "local-note_finance_pe_pb_roe"
+      ],
+      "top_1_score": 7.6624,
+      "top1_preview": "CDN trends > CDN using non-HTTP delivery\nTo boost performance, delivery to clients from servers can use alternate non-HTTP protocols such as WebRTC and WebSockets.",
+      "latency_ms": 17.781
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-24",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "Why can a very cheap P/E stock still be a bad investment trap?",
+      "expected_source_ids": [
+        "local-note_finance_pe_pb_roe",
+        "wiki-price_earnings_ratio"
+      ],
+      "retrieved_sources": [
+        "local-note_finance_pe_pb_roe",
+        "wiki-price_earnings_ratio",
+        "local-note_finance_pe_pb_roe",
+        "local-note_finance_pe_pb_roe",
+        "wiki-price_earnings_ratio"
+      ],
+      "top_1_score": 19.9036,
+      "top1_preview": "Fundamental Stock Screening: P/E, P/B, ROE, and Debt > Avoiding Value Traps (FIN-VAL-8821)\nA very low P/E ratio is not automatically a bargain\u2014it can signal shrinking revenue or deteriorating margins.",
+      "latency_ms": 20.499
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-25",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "beta_eng",
+      "query": "What causes ERR-4017 and how do we mitigate it?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-sortino_ratio",
+        "wiki-paxos_computer_science",
+        "wiki-sharpe_ratio",
+        "wiki-database_index",
+        "wiki-write_ahead_logging"
+      ],
+      "top_1_score": 11.8049,
+      "top1_preview": "Definition\nSortino and Rom.\nFor the reasons provided below, this continuous formula is preferred over a simpler discrete version that determines the standard deviation of below-target periodic returns",
+      "latency_ms": 15.776
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-26",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "acme_science",
+      "query": "When does the ledger service return ERR-8821?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "wiki-special_relativity",
+        "wiki-uncertainty_principle",
+        "wiki-matter_wave"
+      ],
+      "top_1_score": 12.3281,
+      "top1_preview": "Evaluating Mutual Funds: Sharpe, Sortino, and Treynor Ratios > Why Raw Return Is Not Enough\nTwo mutual funds can both deliver 12% annualized returns while exposing investors to drastically different l",
+      "latency_ms": 57.921
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-27",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "acme_science",
+      "query": "What checks are required under screening policy FIN-VAL-8821?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "local-note_finance_sharpe_vs_sortino",
+        "wiki-uncertainty_principle",
+        "local-note_sysdesign_cache_invalidation",
+        "wiki-bell_s_theorem",
+        "wiki-quantum_entanglement"
+      ],
+      "top_1_score": 12.8373,
+      "top1_preview": "Evaluating Mutual Funds: Sharpe, Sortino, and Treynor Ratios > Internal Benchmark Policy (FIN-RATIO-4017)\nUnder research guideline `FIN-RATIO-4017`, the `science` tenant study group flags any equity m",
+      "latency_ms": 58.644
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-28",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "beta_eng",
+      "query": "How do I configure a Kubernetes Helm chart rollback timeout?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-paxos_computer_science",
+        "wiki-raft_algorithm",
+        "wiki-replication_computing",
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm"
+      ],
+      "top_1_score": 7.6994,
+      "top1_preview": "Fast Paxos > Message flow: Fast Paxos, conflicting proposals\nConflicting proposals with coordinated recovery. Note: the protocol does not specify how to handle the dropped client request.\n\nClient   Le",
+      "latency_ms": 20.339
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-29",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "acme_science",
+      "query": "What is the exact date of the next Bitcoin block reward halving?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-general_relativity",
+        "wiki-uncertainty_principle",
+        "wiki-planck_constant",
+        "wiki-general_relativity",
+        "wiki-quantum_decoherence"
+      ],
+      "top_1_score": 8.5542,
+      "top1_preview": "Definition and basic applications > Model-building and basic applications\n, and the Friedmann\u2013Lema\u00eetre\u2013Robertson\u2013Walker and de Sitter universes, each describing an expanding cosmos. Exact solutions of",
+      "latency_ms": 62.898
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-30",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "beta_eng",
+      "query": "What is the official Spring Security OAuth2 PKCE token expiry default?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-load_balancing_computing",
+        "wiki-write_ahead_logging",
+        "wiki-sortino_ratio",
+        "wiki-content_delivery_network",
+        "wiki-content_delivery_network"
+      ],
+      "top_1_score": 6.9013,
+      "top1_preview": "Use cases > Internet-based services > Server-side load balancers > Load balancer features\nof a scripting language to allow custom balancing methods, arbitrary traffic manipulations, and more.\nFirewall",
+      "latency_ms": 17.724
+    }
+  ],
+  "dense": [
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-01",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What causes ERR-4017 and how do we mitigate it?",
+      "expected_source_ids": [
+        "local-note_sysdesign_cache_invalidation"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cache_invalidation",
+        "local-note_sysdesign_cache_invalidation",
+        "local-note_finance_sharpe_vs_sortino",
+        "wiki-quantum_decoherence",
+        "wiki-compton_scattering"
+      ],
+      "top_1_score": 0.43216830492019653,
+      "top1_preview": "Caching Patterns and Stampede Mitigation > Cache Stampede (Thundering Herd) and ERR-4017\nWhen a hot key expires, hundreds of concurrent requests miss the cache at the exact same millisecond and hammer",
+      "latency_ms": 108.05
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-02",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What threshold does FIN-RATIO-4017 set for equity mutual funds?",
+      "expected_source_ids": [
+        "local-note_finance_sharpe_vs_sortino"
+      ],
+      "retrieved_sources": [
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_sysdesign_cache_invalidation"
+      ],
+      "top_1_score": 0.6503783464431763,
+      "top1_preview": "Evaluating Mutual Funds: Sharpe, Sortino, and Treynor Ratios > Internal Benchmark Policy (FIN-RATIO-4017)\nUnder research guideline `FIN-RATIO-4017`, the `science` tenant study group flags any equity m",
+      "latency_ms": 9.39
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 0.3333333333333333,
+      "question_id": "q-03",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What does calibration note PHY-4017 record about Bohr and Einstein?",
+      "expected_source_ids": [
+        "local-note_quantum_double_slit"
+      ],
+      "retrieved_sources": [
+        "wiki-bose_einstein_condensate",
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle",
+        "local-note_quantum_double_slit",
+        "wiki-planck_constant"
+      ],
+      "top_1_score": 0.4843100309371948,
+      "top1_preview": "History\nBose first sent a paper to Einstein on the quantum statistics of light quanta (now called photons), in which he derived Planck's quantum radiation law without any reference to classical physic",
+      "latency_ms": 9.384
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-04",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "When does the ledger service return ERR-8821?",
+      "expected_source_ids": [
+        "local-note_sysdesign_cap_and_replication"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cap_and_replication",
+        "local-note_finance_pe_pb_roe",
+        "local-note_sysdesign_cap_and_replication",
+        "local-note_finance_pe_pb_roe",
+        "wiki-raft_algorithm"
+      ],
+      "top_1_score": 0.36125439405441284,
+      "top1_preview": "CAP Theorem, Replication Lag, and Quorum Reads > Quorum Configuration and ERR-8821\nIn leaderless systems (like Dynamo-style stores) with `N` replicas, choosing write quorum `W` and read quorum `R` suc",
+      "latency_ms": 9.394
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-05",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "What checks are required under screening policy FIN-VAL-8821?",
+      "expected_source_ids": [
+        "local-note_finance_pe_pb_roe"
+      ],
+      "retrieved_sources": [
+        "local-note_finance_pe_pb_roe",
+        "local-note_finance_pe_pb_roe",
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm",
+        "local-note_finance_pe_pb_roe"
+      ],
+      "top_1_score": 0.5709671378135681,
+      "top1_preview": "Fundamental Stock Screening: P/E, P/B, ROE, and Debt > Avoiding Value Traps (FIN-VAL-8821)\nA very low P/E ratio is not automatically a bargain\u2014it can signal shrinking revenue or deteriorating margins.",
+      "latency_ms": 9.478
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-06",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "What milestone is summarized in reference note PHY-1935-EPR?",
+      "expected_source_ids": [
+        "local-note_quantum_epr_paradox"
+      ],
+      "retrieved_sources": [
+        "local-note_quantum_epr_paradox",
+        "wiki-price_earnings_ratio",
+        "wiki-price_earnings_ratio",
+        "wiki-price_earnings_ratio",
+        "wiki-price_earnings_ratio"
+      ],
+      "top_1_score": 0.3901992440223694,
+      "top1_preview": "Einstein's Dilemma: The EPR Paradox and Bell's Theorem\n**Document Code:** PHY-1935-EPR\n**Tenant:** money\n**Owner:** money-science-club",
+      "latency_ms": 7.816
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-07",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How does PACELC extend the CAP theorem?",
+      "expected_source_ids": [
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-cap_theorem"
+      ],
+      "retrieved_sources": [
+        "wiki-cap_theorem",
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-cap_theorem",
+        "wiki-cap_theorem",
+        "local-note_sysdesign_cap_and_replication"
+      ],
+      "top_1_score": 0.5671893358230591,
+      "top1_preview": "History\n) and consistency (C); Else (E), the trade-off is between latency (L) and consistency (C). Some experts like Marc Brooker argue that the CAP theorem is particularly relevant in intermittently ",
+      "latency_ms": 8.651
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-08",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "What quorum condition W + R > N guarantees overlapping nodes?",
+      "expected_source_ids": [
+        "local-note_sysdesign_cap_and_replication"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-paxos_computer_science",
+        "local-note_sysdesign_cap_and_replication",
+        "wiki-paxos_computer_science",
+        "wiki-paxos_computer_science"
+      ],
+      "top_1_score": 0.5551501512527466,
+      "top1_preview": "CAP Theorem, Replication Lag, and Quorum Reads > Quorum Configuration and ERR-8821\nIn leaderless systems (like Dynamo-style stores) with `N` replicas, choosing write quorum `W` and read quorum `R` suc",
+      "latency_ms": 7.536
+    },
+    {
+      "recall": 0.5,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-09",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What is the Planck constant and its role in photon energy?",
+      "expected_source_ids": [
+        "wiki-planck_constant",
+        "wiki-photoelectric_effect"
+      ],
+      "retrieved_sources": [
+        "wiki-planck_constant",
+        "wiki-planck_constant",
+        "wiki-planck_constant",
+        "wiki-planck_constant",
+        "wiki-matter_wave"
+      ],
+      "top_1_score": 0.7877070307731628,
+      "top1_preview": "The Planck constant, or Planck's constant, denoted by h, is a fundamental physical constant of foundational importance in quantum mechanics: a photon's energy is equal to its frequency multiplied by t",
+      "latency_ms": 8.131
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-10",
+      "question_type": "exact_id",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How does Raft elect a leader and replicate logs?",
+      "expected_source_ids": [
+        "wiki-raft_algorithm"
+      ],
+      "retrieved_sources": [
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm"
+      ],
+      "top_1_score": 0.802821159362793,
+      "top1_preview": "Basics\nRaft achieves consensus via an elected leader. A server in a raft cluster is either a leader or a follower, and can be a candidate in the precise case of an election (leader unavailable). The l",
+      "latency_ms": 9.771
+    },
+    {
+      "recall": 0.5,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-11",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "Why does increasing brightness of low-frequency light fail to eject electrons?",
+      "expected_source_ids": [
+        "wiki-photoelectric_effect",
+        "local-note_quantum_double_slit"
+      ],
+      "retrieved_sources": [
+        "wiki-photoelectric_effect",
+        "wiki-photoelectric_effect",
+        "wiki-photoelectric_effect",
+        "wiki-photoelectric_effect",
+        "wiki-planck_constant"
+      ],
+      "top_1_score": 0.638037919998169,
+      "top1_preview": "Emission mechanism\nThe photons of a light beam have a characteristic energy, called photon energy, which is proportional to the frequency of the light. In the photoemission process, when an electron w",
+      "latency_ms": 9.611
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-12",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "How does placing a detector at the slits change the electron screen pattern?",
+      "expected_source_ids": [
+        "wiki-double_slit_experiment",
+        "local-note_quantum_double_slit"
+      ],
+      "retrieved_sources": [
+        "local-note_quantum_double_slit",
+        "wiki-wave_particle_duality",
+        "wiki-double_slit_experiment",
+        "wiki-double_slit_experiment",
+        "wiki-double_slit_experiment"
+      ],
+      "top_1_score": 0.6657974123954773,
+      "top1_preview": "Wave-Particle Duality and the Double-Slit Experiment > The Double-Slit Dilemma\nWhen single electrons are fired one at a time through two narrow slits, an interference pattern gradually builds up on th",
+      "latency_ms": 9.53
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-13",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "Why can we never measure a particle's exact position and momentum simultaneously?",
+      "expected_source_ids": [
+        "wiki-uncertainty_principle"
+      ],
+      "retrieved_sources": [
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle",
+        "wiki-uncertainty_principle"
+      ],
+      "top_1_score": 0.5402470827102661,
+      "top1_preview": "History > Heisenberg's microscope\nThe principle is quite counter-intuitive, so the early students of quantum theory had to be reassured that naive measurements to violate it were bound always to be un",
+      "latency_ms": 10.577
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-14",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "How can a subatomic particle pass through an energy barrier it classically cannot climb?",
+      "expected_source_ids": [
+        "wiki-quantum_tunnelling"
+      ],
+      "retrieved_sources": [
+        "wiki-quantum_tunnelling",
+        "wiki-quantum_tunnelling",
+        "wiki-quantum_tunnelling",
+        "wiki-quantum_tunnelling",
+        "wiki-quantum_tunnelling"
+      ],
+      "top_1_score": 0.6265789270401001,
+      "top1_preview": "Concept\nQuantum tunnelling falls under the domain of quantum mechanics. To understand the phenomenon, particles attempting to travel across a potential barrier can be compared to a ball trying to roll",
+      "latency_ms": 9.583
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-15",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "How do interactions with the environment erase quantum interference?",
+      "expected_source_ids": [
+        "wiki-quantum_decoherence"
+      ],
+      "retrieved_sources": [
+        "wiki-quantum_decoherence",
+        "wiki-quantum_decoherence",
+        "wiki-double_slit_experiment",
+        "wiki-quantum_superposition",
+        "wiki-quantum_decoherence"
+      ],
+      "top_1_score": 0.6203781366348267,
+      "top1_preview": "Mechanisms > Phase-space picture\ninterference. The process is effectively irreversible. The different elements effectively become \"lost\" from each other in the expanded phase space created by coupling",
+      "latency_ms": 9.84
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-16",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "Which risk-adjusted mutual fund ratio penalizes only harmful downward swings?",
+      "expected_source_ids": [
+        "local-note_finance_sharpe_vs_sortino"
+      ],
+      "retrieved_sources": [
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "wiki-general_relativity"
+      ],
+      "top_1_score": 0.6565893292427063,
+      "top1_preview": "Evaluating Mutual Funds: Sharpe, Sortino, and Treynor Ratios > Why Raw Return Is Not Enough\nTwo mutual funds can both deliver 12% annualized returns while exposing investors to drastically different l",
+      "latency_ms": 10.583
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-17",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "Our primary database gets hammered when a popular cached entry expires at once",
+      "expected_source_ids": [
+        "local-note_sysdesign_cache_invalidation"
+      ],
+      "retrieved_sources": [
+        "local-note_sysdesign_cache_invalidation",
+        "local-note_sysdesign_cache_invalidation",
+        "local-note_sysdesign_cache_invalidation",
+        "local-note_sysdesign_cache_invalidation",
+        "wiki-photoelectric_effect"
+      ],
+      "top_1_score": 0.539008378982544,
+      "top1_preview": "Caching Patterns and Stampede Mitigation > Cache Stampede (Thundering Herd) and ERR-4017\nWhen a hot key expires, hundreds of concurrent requests miss the cache at the exact same millisecond and hammer",
+      "latency_ms": 11.252
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 0.5,
+      "question_id": "q-18",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "acme_science",
+      "query": "What happens to a photon's wavelength when it collides with a free electron?",
+      "expected_source_ids": [
+        "wiki-compton_scattering"
+      ],
+      "retrieved_sources": [
+        "wiki-photoelectric_effect",
+        "wiki-compton_scattering",
+        "wiki-compton_scattering",
+        "wiki-compton_scattering",
+        "wiki-compton_scattering"
+      ],
+      "top_1_score": 0.566739559173584,
+      "top1_preview": "Emission mechanism\nThe photons of a light beam have a characteristic energy, called photon energy, which is proportional to the frequency of the light. In the photoemission process, when an electron w",
+      "latency_ms": 8.994
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-19",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How do distributed hash rings minimize key remapping when a server joins or leaves?",
+      "expected_source_ids": [
+        "wiki-consistent_hashing"
+      ],
+      "retrieved_sources": [
+        "wiki-consistent_hashing",
+        "wiki-consistent_hashing",
+        "wiki-consistent_hashing",
+        "wiki-consistent_hashing",
+        "wiki-consistent_hashing"
+      ],
+      "top_1_score": 0.6167728900909424,
+      "top1_preview": "History\nco-authors of the article coining \"consistent hashing\"). In Akamai's content delivery network, consistent hashing is used to balance the load within a cluster of servers, while a stable marria",
+      "latency_ms": 9.512
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-20",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How does a database recover committed changes after a sudden power crash?",
+      "expected_source_ids": [
+        "wiki-write_ahead_logging",
+        "wiki-database_transaction"
+      ],
+      "retrieved_sources": [
+        "wiki-write_ahead_logging",
+        "wiki-database_transaction",
+        "wiki-replication_computing",
+        "wiki-eventual_consistency",
+        "wiki-database_transaction"
+      ],
+      "top_1_score": 0.45735979080200195,
+      "top1_preview": "Functionality\nThe main functionality of a write-ahead log can be summarized as:\n\nAllow the page cache to buffer updates to disk-resident pages while ensuring durability semantics in the larger context",
+      "latency_ms": 10.433
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-21",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How do we spread incoming client requests evenly across a fleet of backend servers?",
+      "expected_source_ids": [
+        "wiki-load_balancing_computing"
+      ],
+      "retrieved_sources": [
+        "wiki-load_balancing_computing",
+        "wiki-load_balancing_computing",
+        "wiki-load_balancing_computing",
+        "wiki-load_balancing_computing",
+        "wiki-load_balancing_computing"
+      ],
+      "top_1_score": 0.591228723526001,
+      "top1_preview": "Approaches > Static load distribution without prior knowledge > Round-robin scheduling\nIn a round-robin algorithm, the first request is sent to the first server, then the next to the second, and so on",
+      "latency_ms": 8.906
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-22",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How do edge servers reduce latency for static assets worldwide?",
+      "expected_source_ids": [
+        "wiki-content_delivery_network"
+      ],
+      "retrieved_sources": [
+        "wiki-content_delivery_network",
+        "wiki-content_delivery_network",
+        "wiki-content_delivery_network",
+        "wiki-content_delivery_network",
+        "wiki-cap_theorem"
+      ],
+      "top_1_score": 0.5059067010879517,
+      "top1_preview": "Technology\nCDN nodes are usually deployed in multiple locations, often over multiple Internet backbones. Benefits include reducing bandwidth costs, improving page load times, and increasing the global",
+      "latency_ms": 7.75
+    },
+    {
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-23",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "How can an API throttle abusive clients from flooding endpoints?",
+      "expected_source_ids": [
+        "wiki-rate_limiting"
+      ],
+      "retrieved_sources": [
+        "wiki-rate_limiting",
+        "wiki-rate_limiting",
+        "wiki-rate_limiting",
+        "wiki-load_balancing_computing",
+        "wiki-cache_invalidation"
+      ],
+      "top_1_score": 0.48592984676361084,
+      "top1_preview": "In computer networks, rate limiting is used to control the rate of requests sent or received by a network interface controller. It can be used to prevent DoS attacks and limit web scraping.\nResearch i",
+      "latency_ms": 7.398
+    },
+    {
+      "recall": 0.5,
+      "hit": 1.0,
+      "rr": 1.0,
+      "question_id": "q-24",
+      "question_type": "paraphrase",
+      "answerable": true,
+      "tenant": "beta_eng",
+      "query": "Why can a very cheap P/E stock still be a bad investment trap?",
+      "expected_source_ids": [
+        "local-note_finance_pe_pb_roe",
+        "wiki-price_earnings_ratio"
+      ],
+      "retrieved_sources": [
+        "wiki-price_earnings_ratio",
+        "wiki-price_earnings_ratio",
+        "wiki-price_earnings_ratio",
+        "wiki-price_earnings_ratio",
+        "wiki-price_earnings_ratio"
+      ],
+      "top_1_score": 0.5765480995178223,
+      "top1_preview": "In business culture\nto smooth earnings and diversify risk\u2014this is the theory behind building conglomerates.\nConversely, companies with low P/E ratios may be tempted to acquire small high-growth busine",
+      "latency_ms": 8.869
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-25",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "beta_eng",
+      "query": "What causes ERR-4017 and how do we mitigate it?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-rate_limiting",
+        "wiki-raft_algorithm",
+        "local-note_finance_pe_pb_roe",
+        "wiki-sharpe_ratio",
+        "wiki-load_balancing_computing"
+      ],
+      "top_1_score": 0.26890385150909424,
+      "top1_preview": "Protocol servers\nProtocol servers using a request / response model, such as FTP servers or typically web servers may use a central in-memory key-value database, like Redis or Aerospike, for session ma",
+      "latency_ms": 6.353
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-26",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "acme_science",
+      "query": "When does the ledger service return ERR-8821?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "local-note_sysdesign_cache_invalidation",
+        "local-note_sysdesign_cache_invalidation",
+        "wiki-general_relativity",
+        "wiki-bose_einstein_condensate",
+        "wiki-bose_einstein_condensate"
+      ],
+      "top_1_score": 0.28434792160987854,
+      "top1_preview": "Caching Patterns and Stampede Mitigation > Cache Stampede (Thundering Herd) and ERR-4017\nWhen a hot key expires, hundreds of concurrent requests miss the cache at the exact same millisecond and hammer",
+      "latency_ms": 7.978
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-27",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "acme_science",
+      "query": "What checks are required under screening policy FIN-VAL-8821?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-general_relativity",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "local-note_finance_sharpe_vs_sortino",
+        "wiki-wave_particle_duality"
+      ],
+      "top_1_score": 0.24382071197032928,
+      "top1_preview": "Astrophysical applications > Gravitational-wave astronomy\nObservations of binary pulsars provide strong indirect evidence for the existence of gravitational waves (see Orbital decay, above). Detection",
+      "latency_ms": 7.804
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-28",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "beta_eng",
+      "query": "How do I configure a Kubernetes Helm chart rollback timeout?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-raft_algorithm",
+        "wiki-raft_algorithm",
+        "wiki-paxos_computer_science",
+        "wiki-raft_algorithm",
+        "wiki-paxos_computer_science"
+      ],
+      "top_1_score": 0.28607216477394104,
+      "top1_preview": "Basics > Safety > Timing and availability\nTiming is critical in Raft to elect and maintain a steady leader over time, in order to have a perfect availability of the cluster. Stability is ensured by re",
+      "latency_ms": 9.767
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-29",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "acme_science",
+      "query": "What is the exact date of the next Bitcoin block reward halving?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-quantum_entanglement",
+        "wiki-bose_einstein_condensate",
+        "local-note_finance_sharpe_vs_sortino",
+        "wiki-special_relativity",
+        "wiki-bell_s_theorem"
+      ],
+      "top_1_score": 0.1834147423505783,
+      "top1_preview": "Experiments demonstrating and using entanglement > Entanglement of top quarks\nIn 2023 the LHC using techniques from quantum tomography measured entanglement at the highest energy so far, a rare inters",
+      "latency_ms": 8.96
+    },
+    {
+      "recall": null,
+      "hit": null,
+      "rr": null,
+      "question_id": "q-30",
+      "question_type": "unanswerable",
+      "answerable": false,
+      "tenant": "beta_eng",
+      "query": "What is the official Spring Security OAuth2 PKCE token expiry default?",
+      "expected_source_ids": [],
+      "retrieved_sources": [
+        "wiki-cache_invalidation",
+        "wiki-raft_algorithm",
+        "wiki-content_delivery_network",
+        "wiki-paxos_computer_science",
+        "wiki-paxos_computer_science"
+      ],
+      "top_1_score": 0.1962842345237732,
+      "top1_preview": "Explicit invalidation > Methods\nThere are three specific methods to invalidate a cache, but not all caching proxies support these methods.",
+      "latency_ms": 8.345
+    }
+  ]
+}
