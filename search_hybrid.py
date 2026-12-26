@@ -1,5 +1,8 @@
+from sentence_transformers import SentenceTransformer
 from search_dense import search_dense
 from search_lexical import load_chunks, search as search_lexical
+import json
+from  pathlib import Path
 
 
 
@@ -46,3 +49,41 @@ def search_hybrid(query:str,tenant:str,k:int=5,candidate_k:int=20,version:str|No
         "dense":dense_res[:k],
         "fused":results
     }
+
+
+if __name__ == "__main__":
+    chunks = load_chunks()
+    manifest_path = Path("corpus/embeddings/embedding_manifest.json")
+    question_path = Path("eval/retrieval_dev_questions.jsonl")
+    report_path = Path("eval/hybrid_day_43.json")
+    with open(manifest_path,"r",encoding="utf-8") as f:
+        manifest = json.load(f)
+    model_id  = manifest["model_id"]
+    questions = []
+    model = SentenceTransformer(model_id,device="cpu")
+    with open(question_path,"r",encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row["question_id"] in {"q-01","q-17"}:
+                questions.append(row)
+    res = []
+    for q in questions:
+        r = search_hybrid(q["query"],q["tenant"],k=5,chunks=chunks,model=model)
+        lexical = [{"chunk_id":i["chunk_id"],"source_id":i["source_id"],"score":i["score"]} for i in r["lexical"]]
+        dense = [{"chunk_id":i["chunk_id"],"source_id":i["source_id"],"score":i["score"]} for i in r["dense"]]
+        fused = [{"chunk_id":i["chunk_id"],"source_id":i["source_id"],"rrf_score":i["rrf_score"],"lexical_rank":i["lexical_rank"],"dense_rank":i["dense_rank"]} for i in r["fused"]]
+        data = {
+            "lexical":lexical,
+            "dense":dense,
+            "fused":fused,
+            "question_id":q["question_id"],
+            "question_type":q["question_type"],
+            "query":q["query"],
+            "tenant":q["tenant"],
+            "expected_source_ids":q["expected_source_ids"],
+        }
+        res.append(data)
+    with open(report_path,"w",encoding="utf-8") as f:
+        json.dump(res,f,indent=2)

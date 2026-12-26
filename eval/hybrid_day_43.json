@@ -1,0 +1,202 @@
+[
+  {
+    "lexical": [
+      {
+        "chunk_id": "3ff72e7ad98c1517",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 10.1905
+      },
+      {
+        "chunk_id": "acbbc50bd391d799",
+        "source_id": "wiki-quantum_decoherence",
+        "score": 10.0036
+      },
+      {
+        "chunk_id": "1d4861ee16290bcc",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 9.8761
+      },
+      {
+        "chunk_id": "97940e59a1e69a4d",
+        "source_id": "wiki-quantum_decoherence",
+        "score": 8.3189
+      },
+      {
+        "chunk_id": "75e9a8a749d44c5c",
+        "source_id": "wiki-black_body_radiation",
+        "score": 7.9668
+      }
+    ],
+    "dense": [
+      {
+        "chunk_id": "3ff72e7ad98c1517",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 0.43216830492019653
+      },
+      {
+        "chunk_id": "1d4861ee16290bcc",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 0.29059433937072754
+      },
+      {
+        "chunk_id": "4e97d4368a198f4c",
+        "source_id": "local-note_finance_sharpe_vs_sortino",
+        "score": 0.25082018971443176
+      },
+      {
+        "chunk_id": "acbbc50bd391d799",
+        "source_id": "wiki-quantum_decoherence",
+        "score": 0.23931095004081726
+      },
+      {
+        "chunk_id": "8f42bafc416d6874",
+        "source_id": "wiki-compton_scattering",
+        "score": 0.19898533821105957
+      }
+    ],
+    "fused": [
+      {
+        "chunk_id": "3ff72e7ad98c1517",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "rrf_score": 0.03278688524590164,
+        "lexical_rank": 1,
+        "dense_rank": 1
+      },
+      {
+        "chunk_id": "1d4861ee16290bcc",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "rrf_score": 0.03200204813108039,
+        "lexical_rank": 3,
+        "dense_rank": 2
+      },
+      {
+        "chunk_id": "acbbc50bd391d799",
+        "source_id": "wiki-quantum_decoherence",
+        "rrf_score": 0.031754032258064516,
+        "lexical_rank": 2,
+        "dense_rank": 4
+      },
+      {
+        "chunk_id": "4e97d4368a198f4c",
+        "source_id": "local-note_finance_sharpe_vs_sortino",
+        "rrf_score": 0.015873015873015872,
+        "lexical_rank": null,
+        "dense_rank": 3
+      },
+      {
+        "chunk_id": "97940e59a1e69a4d",
+        "source_id": "wiki-quantum_decoherence",
+        "rrf_score": 0.015625,
+        "lexical_rank": 4,
+        "dense_rank": null
+      }
+    ],
+    "question_id": "q-01",
+    "question_type": "exact_id",
+    "query": "What causes ERR-4017 and how do we mitigate it?",
+    "tenant": "acme_science",
+    "expected_source_ids": [
+      "local-note_sysdesign_cache_invalidation"
+    ]
+  },
+  {
+    "lexical": [
+      {
+        "chunk_id": "3ff72e7ad98c1517",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 33.0987
+      },
+      {
+        "chunk_id": "b521164121065e94",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 10.8725
+      },
+      {
+        "chunk_id": "b3092cf51b63d207",
+        "source_id": "wiki-special_relativity",
+        "score": 9.064
+      },
+      {
+        "chunk_id": "65d505076fb30404",
+        "source_id": "wiki-quantum_tunnelling",
+        "score": 7.5948
+      },
+      {
+        "chunk_id": "2d408ebbb6238eb7",
+        "source_id": "wiki-special_relativity",
+        "score": 7.405
+      }
+    ],
+    "dense": [
+      {
+        "chunk_id": "3ff72e7ad98c1517",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 0.539008378982544
+      },
+      {
+        "chunk_id": "3efc51d08b06a888",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 0.4574463367462158
+      },
+      {
+        "chunk_id": "b521164121065e94",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 0.40865498781204224
+      },
+      {
+        "chunk_id": "1d4861ee16290bcc",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "score": 0.34903478622436523
+      },
+      {
+        "chunk_id": "9d34acdef44ddfbb",
+        "source_id": "wiki-photoelectric_effect",
+        "score": 0.16417157649993896
+      }
+    ],
+    "fused": [
+      {
+        "chunk_id": "3ff72e7ad98c1517",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "rrf_score": 0.03278688524590164,
+        "lexical_rank": 1,
+        "dense_rank": 1
+      },
+      {
+        "chunk_id": "b521164121065e94",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "rrf_score": 0.03200204813108039,
+        "lexical_rank": 2,
+        "dense_rank": 3
+      },
+      {
+        "chunk_id": "3efc51d08b06a888",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "rrf_score": 0.030834914611005692,
+        "lexical_rank": 8,
+        "dense_rank": 2
+      },
+      {
+        "chunk_id": "b3092cf51b63d207",
+        "source_id": "wiki-special_relativity",
+        "rrf_score": 0.015873015873015872,
+        "lexical_rank": 3,
+        "dense_rank": null
+      },
+      {
+        "chunk_id": "1d4861ee16290bcc",
+        "source_id": "local-note_sysdesign_cache_invalidation",
+        "rrf_score": 0.015625,
+        "lexical_rank": null,
+        "dense_rank": 4
+      }
+    ],
+    "question_id": "q-17",
+    "question_type": "paraphrase",
+    "query": "Our primary database gets hammered when a popular cached entry expires at once",
+    "tenant": "acme_science",
+    "expected_source_ids": [
+      "local-note_sysdesign_cache_invalidation"
+    ]
+  }
+]

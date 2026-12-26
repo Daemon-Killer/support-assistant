@@ -306,6 +306,15 @@
 - Result or score: Week 5 complete — `10` weak retrieval cases diagnosed & saved (`eval/day35_search_review.md`); `67 passed` in `pytest -q --ignore=checkpoint`. Ready for **Week 6 (Vector Embeddings & Postgres/pgvector)**.
 - Next review date and actual API spend: 2026-12-16 (Day 36: Cache Embeddings) | $0.00
 
+## Day 43
+
+- Day and date: Day 43 (2026-12-25)
+- File or commit showing my work: `search_hybrid.py`, `test_search_hybrid.py`, `eval/hybrid_day_43.json`
+- One example that worked and why: Implemented `reciprocal_rank_fusion` and `search_hybrid` (applying `tenant` and `version` filters to lexical and dense search before fusion, `rrf_k=60`, `candidate_k=20`, deterministic tie-break by `(-rrf_score, source_id, chunk_id)`). Verified on `q-01` (`exact_id`, `ERR-4017`) where fusion ranked both `local-note_sysdesign_cache_invalidation` chunks `#1` (`0.0328`, lex `#1`/dense `#1`) and `#2` (`0.0320`, lex `#3`/dense `#2`) ahead of `wiki-quantum_decoherence` (`#3`), and on `q-17` (`paraphrase`) where top-3 fused hits were all `local-note_sysdesign_cache_invalidation`, including chunk `3efc51d08b06a888` rescued from lexical `#8` + dense `#2` (`candidate_k=20`). Raw BM25 (`7.41–33.10`, unbounded/query-dependent) vs. cosine (`0.16–0.54`, bounded `[-1, 1]`) cannot be summed raw without BM25 drowning cosine; rank-only RRF avoids scale mismatch at the cost of losing score margin/gap (`q-17`'s `33.10` vs. `10.87` blowout compresses to `1/61` vs. `1/62`) and absolute match confidence.
+- One failure I tested or mistake I made: (1) In `test_search_hybrid.py`, initially asserted `res["chunk_id"] == None` instead of `res["dense_rank"] is None`, swapped `scores[0]`/`scores[1]` in `test_duplicate_doesnt_double_vote`, and had a Timsort stability blind spot in `test_deterministic_tie_break` (fixed by also asserting swapped `(vector, keyword)` input order) plus moved the duplicate in `test_duplicate_doesnt_double_vote` to `[a, a, b]` so the non-shifted rank invariant for `b` is enforced (interview practice: merge two ranked lists with duplicates). (2) In `search_hybrid.py` `__main__`, initially appended raw `r` instead of `data` and projected raw `score` on `fused` instead of `rrf_score`/`lexical_rank`/`dense_rank` before fixing and regenerating `eval/hybrid_day_43.json`.
+- Result or score: `4 passed` in `test_search_hybrid.py` (`10.12s`); `q-01` and `q-17` lexical, dense, and fused top-5 rankings saved in `eval/hybrid_day_43.json`.
+- Next review date and actual API spend: 2026-12-26 (Day 44: Rerank a short candidate list) | $0.00
+
 ## Days 07–112
 
 Copy this entry once per study day.

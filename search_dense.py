@@ -6,8 +6,8 @@ from pathlib import Path
 def exact_cosine_search(query_vec:np.ndarray,matrix:np.ndarray,records:list[dict],k:int=5)->list[dict]: #query vec is 1d because its encoding a simple query question and matrix is 2d done yesterday in embedchunks (n,384) where each row represents a specific chunk i think n would be 1041 here since we had that many chunks i guess
     if len(records)==0:
         return []
-    q_norm = np.linalg.norm(query_vec)
-    matrix_norms = np.linalg.norm(matrix,axis=1,keepdims=True)
+    q_norm = np.linalg.norm(query_vec) # finds the magnitude for eg vec [3,4] q_norm is 5 4^2 and 5^2 sqrt
+    matrix_norms = np.linalg.norm(matrix,axis=1,keepdims=True) # our (n,384) type vectors axis 1 makes it row wise else col wise eg [[4,5],[0,2]] matrix norms returns [[5],[2]] else it would sqrt 29 
     if q_norm==0:
         raise ValueError("query has zero norm row")
     if np.any(matrix_norms==0):

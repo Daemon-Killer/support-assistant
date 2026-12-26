@@ -18,7 +18,7 @@ def assert_compatible(query_version,collection_version):
 
 def init_versioned_table(conn,ver:str):
     table  = embedding_configs[ver]["table"]
-    dims = embedding_configs[ver]["dimensions"]
+    dims = embedding_configs[ver]["dimensions"] # remember two n length vector dimensions dont mean they are comparable 
     stmt = sql.SQL("""
     CREATE TABLE IF NOT EXISTS {table} (
     chunk_id text primary key,
@@ -37,7 +37,7 @@ def init_versioned_table(conn,ver:str):
         cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
         cur.execute(stmt)
     conn.commit()
-    register_vector(conn)
+    register_vector(conn) # used by psycopg as it doesnt understand numpy array or postgeres vector(384) here 
 def preprocess_text(text,rule):
     if rule=="raw":
         return text
